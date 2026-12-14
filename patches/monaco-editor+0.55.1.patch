@@ -1,0 +1,30 @@
+diff --git a/node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js b/node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js
+--- a/node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js
++++ b/node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js
+@@ -1,14 +1,14 @@
+ import { initialize } from '../../common/initialize.js';
+-import * as typescriptServices from './lib/typescriptServices.js';
+-export { typescriptServices as ts };
+-import { create } from './tsWorker.js';
+-export { TypeScriptWorker } from './tsWorker.js';
+-export { libFileMap } from './lib/lib.js';
++import { typescript } from './lib/typescriptServices.js';
+ 
+-self.onmessage = () => {
+-  initialize((ctx, createData) => {
+-    return create(ctx, createData);
+-  });
+-};
+-
+-export { create, initialize };
++// Keep the compiler in the worker entry and cache the standard library
++// declarations separately. Preserve Monaco's two-message startup handshake
++// even when the first messages arrive before the second chunk.
++globalThis.ts = typescript;
++const pending = [];
++self.onmessage = event => pending.push(event);
++import('./tsWorker.js').then(({ create }) => {
++  self.onmessage = () => initialize(create);
++  for (const event of pending) self.onmessage(event);
++  pending.length = 0;
++});

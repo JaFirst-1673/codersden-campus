@@ -1,0 +1,313 @@
+.education-mail-dialog .ant-modal-content {
+    padding: 0;
+    overflow: hidden;
+}
+
+.education-mail-dialog .ant-modal-header,
+.education-mail-dialog .ant-modal-footer {
+    margin: 0;
+    padding: 16px 24px;
+}
+
+.education-mail-dialog .ant-modal-header {
+    border-bottom: 1px solid var(--page-line, #dce6f1);
+    padding-right: 58px;
+}
+
+.education-mail-dialog .ant-modal-close {
+    top: 15px;
+    right: 19px;
+}
+
+.education-mail-heading,
+.education-mail-footer,
+.education-mail-actions,
+.education-mail-section-heading,
+.education-mail-preview-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.education-mail-heading > span:last-child {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.education-mail-heading strong {
+    font-size: 20px;
+}
+
+.education-mail-heading small,
+.education-mail-section-heading span,
+.education-mail-preview-person,
+.education-mail-person small,
+.education-mail-group summary span {
+    font-size: 13px;
+    color: var(--page-muted, #536880);
+    font-weight: 400;
+}
+
+.education-mail-heading-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--page-soft, #e9f2ff);
+    color: #1951ab;
+    font-size: 20px;
+}
+
+.education-mail-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.education-mail-pane {
+    min-width: 0;
+    height: min(64vh, 570px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 20px 24px;
+}
+
+.education-mail-preview {
+    border-left: 1px solid var(--page-line, #dce6f1);
+    background: var(--page-soft, #f2f6fa);
+}
+
+.education-mail-section-heading,
+.education-mail-preview-person {
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.education-mail-section-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.education-mail-preview-person .ant-select {
+    width: min(180px, 48%);
+}
+
+.education-mail-select-all {
+    margin: 12px 0 8px;
+}
+
+.education-mail-list {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--page-line, #dce6f1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.education-mail-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 9px 12px;
+}
+
+.education-mail-row + .education-mail-row {
+    border-top: 1px solid var(--page-line, #dce6f1);
+}
+
+.education-mail-row.is-previewing {
+    background: var(--page-soft, #edf5ff);
+    box-shadow: inset 3px 0 #2862c6;
+}
+
+.education-mail-person {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.education-mail-person small,
+.education-mail-absence {
+    display: block;
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+.education-mail-person-link {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+}
+
+.education-mail-person-link:hover {
+    text-decoration: underline;
+}
+
+.education-mail-row-status {
+    text-align: right;
+}
+
+.education-mail-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #eef2f8;
+    color: #405574;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.education-mail-status.is-ready {
+    background: #eaf6ee;
+    color: #17603e;
+}
+
+.education-mail-status.is-reminder {
+    background: #fff2db;
+    color: #795015;
+}
+
+.education-mail-absence {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.education-mail-group {
+    border-top: 1px solid var(--page-line, #dce6f1);
+}
+
+.education-mail-group summary {
+    padding: 10px 0;
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.education-mail-group summary span {
+    float: right;
+}
+
+.education-mail-note,
+.education-mail-empty {
+    margin: 10px 0;
+    color: var(--page-muted, #536880);
+    font-size: 13px;
+}
+
+.education-mail-kind-icon {
+    flex: none;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.education-mail-heading-icon .education-mail-kind-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.education-mail-note .education-mail-kind-icon,
+.education-mail-absence .education-mail-kind-icon {
+    margin-right: 4px;
+    width: 16px;
+    height: 16px;
+}
+
+.education-mail-message {
+    background: var(--page-card, #fff);
+    border: 1px solid var(--page-line, #dce6f1);
+    border-top: 3px solid #245fbe;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.education-mail-message-subject {
+    display: grid;
+    gap: 3px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--page-line, #dce6f1);
+    overflow-wrap: anywhere;
+}
+
+.education-mail-message-subject span {
+    font-size: 12px;
+    color: var(--page-muted, #536880);
+}
+
+.education-mail-message iframe {
+    display: block;
+    width: 100%;
+    height: 415px;
+    border: 0;
+    background: #f5f7fa;
+}
+
+.education-mail-dialog .ant-modal-footer {
+    border-top: 1px solid var(--page-line, #dce6f1);
+}
+
+.education-mail-footer {
+    justify-content: space-between;
+    text-align: left;
+}
+
+.education-mail-actions {
+    margin-left: auto;
+    gap: 8px;
+}
+
+.education-mail-actions .ant-btn {
+    margin-inline-start: 0;
+}
+
+.education-mail-banner {
+    margin: 12px 24px;
+}
+
+.education-mail-loading {
+    display: grid;
+    place-items: center;
+    min-height: 80px;
+}
+
+@media (max-width: 719px) {
+    .education-mail-workspace {
+        grid-template-columns: minmax(0, 1fr);
+        max-height: 64vh;
+        overflow: auto;
+    }
+
+    .education-mail-pane {
+        height: auto;
+        overflow: visible;
+        padding: 14px 15px;
+    }
+
+    .education-mail-preview {
+        border-top: 1px solid var(--page-line, #dce6f1);
+        border-left: 0;
+    }
+
+    .education-mail-dialog .ant-modal-footer {
+        padding-inline: 15px;
+    }
+}
+
+.education-mail-audience {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--page-line, #dce6f1);
+    color: var(--page-muted, #536880);
+    font-size: 13px;
+}

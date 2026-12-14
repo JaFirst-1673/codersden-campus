@@ -1,0 +1,73 @@
+.cd-assignment-editor-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px clamp(12px, 2.4vw, 28px);
+    border-bottom: 1px solid var(--cd-border, #d5e1ee);
+    background: var(--cd-surface, #fff);
+}
+.cd-assignment-editor-heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+.cd-assignment-editor-heading h1 {
+    margin: 0;
+    color: var(--cd-ink, #17243b);
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.2;
+    font-weight: 750;
+}
+.cd-assignment-editor-bar > .ant-btn { flex: none; }
+.cd-assignment-editor {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 16px clamp(12px, 2.4vw, 28px) 48px;
+}
+.cd-assignment-settings {
+    padding: 14px 16px 10px;
+    margin-bottom: 14px;
+    border: 1px solid var(--cd-border, #d5e1ee);
+    border-radius: 12px;
+    background: var(--cd-surface, #fff);
+}
+.cd-assignment-settings h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--cd-ink, #17243b);
+}
+.cd-assignment-settings :is(.cd-assignment-settings-title, .cd-assignment-settings-recipient, .cd-assignment-settings-delivery) {
+    display: grid;
+    column-gap: 14px;
+    align-items: start;
+}
+.cd-assignment-settings-title { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+.cd-assignment-settings-recipient { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.cd-assignment-settings-recipient[data-module="true"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
+.cd-assignment-settings-delivery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cd-assignment-settings .ant-form-item { min-width: 0; margin-bottom: 10px; }
+.cd-assignment-settings .ant-form-item .ant-form-item-label { padding-bottom: 3px; }
+.cd-assignment-settings .ant-form-item-label > label { color: var(--cd-muted, #465570); font-weight: 650; }
+.cd-assignment-settings-title .ant-input { font-weight: 650; }
+.cd-assignment-attachment { border-top: 1px solid var(--cd-border, #d5e1ee); padding-block: 7px 2px; }
+.cd-assignment-attachment > summary { width: fit-content; color: var(--cd-blue-hover, #164fa9); cursor: pointer; font-weight: 650; }
+.cd-assignment-attachment[open] > summary { margin-bottom: 8px; }
+.cd-assignment-editor .codeclass-author { margin-block-start: 0; }
+
+@media (max-width: 760px) {
+    .cd-assignment-editor-brand { display: none; }
+    .cd-assignment-settings-delivery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    .cd-assignment-editor-bar { flex-wrap: wrap; }
+    .cd-assignment-editor-heading { flex: 1 1 210px; }
+    .cd-assignment-settings :is(.cd-assignment-settings-title, .cd-assignment-settings-recipient, .cd-assignment-settings-delivery) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

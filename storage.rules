@@ -1,0 +1,101 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function accepted() {
+      return request.auth != null &&
+        firestore.exists(/databases/(default)/documents/privacyConsents/$(request.auth.uid)/versions/2026-11-24)
+        && passwordReady(profile());
+    }
+    function profile() { return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data; }
+    function passwordReady(user) {
+      let revision = request.auth.token.get('campusSession', '');
+      let login = request.auth.token.get('campusLogin', -1);
+      return ((revision != '' && login > 0 && (user.get('deviceRevision', '') == revision
+          ? user.get('deviceLogin', 0) == login : user.get('browserSessions', {}).get(revision, 0) == login)) || !needsPhoto(user))
+        && user.get('accessSuspended', false) != true && user.get('forcePasswordChange', false) != true
+        && request.auth.token.get('auth_time', 0) >= user.get('passwordChangedAtSeconds', 0)
+        && request.auth.token.get('auth_time', 0) >= user.get('accessChangedAtSeconds', 0);
+    }
+    function roles(user) {
+      return user.get('roles', []).size() > 0 ? user.roles : (user.get('role', '') is list ? user.role : [user.get('role', '')]);
+    }
+    function staff() { return roles(profile()).hasAny(['admin','teacher']); }
+    function needsPhoto(user) {
+      return 'student' in roles(user) && !roles(user).hasAny(['admin','teacher','coordinator']);
+    }
+    function studentPersonalProfileComplete(user) {
+      return user.get('studentProfileComplete', false) == true && user.get('studentProfileVersion', 0) == 2;
+    }
+    function studentOnboardingComplete(user) {
+      let photo = user.get('studentPhoto', {});
+      let url = user.get('photoURL', '');
+      return !needsPhoto(user) || (studentPersonalProfileComplete(user)
+        && photo is map && (photo.get('status', '') == 'pending'
+          || (photo.get('status', '') == 'approved' && url is string && url != '' && photo.get('url', '') == url)));
+    }
+    function self(uid) { return request.auth != null && request.auth.uid == uid && accepted(); }
+    function own(uid) { return self(uid) && studentOnboardingComplete(profile()); }
+    match /exam-monitoring/{path=**} { allow read, write: if false; }
+    function uploadGrant(path) {
+      let document = firestore.get(path);
+      return document == null ? null : document.data;
+    }
+    function allowsProtectedUpload(grant, fileName) {
+      return grant != null && grant.actorId == request.auth.uid && grant.fileName == fileName
+        && grant.expiresAt > request.time && grant.bytes == request.resource.size;
+    }
+    function protectedUploadAccount() {
+      return request.auth != null && passwordReady(profile()) && studentOnboardingComplete(profile());
+    }
+    match /exam_submissions/{examId}/{uid}/{fileName} {
+      allow create: if protectedUploadAccount() && request.auth.uid == uid && 'student' in roles(profile())
+        && resource == null && request.resource.size <= 100 * 1024 * 1024
+        && allowsProtectedUpload(uploadGrant(/databases/(default)/documents/protectedUploadGrants/$(uid)/exams/$(examId)), fileName);
+    }
+    match /assignment_submissions/{assignmentId}/{uid}/{fileName} {
+      function assignedUpload() {
+        let grant = uploadGrant(/databases/(default)/documents/assignmentUploadGrants/$(uid)/assignments/$(assignmentId));
+        return grant != null && grant.fileName == fileName && grant.expiresAt > request.time
+          && grant.bytes == request.resource.size;
+      }
+      // The grant verifies consent and assignment eligibility. Read the live account to enforce suspension.
+      allow create: if request.auth != null && request.auth.uid == uid && resource == null
+        && request.resource.size <= 100 * 1024 * 1024
+        && passwordReady(profile()) && 'student' in roles(profile())
+        && studentOnboardingComplete(profile()) && assignedUpload();
+    }
+    match /capstone_submissions/{projectId}/{uid}/{fileName} {
+      allow create: if protectedUploadAccount()
+        && resource == null && request.resource.size <= 500 * 1024 * 1024
+        && allowsProtectedUpload(uploadGrant(/databases/(default)/documents/protectedUploadGrants/$(uid)/capstones/$(projectId)), fileName);
+    }
+    match /files/{uid}/{path=**} { allow read: if own(uid); }
+    match /profile-avatars/{uid}/{fileName} {
+      allow get: if own(uid);
+      allow create: if self(uid) && !needsPhoto(profile()) && fileName.matches('[0-9a-f-]{36}\\.jpg') &&
+        request.resource.contentType == 'image/jpeg' && request.resource.size <= 512 * 1024;
+    }
+    match /student-avatar-uploads/{uid}/{fileName} {
+      allow create: if self(uid) && needsPhoto(profile()) && studentPersonalProfileComplete(profile()) && fileName.matches('[0-9a-f-]{36}\\.jpg') &&
+        request.resource.contentType == 'image/jpeg' && request.resource.size <= 512 * 1024;
+    }
+    match /admin-avatar-uploads/{uid}/{fileName} {
+      allow create: if self(uid) && 'admin' in roles(profile()) && fileName.matches('[0-9a-f-]{36}\\.jpg')
+        && request.resource.contentType == 'image/jpeg' && request.resource.size <= 512 * 1024;
+      allow delete: if self(uid) && 'admin' in roles(profile());
+    }
+    match /prompt_pages/{uid}/{path=**} {
+      allow create: if own(uid) && staff() &&
+        request.resource.contentType == 'image/jpeg' && request.resource.size <= 5 * 1024 * 1024;
+      allow delete: if own(uid) && staff();
+    }
+    match /exam-question-images/{uid}/{fileName} {
+      allow create: if own(uid) && staff() &&
+        request.resource.contentType.matches('image/(png|jpeg|webp|gif)') && request.resource.size <= 5 * 1024 * 1024;
+    }
+    match /exam-question-images/{path=**} {
+      allow delete: if accepted() && 'admin' in roles(profile());
+    }
+    match /certificates/{path=**} { allow read, write: if accepted() && 'admin' in roles(profile()); }
+  }
+}

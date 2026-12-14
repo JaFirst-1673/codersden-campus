@@ -1,0 +1,27 @@
+{
+  "name": "Coder’s Den · Luyện thi PCAP",
+  "short_name": "CD PCAP",
+  "description": "Luyện thi PCAP-31-03 Python Certification",
+  "start_url": "/pcap-practice",
+  "display": "standalone",
+  "background_color": "#EFF6FF",
+  "theme_color": "#2563EB",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "brand/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "brand/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "lang": "vi"
+}

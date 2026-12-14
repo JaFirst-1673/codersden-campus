@@ -1,0 +1,20 @@
+import { settle } from '../testUtils/settle';
+import React from 'react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import ExamFollowups from './ExamFollowups';
+import { monitoringApi } from '../services/proctoring/monitoringApi';
+jest.mock('../services/proctoring/monitoringApi');
+test('time correction needs a preview and a separate confirmation; changing input invalidates it', async () => {
+    Object.defineProperty(global, 'crypto', { configurable: true, value: { randomUUID: () => 'fix' } });
+    monitoringApi.mockResolvedValue({ rows: [{ studentId: 's', oldMinutes: 10, newMinutes: 2, eligible: true, deadline: Date.now() + 600000 }], fingerprint: 'expected' });
+    render(<ExamFollowups examId="exam" students={[{ studentId: 's', displayName: 'An' }]} desk={{ timeGrants: [{ id: 'g', applied: ['s'], minutes: 10, text: 'Nhầm', createdAt: 1 }], refresh: jest.fn() }} />);
+    fireEvent.change(screen.getByLabelText('Lần cộng giờ'), { target: { value: 'g' } });
+    fireEvent.change(screen.getByLabelText('Thay số phút của lần đó bằng'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Lý do sửa'), { target: { value: 'Nhầm' } });
+    expect(screen.queryByText('Xác nhận sửa giờ theo hạn trên')).toBeNull();
+    fireEvent.click(screen.getByText('Xem trước hạn nộp mới')); await settle();
+    expect(monitoringApi).toHaveBeenCalledWith('exam', 'previewTimeCorrection', expect.objectContaining({ sourceId: 'g', target: 's', minutes: 2 }));
+    expect(screen.getByText('Xác nhận sửa giờ theo hạn trên')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Thay số phút của lần đó bằng'), { target: { value: '3' } });
+    expect(screen.queryByText('Xác nhận sửa giờ theo hạn trên')).toBeNull();
+});

@@ -1,0 +1,48 @@
+.cp-grade-excel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  background: linear-gradient(110deg, #f0f9ff, #f2f6ff);
+  border: 1px solid #caddfa;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 16px 0;
+  color: #475c76;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.cp-grade-excel > span:first-child {
+  background: #d7f6eb;
+  color: #047650;
+  padding: 10px;
+  font-size: 22px;
+  border-radius: 12px;
+}
+.cp-grade-excel > div:first-of-type {
+  flex: 1 1 210px;
+}
+.cp-grade-excel strong,
+.cp-grade-review strong {
+  font-size: 15px;
+  color: #102951;
+}
+.cp-grade-review {
+  max-height: 52vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.cp-grade-review > p {
+  color: #ac351e;
+}
+.cp-grade-review article {
+  padding: 14px 4px;
+  color: #435775;
+  border-bottom: 1px solid #dbe6f4;
+  white-space: pre-wrap;
+}
+.cp-grade-review article > span {
+  float: right;
+  color: #1458c9;
+  font-weight: 700;
+}

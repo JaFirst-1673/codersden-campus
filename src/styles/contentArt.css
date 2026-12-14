@@ -1,0 +1,43 @@
+.cd-content-art {
+  display: inline-block;
+  flex: none;
+  width: var(--cd-art-size, 1em);
+  height: var(--cd-art-size, 1em);
+  vertical-align: middle;
+}
+
+.cd-empty-art {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 22%;
+  background: var(--cd-blue-soft, #e7efff);
+  color: var(--cd-blue-hover, #214687);
+}
+
+.ant-empty-image > .cd-empty-art > .cd-content-art {
+  width: 70%;
+  height: 70%;
+}
+
+.cd-info-art {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--cd-blue-soft, #e7efff);
+  color: var(--cd-blue-hover, #214687);
+  --cd-art-size: 25px;
+}
+
+.cd-content-heading > .cd-content-art,
+.cd-agenda-title > .cd-content-art {
+  color: var(--cd-blue-hover, #214687);
+  margin-inline-end: .25em;
+  --cd-art-size: 1.25em;
+}

@@ -1,0 +1,43 @@
+{
+  "name": "functions",
+  "description": "Cloud Functions for Firebase",
+  "scripts": {
+    "test": "node scripts/test.cjs",
+    "serve": "firebase emulators:start --only functions",
+    "shell": "firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "24"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@tensorflow/tfjs": "4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "4.22.0",
+    "@vladmandic/face-api": "1.7.15",
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0",
+    "html-to-text": "10.0.1",
+    "jpeg-js": "0.4.4",
+    "nodemailer": "10.6.3",
+    "sanitize-html": "2.18.2"
+  },
+  "devDependencies": {
+    "@babel/plugin-transform-modules-commonjs": "7.29.7",
+    "babel-jest": "30.4.1",
+    "jest": "30.4.2"
+  },
+  "private": true,
+  "overrides": {
+    "protobufjs": "7.6.6",
+    "firebase-admin": {
+      "@google-cloud/storage": "9.0.0"
+    },
+    "glob": "15.0.3",
+    "minimatch": "^11.0.8",
+    "test-exclude": "8.0.0"
+  }
+}

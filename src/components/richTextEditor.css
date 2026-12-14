@@ -1,0 +1,96 @@
+.native-rich-editor {
+    min-width: 0;
+    border: 1px solid #ccd9e9;
+    border-radius: 11px;
+    background: #fff;
+    color: #18243b;
+}
+.native-rich-editor:focus-within { border-color: #5887c4; box-shadow: 0 0 0 2px #b7d0f055; }
+.native-rich-toolbar { padding: 7px; border-bottom: 1px solid #d9e4f0; background: #f4f8fd; border-radius: 11px 11px 0 0; }
+.native-rich-tools, .native-rich-insert { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.native-rich-tools button, .native-rich-tools select, .native-rich-insert button {
+    padding: 5px 8px;
+    min-height: 32px;
+    border: 1px solid #d0ddef;
+    border-radius: 6px;
+    background: #fff;
+    color: #174779;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+.native-rich-tools button:hover, .native-rich-insert button:hover { background: #e8f1fd; }
+.native-rich-tools :is(button,select):focus-visible, .native-rich-extra summary:focus-visible {
+    outline: 2px solid #2565b5;
+    outline-offset: 1px;
+}
+.native-rich-tools [data-action="italic"] { font-style: italic; }
+.native-rich-tools [data-action="underline"] { text-decoration: underline; }
+.native-rich-tools [data-action="strikeThrough"] { text-decoration: line-through; }
+.native-rich-expand { margin-inline-start: auto; }
+.native-rich-extra { margin-top: 4px; }
+.native-rich-extra summary { width: fit-content; cursor: pointer; color: #285583; padding: 4px 2px; font-size: 12px; }
+.native-rich-insert { align-items: end; padding: 8px; border-bottom: 1px solid #d9e4f0; background: #f5f9ff; }
+.native-rich-insert label { display: grid; gap: 3px; font-size: 12px; }
+.native-rich-insert input { width: min(100%, 190px); min-height: 32px; border: 1px solid #a8bed8; border-radius: 6px; padding: 4px 7px; font: inherit; }
+.native-rich-insert input[type="number"] { width: 72px; }
+.native-rich-insert p { flex-basis: 100%; margin: 0; color: #a12a2a; font-size: 12px; }
+.native-rich-input {
+    position: relative;
+    padding: 12px 14px;
+    outline: none;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+    font: inherit;
+    line-height: 1.65;
+}
+.native-rich-input[aria-readonly="true"] { background: #f8fafc; border-radius: 11px; }
+.native-rich-input[data-empty="true"]::before {
+    content: attr(data-placeholder);
+    color: #526781;
+    position: absolute;
+    inset: 12px 14px auto;
+    pointer-events: none;
+}
+.native-rich-input img { max-width: 100%; height: auto; }
+.native-rich-input blockquote { margin-inline: 0; border-inline-start: 3px solid #8eb1d9; padding-inline: 12px; }
+.native-rich-input pre { background: #edf3fa; padding: 10px; white-space: pre-wrap; }
+.native-rich-input table { width: 100%; border-collapse: collapse; }
+.native-rich-input :is(td,th) { border: 1px solid #bdcde0; min-width: 2.5rem; padding: 5px 8px; }
+.native-rich-input th { background: #edf3fa; }
+.native-rich-input a { text-decoration: underline; }
+.native-rich-count { padding: 3px 10px; text-align: right; font-size: 11px; color: #526781; border-top: 1px solid #e8eef6; }
+.native-rich-editor--compact[data-expanded="false"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+}
+.native-rich-editor--compact[data-expanded="false"] .native-rich-input {
+    min-height: 40px;
+    max-height: 96px;
+    padding: 9px 10px;
+    overflow: auto;
+}
+.native-rich-editor--compact[data-expanded="false"] .native-rich-input::before { inset: 9px 10px auto; }
+.native-rich-editor--compact[data-expanded="false"] > .native-rich-expand {
+    margin: 4px;
+    padding: 5px 7px;
+    min-height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #174779;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.native-rich-editor--compact[data-expanded="false"] > .native-rich-expand:hover { background: #e8f1fd; }
+.native-rich-editor--compact[data-expanded="false"] > .native-rich-expand:focus-visible { outline: 2px solid #2565b5; }
+.native-rich-editor--compact[data-expanded="true"] .native-rich-input {
+    min-height: clamp(112px, 24vh, 240px);
+    max-height: clamp(140px, 35vh, 320px);
+    overflow: auto;
+}

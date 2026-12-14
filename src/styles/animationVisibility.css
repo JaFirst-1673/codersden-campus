@@ -1,0 +1,21 @@
+[data-animation-offscreen],
+[data-animation-offscreen]::before,
+[data-animation-offscreen]::after,
+html[data-animation-hidden] *,
+html[data-animation-hidden] *::before,
+html[data-animation-hidden] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.edutrack-design *,
+  body.edutrack-design *::before,
+  body.edutrack-design *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

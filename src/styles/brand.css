@@ -1,0 +1,147 @@
+@import './brandFonts.css';
+
+/* Coder’s Den Light Tech, from the approved brand kit. */
+:root {
+  color-scheme: light;
+  --cd-ink: #0F172A;
+  --cd-blue: #2563EB;
+  --cd-cyan: #38BDF8;
+  --cd-violet: #7C3AED;
+  --cd-bg: #EFF6FF;
+  --cd-surface: #FFFFFF;
+  --cd-muted: #475569;
+  --cd-border: #CBD5E1;
+  --cd-blue-hover: #1D4ED8;
+  --cd-blue-soft: #DBEAFE;
+  --cd-focus: #1D4ED8;
+  --cd-control-border: #64748B;
+  --cd-font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --cd-font-body: 'Inter', system-ui, sans-serif;
+  --cd-font-code: 'JetBrains Mono', ui-monospace, monospace;
+  --cd-space-1: 4px;
+  --cd-space-2: 8px;
+  --cd-space-3: 12px;
+  --cd-space-4: 16px;
+  --cd-space-6: 24px;
+  --cd-space-8: 32px;
+  --cd-space-12: 48px;
+  --cd-space-16: 64px;
+  --cd-radius-sm: 8px;
+  --cd-radius: 12px;
+  --cd-radius-lg: 16px;
+  --cd-shadow: 0 4px 16px rgb(15 23 42 / 7%);
+}
+
+.cd-brand-logo { display: block; height: auto; object-fit: contain; }
+.cd-brand-logo--horizontal { width: 164px; max-width: 100%; }
+.cd-brand-logo--stacked { width: 112px; }
+.cd-brand-logo--symbol { width: 42px; }
+.cd-page-loading {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--cd-space-4);
+  background: var(--cd-bg);
+  color: var(--cd-muted);
+}
+.cd-page-loading > .ant-spin { color: var(--cd-blue); }
+
+.pcapp-root {
+  --pcap-bg: var(--cd-bg);
+  --pcap-surface: var(--cd-surface);
+  --pcap-subtle: var(--cd-bg);
+  --pcap-border: var(--cd-border);
+  --pcap-ink: var(--cd-ink);
+  --pcap-muted: var(--cd-muted);
+}
+[data-theme='dark'] .pcapp-root {
+  --pcap-bg: #0f172a;
+  --pcap-surface: #1e293b;
+  --pcap-subtle: #25334a;
+  --pcap-border: #475569;
+  --pcap-ink: #f1f5f9;
+  --pcap-muted: #cbd5e1;
+}
+[data-theme='dark'] :is(.et-sidebar, .et-header, .et-bottom-nav, .et-mobile-drawer) {
+  --cd-focus: #93c5fd;
+}
+
+.cp-root {
+  --playground-chrome: var(--cd-bg);
+  --playground-surface: var(--cd-surface);
+  --playground-ink: var(--cd-ink);
+  --playground-muted: var(--cd-muted);
+  --playground-border: var(--cd-border);
+  --playground-accent: #92400e;
+  --playground-success: #047857;
+  --playground-error: #b91c1c;
+}
+[data-theme='dark'] .cp-root {
+  --playground-chrome: #0f172a;
+  --playground-surface: #1e293b;
+  --playground-ink: #f1f5f9;
+  --playground-muted: #cbd5e1;
+  --playground-border: #475569;
+  --playground-accent: #fcd34d;
+  --playground-success: #86efac;
+  --playground-error: #fca5a5;
+}
+
+.exam-room-entry,
+.mobile-exam-room { background: var(--cd-bg); }
+.edutrack-design :is(.exam-room-entry, .mobile-exam-room) .glass-panel {
+  background: var(--cd-surface);
+  border: 1px solid var(--cd-border) !important;
+  box-shadow: var(--cd-shadow);
+}
+.exam-start-button {
+  min-height: 44px;
+  width: 100%;
+  height: auto;
+  white-space: normal;
+}
+.exam-code-answer {
+  height: 600px;
+  overflow: hidden;
+  border: 1px solid var(--cd-border);
+  border-radius: var(--cd-radius);
+}
+.exam-answer-option.ant-radio-wrapper { display: block; margin: 0; }
+.exam-answer-option > .ant-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.exam-answer-option > span:last-child { display: block; padding: 0; }
+.exam-answer-option:has(input:focus-visible) {
+  outline: 3px solid var(--cd-focus);
+  outline-offset: 3px;
+  border-radius: var(--cd-radius);
+}
+@media (max-width: 768px) {
+  .exam-code-answer { height: auto; min-height: 520px; }
+  .exam-code-answer .cp-root:not(.cp-split) { height: 520px !important; }
+  .mobile-exam-room > header .cd-brand-logo--symbol { width: 24px; flex: none; }
+}
+
+.cd-component-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 116px;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 1px solid var(--cd-border);
+  border-radius: 9px;
+  background: var(--cd-surface);
+}
+.cd-component-brand > .cd-brand-logo { width: 100%; max-width: 100%; }
+@media (max-width: 767px) {
+  .cd-component-brand { width: 34px; min-height: 34px; padding: 4px; }
+}

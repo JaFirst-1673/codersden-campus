@@ -1,0 +1,36 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"/><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-TYqvcrQx6Yb1C6AUVXTQyAq0fD8SNHwTGAAckjHXGAs=' 'wasm-unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://www.recaptcha.net/recaptcha/; worker-src 'self' blob:"><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#EFF6FF"/><meta name="robots" content="noindex"/><meta name="description" content="Coder’s Den · Learn · Build · Innovate. Học lập trình · Thực hành · Kiến tạo sản phẩm."/><meta property="og:type" content="website"/><meta property="og:title" content="Coder’s Den Campus"/><meta property="og:description" content="Learn · Build · Innovate. Học lập trình · Thực hành · Kiến tạo sản phẩm."/><link rel="icon" href="/favicon.ico" sizes="any"/><link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32"/><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"/><link rel="manifest" href="/manifest.json"/><title>Coder’s Den Campus</title><meta id="campus-js" content="/static/js/main.775d0294.js"><meta id="campus-css" content="/static/css/main.c0d17c37.css"></head><body><noscript>Vui lòng bật JavaScript để sử dụng Coder’s Den.</noscript><div id="root"><main id="campus-start" role="status" style="text-align:center;padding:18vh 20px;font:16px/1.6 system-ui,sans-serif;color:#132b50;background:#fff"><strong>Đang mở Coder’s Den Campus…</strong><p>Nếu trang tải quá lâu, hãy kiểm tra kết nối rồi thử lại.</p><a href="" style="display:inline-block;padding:10px 22px;background:#204fcb;color:#fff;border-radius:10px">Tải lại trang</a></main></div><script>// Embedded by build-public-site.cjs with an exact CSP hash. No extra boot request.
+(() => {
+  const shell = document.getElementById('campus-start');
+  const title = shell.querySelector('strong');
+  const details = shell.querySelector('p');
+  shell.querySelector('a').onclick = event => {
+    event.preventDefault();
+    window.location.reload();
+  };
+  function failed() {
+    title.textContent = 'Chưa thể mở Coder’s Den Campus';
+    details.textContent = 'Không tải được tệp cần thiết. Hãy kiểm tra kết nối rồi tải lại trang.';
+  }
+  function start() {
+    const preload = document.createElement('link');
+    preload.rel = 'preload';
+    preload.as = 'script';
+    preload.href = document.getElementById('campus-js').content;
+    document.head.appendChild(preload);
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = document.getElementById('campus-css').content;
+    style.onerror = failed;
+    style.onload = () => {
+      const script = document.createElement('script');
+      script.src = preload.href;
+      script.onerror = failed;
+      document.head.appendChild(script);
+    };
+    document.head.appendChild(style);
+  }
+  // WebKit may suppress painting while initial stylesheet/script loads are pending.
+  // Finish the HTML document first, then download both assets in parallel.
+  window.addEventListener('load', () => setTimeout(start, 0), { once: true });
+})();
+</script></body></html>

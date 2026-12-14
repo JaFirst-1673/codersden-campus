@@ -1,0 +1,32 @@
+import { renderHook, act } from '@testing-library/react';
+import { httpsCallable } from 'firebase/functions';
+import usePcapClock from './usePcapClock';
+jest.mock('firebase/functions', () => ({ getFunctions: jest.fn(), httpsCallable: jest.fn() }));
+afterEach(() => {
+  jest.useRealTimers();
+  jest.restoreAllMocks();
+});
+test('foreground, blur, idle, resumed input and staff exclusion', () => {
+  jest.useFakeTimers();
+  jest.spyOn(document, 'hasFocus').mockReturnValue(true);
+  const send = jest.fn().mockResolvedValue({});
+  httpsCallable.mockReturnValue(send);
+  const { result, unmount } = renderHook(() => usePcapClock('s', 'practice', 1));
+  const advance = (ms) => act(() => jest.advanceTimersByTime(ms));
+  advance(5000);
+  window.dispatchEvent(new Event('blur'));
+  advance(60000);
+  expect(result.current()).toBe(5);
+  window.dispatchEvent(new Event('focus'));
+  advance(120000);
+  expect(result.current()).toBe(95);
+  window.dispatchEvent(new Event('keydown'));
+  advance(3000);
+  unmount();
+  expect(send.mock.calls.reduce((n, [data]) => n + data.ms, 0)).toBe(98000);
+  send.mockClear();
+  const { unmount: staffUnmount } = renderHook(() => usePcapClock(null, 'practice', 1));
+  advance(50000);
+  staffUnmount();
+  expect(send).not.toHaveBeenCalled();
+});

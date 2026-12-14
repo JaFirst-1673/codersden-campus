@@ -1,0 +1,6 @@
+.exam-evidence-frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 12px; margin-block: 10px; }
+.exam-evidence-frames figure { margin: 0; padding: 10px; border: 1px solid #d8e4f1; border-radius: 10px; background: #f8fbff; }
+.exam-evidence-frames figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: #193452; margin-bottom: 8px; }
+.exam-evidence-frames time { font-size: 12px; color: #486382; }
+.exam-evidence-frames img { display: block; width: 100%; max-height: 55vh; object-fit: contain; border-radius: 6px; }
+.exam-evidence-frames a { display: inline-block; margin-top: 8px; }

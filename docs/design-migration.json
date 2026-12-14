@@ -1,0 +1,222 @@
+[
+  {
+    "file": "src/pages/AssignmentPage.js",
+    "changes": 103
+  },
+  {
+    "file": "src/pages/CapstoneProjectPage.js",
+    "changes": 175
+  },
+  {
+    "file": "src/pages/CaseCreatePage.js",
+    "changes": 15
+  },
+  {
+    "file": "src/pages/CaseDetailPage.js",
+    "changes": 12
+  },
+  {
+    "file": "src/pages/CaseListPage.js",
+    "changes": 32
+  },
+  {
+    "file": "src/pages/ClassManagementPage.js",
+    "changes": 85
+  },
+  {
+    "file": "src/pages/DashboardPage.js",
+    "changes": 53
+  },
+  {
+    "file": "src/pages/DatabaseAdminPage.js",
+    "changes": 42
+  },
+  {
+    "file": "src/pages/ExamManagementPage.js",
+    "changes": 92
+  },
+  {
+    "file": "src/pages/ExamRoomPage.js",
+    "changes": 45
+  },
+  {
+    "file": "src/pages/GradebookPage.js",
+    "changes": 59
+  },
+  {
+    "file": "src/pages/LOTheoryPage.js",
+    "changes": 21
+  },
+  {
+    "file": "src/pages/LessonManagementPage.js",
+    "changes": 19
+  },
+  {
+    "file": "src/pages/LessonsPage.js",
+    "changes": 58
+  },
+  {
+    "file": "src/pages/NotFoundPage.js",
+    "changes": 5
+  },
+  {
+    "file": "src/pages/PCAPContentAdminPage.js",
+    "changes": 2
+  },
+  {
+    "file": "src/pages/PCAPInfoPage.js",
+    "changes": 21
+  },
+  {
+    "file": "src/pages/PCAPModuleDocPage.js",
+    "changes": 18
+  },
+  {
+    "file": "src/pages/PCAPPracticePage/components/PracticeSession.js",
+    "changes": 1
+  },
+  {
+    "file": "src/pages/PCAPPracticePage/index.js",
+    "changes": 1
+  },
+  {
+    "file": "src/pages/PCAPPracticePage.js",
+    "changes": 128
+  },
+  {
+    "file": "src/pages/PCAPTheoryHubPage.js",
+    "changes": 5
+  },
+  {
+    "file": "src/pages/PortfolioPage.js",
+    "changes": 48
+  },
+  {
+    "file": "src/pages/ProfilePage.js",
+    "changes": 25
+  },
+  {
+    "file": "src/pages/PublicReportPage.js",
+    "changes": 19
+  },
+  {
+    "file": "src/pages/PublicVotePage.js",
+    "changes": 15
+  },
+  {
+    "file": "src/pages/QuestionBankPage.js",
+    "changes": 32
+  },
+  {
+    "file": "src/pages/ReportManagementPage.js",
+    "changes": 71
+  },
+  {
+    "file": "src/pages/RiskAnalysisPage.js",
+    "changes": 27
+  },
+  {
+    "file": "src/pages/RiskInterventionPage.js",
+    "changes": 18
+  },
+  {
+    "file": "src/pages/SchedulePage.js",
+    "changes": 12
+  },
+  {
+    "file": "src/pages/StudentDashboard.js",
+    "changes": 70
+  },
+  {
+    "file": "src/pages/StudentProfilePage.js",
+    "changes": 49
+  },
+  {
+    "file": "src/pages/StudentSupportPage.js",
+    "changes": 30
+  },
+  {
+    "file": "src/pages/SubjectManagementPage.js",
+    "changes": 4
+  },
+  {
+    "file": "src/pages/SyllabusPage.js",
+    "changes": 27
+  },
+  {
+    "file": "src/pages/UserManagementPage.js",
+    "changes": 27
+  },
+  {
+    "file": "src/pages/VisitAnalyticsPage.js",
+    "changes": 54
+  },
+  {
+    "file": "src/components/AddStudentsModal.js",
+    "changes": 14
+  },
+  {
+    "file": "src/components/AssignmentSubmitModal.js",
+    "changes": 20
+  },
+  {
+    "file": "src/components/AttendanceGridTab.js",
+    "changes": 15
+  },
+  {
+    "file": "src/components/DashboardAnalytics/DashboardAnalytics.js",
+    "changes": 7
+  },
+  {
+    "file": "src/components/EditUserModal.js",
+    "changes": 13
+  },
+  {
+    "file": "src/components/EvaluationReportModal.js",
+    "changes": 41
+  },
+  {
+    "file": "src/components/ExamGradingModal.js",
+    "changes": 44
+  },
+  {
+    "file": "src/components/ExamMonitorModal.js",
+    "changes": 32
+  },
+  {
+    "file": "src/components/ExamResultModal.js",
+    "changes": 60
+  },
+  {
+    "file": "src/components/LessonActionModal.js",
+    "changes": 36
+  },
+  {
+    "file": "src/components/LiquidGlass/LiquidComponents.jsx",
+    "changes": 1
+  },
+  {
+    "file": "src/components/LiquidSkeleton.js",
+    "changes": 1
+  },
+  {
+    "file": "src/components/NotificationPopupModal.js",
+    "changes": 7
+  },
+  {
+    "file": "src/components/StudentList.js",
+    "changes": 2
+  },
+  {
+    "file": "src/components/StudentSubmitModal.js",
+    "changes": 57
+  },
+  {
+    "file": "src/components/SubmissionGradingModal.js",
+    "changes": 52
+  },
+  {
+    "file": "src/components/SyllabusEditModal.js",
+    "changes": 17
+  }
+]

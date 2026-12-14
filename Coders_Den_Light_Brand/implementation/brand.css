@@ -1,0 +1,12 @@
+/* Coder's Den — Light Tech */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root {
+  color-scheme: light;
+  --cd-ink: #0F172A; --cd-blue: #2563EB; --cd-cyan: #38BDF8;
+  --cd-violet: #7C3AED; --cd-bg: #EFF6FF; --cd-surface: #FFFFFF;
+  --cd-muted: #475569; --cd-border: #CBD5E1;
+  --cd-font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --cd-font-body: 'Inter', system-ui, sans-serif;
+  --cd-font-code: 'JetBrains Mono', ui-monospace, monospace;
+  --cd-radius: 12px;
+}

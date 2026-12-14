@@ -1,0 +1,33 @@
+import { settle } from '../testUtils/settle';
+import React from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import ReviewReminders, { ScheduleReview } from './ReviewReminders';
+import { monitoringApi } from '../services/proctoring/monitoringApi';
+jest.mock('../services/proctoring/monitoringApi');
+beforeEach(() => { jest.useFakeTimers(); Object.defineProperty(global, 'crypto', { configurable: true, value: { randomUUID: jest.fn(() => 'r') } }); });
+afterEach(() => jest.useRealTimers());
+test('schedule retries retain operation id and use chosen duration', async () => {
+    monitoringApi.mockRejectedValueOnce(new Error('Offline')).mockResolvedValue({});
+    render(<ScheduleReview examId="exam" studentId="s" onSaved={jest.fn()} />);
+    fireEvent.change(screen.getByLabelText('Kiểm tra lại sau'), { target: { value: '1' } });
+    fireEvent.click(screen.getByText('Hẹn kiểm tra lại')); await settle();
+    fireEvent.click(screen.getByText('Hẹn kiểm tra lại')); await settle();
+    expect(monitoringApi.mock.calls[0][2]).toEqual({ operationId: 'r', target: 's', minutes: 1 });
+    expect(monitoringApi.mock.calls[1][2]).toEqual(monitoringApi.mock.calls[0][2]);
+});
+test('due reminders alert, open the right student and remain pending on failed completion', async () => {
+    const view = jest.fn();
+    const desk = { reminders: [{ id: 'r', studentId: 's', status: 'pending', dueAt: Date.now() + 1000 }], refresh: jest.fn() };
+    const { unmount } = render(<ReviewReminders examId="exam" desk={desk} students={[{ studentId: 's', displayName: 'An' }]} onView={view} />);
+    expect(screen.queryByRole('status')).toBeNull();
+    act(() => jest.advanceTimersByTime(2000));
+    expect(screen.getByRole('status')).toHaveTextContent('Đến giờ kiểm tra lại');
+    fireEvent.click(screen.getByText('Mở màn hình')); expect(view).toHaveBeenCalledWith('s');
+    monitoringApi.mockRejectedValueOnce(new Error('Offline'));
+    fireEvent.click(screen.getByText('Đã kiểm tra')); await settle();
+    expect(screen.getByText('Đã kiểm tra')).toBeInTheDocument();
+    monitoringApi.mockResolvedValue({});
+    fireEvent.click(screen.getByText('Đã kiểm tra')); await settle();
+    expect(screen.queryByText('Đã kiểm tra')).toBeNull();
+    unmount(); expect(jest.getTimerCount()).toBe(0);
+});

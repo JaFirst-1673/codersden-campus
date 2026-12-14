@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "name": "Coder's Den AI Logo",
+    "author": "Nguyen Anh Trong",
+    "description": "Logo animated với hiệu ứng vòng xoay neon và huy hiệu AI notification ở góc phải",
+    "version": "2.0"
+  },
+  "dimensions": {
+    "width": "130px",
+    "height": "130px"
+  },
+  "html": "<div class=\"cd-logo-wrapper\"><div class=\"cd-ai-badge\"><svg class=\"cd-ai-icon\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"2.5\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z\" /></svg><span class=\"cd-ai-text\">AI</span></div><div class=\"cd-ring\"></div><div class=\"cd-fill\">c}d|</div></div>",
+  "css": ".cd-logo-wrapper { position: relative; width: 130px; height: 130px; font-family: 'Fira Code', monospace; box-sizing: border-box; } .cd-ai-badge { position: absolute; top: -5px; right: -5px; width: 42px; height: 42px; background: rgba(15, 23, 42, 0.95); border: 1.5px solid #00e5ff; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); animation: cd-badgePulse 2s infinite alternate; } .cd-ai-icon { width: 16px; height: 16px; color: #00e5ff; filter: drop-shadow(0 0 2px #00e5ff); } .cd-ai-text { font-size: 10px; font-weight: 800; color: #00e5ff; line-height: 1; margin-top: 2px; font-family: sans-serif; } .cd-ring { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; border: 2px solid transparent; border-top-color: #ff3366; border-right-color: #00e5ff; animation: cd-spinRing 4s linear infinite; box-shadow: 0 0 20px rgba(255, 51, 102, 0.3); } .cd-fill { position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; background: linear-gradient(135deg, #be123c, #1d4ed8); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2.2rem; font-weight: 700; color: white; box-shadow: inset 0 0 20px rgba(0,0,0,0.6); z-index: 5; text-shadow: 0 2px 5px rgba(0,0,0,0.3); cursor: default; user-select: none; } @keyframes cd-spinRing { 100% { transform: rotate(360deg); } } @keyframes cd-badgePulse { 0% { box-shadow: 0 0 5px rgba(0, 229, 255, 0.3); transform: scale(1); } 100% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.8); transform: scale(1.1); } }"
+}

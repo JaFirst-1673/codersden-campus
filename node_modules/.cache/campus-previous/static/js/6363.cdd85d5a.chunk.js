@@ -1,0 +1,2 @@
+(self.webpackChunkstudent_management=self.webpackChunkstudent_management||[]).push([[3954,6363],{76274(){},18535(){},57528(e,t,n){"use strict";function s(e,t){return t||(t=e.slice(0)),Object.freeze(Object.defineProperties(e,{raw:{value:Object.freeze(t)}}))}n.d(t,{A:()=>s})}}]);
+//# sourceMappingURL=6363.cdd85d5a.chunk.js.map

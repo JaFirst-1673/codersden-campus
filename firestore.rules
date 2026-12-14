@@ -1,0 +1,478 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function authenticated() { return request.auth != null; }
+    function registered() { return authenticated() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function accepted(uid) { return exists(/databases/$(database)/documents/privacyConsents/$(uid)/versions/2026-11-24); }
+    function passwordReady(account) {
+      let revision = request.auth.token.get('campusSession', '');
+      let login = request.auth.token.get('campusLogin', -1);
+      return ((revision != '' && login > 0 && (account.get('deviceRevision', '') == revision
+          ? account.get('deviceLogin', 0) == login : account.get('browserSessions', {}).get(revision, 0) == login)) || !('student' in rolesFor(account)) || rolesFor(account).hasAny(['admin','teacher','coordinator']))
+        && account.get('accessSuspended', false) != true && account.get('forcePasswordChange', false) != true
+        && request.auth.token.get('auth_time', 0) >= account.get('passwordChangedAtSeconds', 0)
+        && request.auth.token.get('auth_time', 0) >= account.get('accessChangedAtSeconds', 0);
+    }
+    function consented() { return authenticated() && accepted(request.auth.uid) && passwordReady(user()); }
+    function signedIn() { return consented() && !restrictedCoordinator() && studentOnboardingComplete(user()); }
+    function user() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function rolesFor(account) { return account.get('roles', []).size() > 0 ? account.roles : (account.get('role', '') is list ? account.role : [account.get('role', '')]); }
+    function roles() { return rolesFor(user()); }
+    function studentOnboardingComplete(account) {
+      let accountRoles = rolesFor(account);
+      return !('student' in accountRoles) || accountRoles.hasAny(['admin', 'teacher', 'coordinator'])
+        || (account.get('studentPhoto', {}).get('status', '') in ['pending', 'approved']
+          && account.get('studentProfileComplete', false) == true && account.get('studentProfileVersion', 0) == 2);
+    }
+    function admin() { return consented() && 'admin' in roles(); }
+    function educator() { return consented() && roles().hasAny(['admin', 'teacher']); }
+    function manager() { return admin(); }
+    function restrictedCoordinator() {
+      let accountRoles = roles();
+      return 'coordinator' in accountRoles && !accountRoles.hasAny(['admin', 'teacher']);
+    }
+    function sameStudent(sid) {
+      return authenticated() && (request.auth.uid == sid || (roles().hasAny(['parent']) && user().get('studentId','') == sid));
+    }
+    function learnerId() { return roles().hasAny(['student']) ? request.auth.uid : (roles().hasAny(['parent']) ? user().get('studentId','') : ''); }
+    function classRead(cid) { return educator() || (signedIn() && learnerId() != '' && learnerId() in classroom(cid).get('studentIds', [])); }
+    function classWrite(cid) { return manager() || (educator() && teaches(classroom(cid))); }
+    function classroom(cid) { return get(/databases/$(database)/documents/classes/$(cid)).data; }
+    function teaches(c) { return request.auth.uid == c.get('teacherId', '') || request.auth.uid in c.get('teacherIds', []); }
+    function assignedToExam(e) { return e.classId == '' ? teaches(e) : teaches(classroom(e.classId)); }
+    function canSetExamAudience(e) {
+      let accountRoles = roles();
+      return consented() && ('admin' in accountRoles || ('teacher' in accountRoles && assignedToExam(e)));
+    }
+    function monitors(e) { return educator() && ('admin' in roles() || assignedToExam(e)); }
+    function studentRecipient(uid) {
+      return uid is string && uid.matches('[A-Za-z0-9_-]{1,128}')
+        && 'student' in rolesFor(get(/databases/$(database)/documents/users/$(uid)).data);
+    }
+    function workAudienceValid(work) {
+      let recipient = work.get('recipientId', '');
+      let cid = work.get('classId', '');
+      let recipients = work.get('recipientIds', []);
+      // A single write has ten document lookups, including the author and consent.
+      return recipient is string && cid is string && recipients is list &&
+        ((recipients.size() == 0 && ((recipient == '' && cid != '') || (cid == '' && studentRecipient(recipient)))) ||
+        (recipient == '' && cid == '' && recipients.size() >= 2 && recipients.size() <= 8
+          && recipients.toSet().size() == recipients.size() &&
+          studentRecipient(recipients[0]) && studentRecipient(recipients[1]) &&
+          (recipients.size() <= 2 || studentRecipient(recipients[2])) &&
+          (recipients.size() <= 3 || studentRecipient(recipients[3])) &&
+          (recipients.size() <= 4 || studentRecipient(recipients[4])) &&
+          (recipients.size() <= 5 || studentRecipient(recipients[5])) &&
+          (recipients.size() <= 6 || studentRecipient(recipients[6])) &&
+          (recipients.size() <= 7 || studentRecipient(recipients[7]))));
+    }
+    function directWorkRecipient(work, sid) {
+      return sid != '' && (work.get('recipientId', '') == sid || sid in work.get('recipientIds', []));
+    }
+    function workVisibleToLearner(work, learner) {
+      return learner != '' && (directWorkRecipient(work, learner) ||
+        (work.get('classId', '') != '' && learner in classroom(work.classId).get('studentIds', [])));
+    }
+    function learnerWorkRead(work) {
+      return roles().hasAny(['admin', 'teacher']) || workVisibleToLearner(work, learnerId());
+    }
+    function assignmentWrite(work) {
+      return educator() && ('admin' in roles() || teachesAssignment(work));
+    }
+    function teachesAssignment(work) {
+      return work.get('classId', '') == '' ? teaches(work) : teaches(classroom(work.classId));
+    }
+    function exam(eid) { return get(/databases/$(database)/documents/exams/$(eid)).data; }
+    function compatibleWorkDates(e) {
+      let opens = e.get('opensAt', null);
+      let closes = e.get('closesAt', null);
+      return (opens == null || opens is timestamp) && (closes == null || closes is timestamp) &&
+        (opens == null || closes == null || opens < closes);
+    }
+    function validExamSchedule(e) {
+      return e.get('opensAt', null) is timestamp && e.get('closesAt', null) is timestamp && e.opensAt < e.closesAt;
+    }
+    function examWindowOpen(e) {
+      return e.get('scheduleDisabled', false) != true && validExamSchedule(e) && e.opensAt <= request.time && request.time < e.closesAt;
+    }
+    function studentCanCreateAttempt(e, result) {
+      return examWindowOpen(e) && result.get('status','preflight') == 'preflight' &&
+        result.keys().hasOnly(['examId','studentId','displayName','status','screenPeerId']);
+    }
+    function studentCanSaveAnswers(eid, e, before) {
+      let control = /databases/$(database)/documents/examMonitoring/$(eid)/controls/$(request.auth.uid);
+      let extension = exists(control) ? get(control).data.get('extraTimeSeconds', 0) : 0;
+      let start = before.get('startedAtMs', 0);
+      let minutes = e.get('durationMinutes', 0);
+      return start > 0 && minutes is number && minutes > 0 &&
+        request.time.toMillis() < start + minutes * 60000 + extension * 1000 + 15000;
+    }
+    function studentCanUpdateAttempt(eid, e, before, after) {
+      let status = before.get('status','preflight');
+      let changed = after.diff(before).affectedKeys();
+      return after.get('status','preflight') == status &&
+        ((status == 'in_progress' && (!changed.hasAny(['answers','answersSavedAt','saveCheckReceipts']) ||
+          studentCanSaveAnswers(eid, e, before))) ||
+        (status == 'preflight' && examWindowOpen(e) && changed.hasOnly(['screenPeerId'])));
+    }
+    function attends(eid) {
+      let e = exam(eid);
+      return signedIn() && 'student' in roles() && (e.get('classId', '') == ''
+        ? directWorkRecipient(e, request.auth.uid) : request.auth.uid in classroom(e.classId).get('studentIds', []));
+    }
+    function readsResult(r) {
+      return admin() || (educator() && ((r.get('classId', '') != '' && teaches(classroom(r.classId))) ||
+        assignedToExam(exam(r.examId))));
+    }
+    function progressFields() { return ['examId','studentId','displayName','status','startedAt','lastActiveAt','tabViolations','visibilityViolations','violations','answers','answersSavedAt','saveCheckReceipts','currentQuestion','screenPeerId']; }
+    match /privacyConsents/{uid}/versions/{version} {
+      allow get: if authenticated() && request.auth.uid == uid;
+      allow create: if registered() && request.auth.uid == uid && version == '2026-11-24'
+        && request.resource.data.keys().hasOnly(['acceptedAt']) && request.resource.data.acceptedAt == request.time;
+    }
+    match /privacyPreferences/{uid} {
+      allow get: if authenticated() && request.auth.uid == uid;
+      allow create, update: if (signedIn() || (consented() && restrictedCoordinator())) && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['analytics']) && request.resource.data.analytics is bool;
+    }
+    match /studentAvatarReviews/{uid} {
+      allow get: if authenticated() && (request.auth.uid == uid || admin());
+    }
+    match /studentPersonalProfiles/{uid} {
+      function validOfficeDetails(details) {
+        return details is map && details.keys().hasOnly(['guardianName','relationship','phone','email','enrolledOn'])
+          && details.guardianName is string && details.guardianName.size() <= 160
+          && details.relationship is string && details.relationship.size() <= 80
+          && details.phone is string && (details.phone == '' || details.phone.matches('\\+?[0-9]{8,15}'))
+          && details.email is string && details.email.size() <= 254
+          && (details.email == '' || details.email.matches('[^@\\s]+@[^@\\s]+\\.[^@\\s]+'))
+          && details.enrolledOn is string
+          && (details.enrolledOn == '' || details.enrolledOn.matches('[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}'));
+      }
+      allow get: if (consented() && request.auth.uid == uid) || admin();
+      allow create: if admin() && 'student' in rolesFor(getAfter(/databases/$(database)/documents/users/$(uid)).data)
+        && request.resource.data.keys().hasOnly(['officeDetails', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time && validOfficeDetails(request.resource.data.officeDetails);
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['phoneNumber','officeDetails','updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['phoneNumber'])
+          || (request.resource.data.phoneNumber is string && request.resource.data.phoneNumber.matches('\\+?[0-9]{8,15}')))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['officeDetails'])
+          || ('student' in rolesFor(getAfter(/databases/$(database)/documents/users/$(uid)).data)
+            && validOfficeDetails(request.resource.data.officeDetails)));
+      allow delete: if false;
+    }
+    match /privacyRequests/{id} {
+      allow read: if authenticated() && (request.auth.uid == resource.data.ownerId || admin());
+      allow create: if registered() && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerId','type','details','status','createdAt'])
+        && request.resource.data.type in ['Truy cập hoặc nhận bản sao','Chỉnh sửa','Xóa dữ liệu','Hạn chế hoặc phản đối xử lý','Rút lại sự đồng ý','Khiếu nại hoặc yêu cầu khác']
+        && request.resource.data.details is string && request.resource.data.details.size() > 0
+        && request.resource.data.details.size() <= 2000 && request.resource.data.status == 'submitted'
+        && request.resource.data.createdAt == request.time;
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','response','updatedAt','handledBy'])
+        && request.resource.data.handledBy == request.auth.uid && request.resource.data.updatedAt == request.time
+        && request.resource.data.response is string && request.resource.data.response.size() <= 2000
+        && (request.resource.data.status != 'closed' || request.resource.data.response.size() > 0)
+        && request.resource.data.status in ['submitted','reviewing','closed'];
+    }
+    match /studentDevices/{uid} {
+      allow read: if admin();
+    }
+    match /users/{uid} {
+      allow get: if (authenticated() && request.auth.uid == uid) || admin() || (signedIn() && sameStudent(uid));
+      allow list: if admin();
+      allow create: if admin() && !request.resource.data.keys().hasAny(['password_hint','studentProfileComplete','studentProfileVersion','passwordChangedAtSeconds','passwordResetLock','accessSuspended','accessChangedAtSeconds','accessChangeLease','deviceLogin','deviceRevision','browserSessions']);
+      allow update: if ((admin() && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['password_hint','studentProfileComplete','studentProfileVersion','forcePasswordChange','passwordChangedAtSeconds','passwordResetLock','accessSuspended','accessChangedAtSeconds','accessChangeLease','deviceLogin','deviceRevision','browserSessions']))
+        || ((signedIn() || (consented() && restrictedCoordinator())) && request.auth.uid == uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','photoURL','personalEmail','phone','phoneNumber','updatedAt']) &&
+          (!('student' in roles()) || educator() || restrictedCoordinator() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['photoURL','phoneNumber','phone','personalEmail']))));
+      allow delete: if false;
+    }
+    match /staffDirectory/{uid} {
+      allow read: if educator();
+    }
+    match /classes/{cid} {
+      allow read: if signedIn() && (educator() || (learnerId() != '' && learnerId() in resource.data.get('studentIds',[])));
+      allow create: if educator() && !request.resource.data.keys().hasAny(['classInConfigured'])
+        && request.resource.data.get('attendanceRequired', true) is bool;
+      allow update: if !request.resource.data.diff(resource.data).affectedKeys().hasAny(['classInConfigured'])
+        && request.resource.data.get('attendanceRequired', true) is bool
+        && (manager() || (educator() && teaches(resource.data)))
+        && (!resource.data.get('classInConfigured', false) || admin()
+          || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['teacherId','teacherIds']));
+      allow delete: if (manager() || (educator() && teaches(resource.data)))
+        && (!resource.data.get('classInConfigured', false)
+          || !existsAfter(/databases/$(database)/documents/classInCredentials/$(cid)));
+    }
+    match /classInCredentials/{cid} {
+      allow delete: if admin() && !existsAfter(/databases/$(database)/documents/classes/$(cid));
+    }
+    match /learnerExams/{eid} {
+      allow read: if signedIn() && learnerWorkRead(resource.data);
+      allow get: if signedIn() && directWorkRecipient(exam(eid), learnerId());
+    }
+    match /examAuthorDrafts/{uid} {
+      allow get, create, update, delete: if educator() && request.auth.uid == uid;
+    }
+    function validPaperSetup(e) {
+      return e.get('paperMode', 'single') == 'single' || (
+        e.paperMode == 'multiple' && validExamSchedule(e)
+        && e.paperVariants is list && e.paperVariants.size() >= 2 && e.paperVariants.size() <= 100
+        && e.paperDistribution in ['balanced', 'unique', 'manual'] && e.paperAssignments is map
+      );
+    }
+    function canChangePaperSetup(before, after) {
+      let fields = ['paperMode','paperVariants','paperDistribution','paperAssignments','classId','recipientId','recipientIds','opensAt',
+        'examFormat','totalPoints','points_mc','points_essay','points_code','points_file',
+        'hkico_correctPoint','hkico_wrongPoint','hkico_basePoint','hkico_round'];
+      return (before.get('paperMode', 'single') == 'single' && after.get('paperMode', 'single') == 'single')
+        || !after.diff(before).affectedKeys().hasAny(fields)
+        || (validExamSchedule(before) && request.time < before.opensAt);
+    }
+    match /exams/{eid} {
+      allow read: if manager() || (educator() && assignedToExam(resource.data));
+      allow create: if canSetExamAudience(request.resource.data)
+        && workAudienceValid(request.resource.data)
+        && (!request.resource.data.keys().hasAny(['proctorIds']) || admin())
+        && validPaperSetup(request.resource.data)
+        && (request.resource.data.get('paperMode', 'single') == 'single' || request.time < request.resource.data.opensAt)
+        && compatibleWorkDates(request.resource.data);
+      function canEditExam(before, after) {
+        let accountRoles = roles();
+        return 'admin' in accountRoles || ('teacher' in accountRoles
+          && !after.diff(before).affectedKeys().hasAny(['proctorIds'])
+          && (before.get('proctorIds', []).size() == 0 || after.classId == before.classId)
+          && assignedToExam(before) && assignedToExam(after));
+      }
+      allow update: if consented() && canEditExam(resource.data, request.resource.data)
+        && workAudienceValid(request.resource.data)
+        && validPaperSetup(request.resource.data) && canChangePaperSetup(resource.data, request.resource.data)
+        && compatibleWorkDates(request.resource.data);
+      allow delete: if monitors(resource.data);
+    }
+    match /examResults/{rid} {
+      allow get: if signedIn() && ((!exists(/databases/$(database)/documents/examResults/$(rid)) && rid.matches('.*_' + request.auth.uid)) ||
+        (resource.data.studentId == request.auth.uid && resource.data.get('status', '') in ['preflight','in_progress','completed']) ||
+        readsResult(resource.data));
+      allow list: if signedIn() && readsResult(resource.data);
+      allow create: if signedIn() && request.resource.data.studentId == request.auth.uid && rid == request.resource.data.examId + '_' + request.auth.uid && attends(request.resource.data.examId)
+        && request.resource.data.keys().hasOnly(progressFields())
+        && studentCanCreateAttempt(exam(request.resource.data.examId), request.resource.data);
+      allow update: if (monitors(exam(resource.data.examId)) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['paperCode','examId','studentId','classId','teacherId'])) || (
+        signedIn() && resource.data.studentId == request.auth.uid && attends(resource.data.examId)
+        && request.resource.data.examId == resource.data.examId && request.resource.data.studentId == resource.data.studentId
+        && resource.data.get('status','preflight') in ['preflight','in_progress']
+        && request.resource.data.get('status','preflight') in ['preflight','in_progress']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(progressFields())
+        && studentCanUpdateAttempt(resource.data.examId, exam(resource.data.examId), resource.data, request.resource.data)
+        && (resource.data.get('submissionState','') != 'pending' || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['screenPeerId','lastActiveAt','violations','tabViolations','visibilityViolations']))
+        && (resource.data.get('status','') != 'in_progress' || request.resource.data.startedAt == resource.data.startedAt)
+      );
+      allow delete: if monitors(exam(resource.data.examId));
+    }
+    match /examMonitoring/{examId}/automaticCodeGrades/{studentId} {
+      allow get: if educator() && monitors(exam(examId));
+    }
+    match /examMonitoring/{document=**} { allow read, write: if false; }
+    match /parentExamRevisions/{uid} {
+      allow get: if signedIn() && sameStudent(uid);
+    }
+    match /student_public_reports/{reportId} {
+      function validPublicReport(report) {
+        let lesson = get(/databases/$(database)/documents/lessons/$(report.lessonId)).data;
+        return report.type == 'student_report' && report.classId == lesson.classId
+          && report.studentId in classroom(lesson.classId).get('studentIds', [])
+          && lesson.get('periodicStudentReports', {}).get(report.studentId, {}).get('isPublished', false) == true;
+      }
+      allow get, list: if manager();
+      allow create: if educator() && classWrite(request.resource.data.classId) && validPublicReport(request.resource.data);
+      allow update: if (manager() || (educator() && classWrite(resource.data.get('classId', ''))))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['published','updatedAt'])
+        && (request.resource.data.published == false || validPublicReport(resource.data));
+      allow delete: if manager() || (educator() && classWrite(resource.data.get('classId', '')));
+    }
+    match /student_portfolios/{studentId} {
+      allow read: if manager() || (signedIn() && request.auth.uid == studentId);
+      allow create, update, delete: if signedIn() && (request.auth.uid == studentId || manager());
+    }
+    match /notifications/{notifId} {
+      allow create: if educator();
+      allow read, delete: if signedIn() && request.auth.uid == resource.data.receiverId;
+      allow update: if signedIn() && request.auth.uid == resource.data.receiverId &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+    }
+    match /risk_cases/{caseId} {
+      function caseManager(data) { return admin() || (educator() && teaches(classroom(data.classId))); }
+      allow read: if signedIn() && (caseManager(resource.data) || sameStudent(resource.data.studentId));
+      allow create: if caseManager(request.resource.data) || (signedIn() && sameStudent(request.resource.data.studentId) &&
+        request.resource.data.caseType == 'student_request' && request.resource.data.status == 'new_request' &&
+        !request.resource.data.keys().hasAny(['requiresResponse','studentRespondedAt']) &&
+        (request.resource.data.get('classId','') == '' || learnerId() in classroom(request.resource.data.classId).get('studentIds', [])));
+      allow update: if admin() || (caseManager(resource.data) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['classId','studentId']));
+      allow delete: if manager();
+    }
+    match /submissions/{submissionId} {
+      function assignment(aid) { return get(/databases/$(database)/documents/assignments/$(aid)).data; }
+      function assignmentAccepts(aid, before) {
+        let work = assignment(aid);
+        return work.get('scheduleDisabled', false) != true && validExamSchedule(work) && work.opensAt <= request.time &&
+          (before.get('status', '') == 'returned' ? request.time <= before.get('resubmitBy', null) : request.time < work.closesAt);
+      }
+      function ownsDraftId() { return submissionId.matches('.*_' + request.auth.uid); }
+      function staffRead(data) {
+        // Both reads already require signedIn(), including consent and session checks.
+        let assignedRoles = roles();
+        return 'admin' in assignedRoles || ('teacher' in assignedRoles &&
+          ((data.classId != '' && teaches(classroom(data.classId))) || teachesAssignment(assignment(data.assignmentId))));
+      }
+      function staffWrite(data) {
+        return educator() && ('admin' in roles() || teachesAssignment(assignment(data.assignmentId)));
+      }
+      allow get: if signedIn() && (sameStudent(resource.data.studentId) || staffRead(resource.data)
+        || (ownsDraftId() && !exists(/databases/$(database)/documents/submissions/$(submissionId))));
+      allow list: if signedIn() && (sameStudent(resource.data.studentId) || staffRead(resource.data));
+      allow create: if admin() || (staffWrite(request.resource.data) && request.resource.data.classId == assignment(request.resource.data.assignmentId).classId) || (signedIn() && 'student' in roles() && request.resource.data.studentId == request.auth.uid
+        && submissionId == request.resource.data.assignmentId + '_' + request.auth.uid
+        && request.resource.data.classId == assignment(request.resource.data.assignmentId).classId
+        && workVisibleToLearner(assignment(request.resource.data.assignmentId), request.auth.uid)
+        && assignmentAccepts(request.resource.data.assignmentId, {})
+        && request.resource.data.status in ['draft','submitted']
+        && request.resource.data.keys().hasOnly(['assignmentId','classId','subjectId','teacherId','studentId','answers','status','submittedAt','updatedAt','submissionDate','files','codeFiles','link','note','content','isLate','lastSavedAt']));
+      allow update: if (staffWrite(resource.data) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['assignmentId','studentId','classId'])) ||
+        (signedIn() && resource.data.studentId == request.auth.uid
+        && ((resource.data.status == 'draft' && request.resource.data.status in ['draft','submitted'])
+          || (resource.data.status == 'returned' && request.resource.data.status in ['returned','submitted']
+            && (request.resource.data.status == 'returned' || request.time <= resource.data.resubmitBy)))
+        && workVisibleToLearner(assignment(resource.data.assignmentId), learnerId())
+        && assignmentAccepts(resource.data.assignmentId, resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answers','status','submittedAt','updatedAt','submissionDate','files','codeFiles','link','note','content','isLate','lastSavedAt']));
+      allow delete: if staffWrite(resource.data);
+      match /attempts/{attemptId} {
+        allow read: if signedIn() && (sameStudent(get(/databases/$(database)/documents/submissions/$(submissionId)).data.studentId)
+          || assignmentWrite(assignment(get(/databases/$(database)/documents/submissions/$(submissionId)).data.assignmentId)));
+      }
+    }
+    match /assignments/{assignmentId} {
+      allow read: if assignmentWrite(resource.data);
+      allow create: if workAudienceValid(request.resource.data) && compatibleWorkDates(request.resource.data) && assignmentWrite(request.resource.data);
+      allow update: if workAudienceValid(request.resource.data) && compatibleWorkDates(request.resource.data) && assignmentWrite(resource.data) && assignmentWrite(request.resource.data);
+      allow delete: if assignmentWrite(resource.data);
+    }
+    match /learnerWork/{sid}/{kind}/{workId} {
+      allow read: if signedIn() && learnerId() == sid && kind in ['learnerAssignments', 'learnerExams'];
+    }
+    match /learnerAssignments/{assignmentId} {
+      allow read: if signedIn() && learnerWorkRead(resource.data);
+      allow get: if signedIn() && directWorkRecipient(
+        get(/databases/$(database)/documents/assignments/$(assignmentId)).data, learnerId());
+    }
+    match /learnerReportSignatures/{uid}/items/{lessonId} {
+      allow list: if signedIn() && sameStudent(uid);
+      allow get: if signedIn() && (sameStudent(uid) || (educator()
+        && classWrite(get(/databases/$(database)/documents/lessons/$(lessonId)).data.classId)));
+    }
+    match /learnerLessons/{uid}/items/{lessonId} {
+      allow read: if signedIn() && sameStudent(uid);
+    }
+    match /lessons/{lessonId} {
+      function delegationFields() {
+        return ['attendanceDelegateId', 'attendanceAssignedBy', 'attendanceAssignedAt', 'attendanceTakenBy', 'attendanceTakenAt', 'attendanceHandoverPlan', 'attendanceHandoverReport'];
+      }
+      allow read: if classWrite(resource.data.classId);
+      allow create: if educator() && classWrite(request.resource.data.classId)
+        && !request.resource.data.keys().hasAny(delegationFields())
+        && (request.resource.data.get('studentAttendance', {}) == {}
+          || classroom(request.resource.data.classId).get('attendanceRequired', true));
+      allow update: if educator() && classWrite(resource.data.classId) && classWrite(request.resource.data.classId)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(delegationFields())
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['studentAttendance'])
+          || classroom(request.resource.data.classId).get('attendanceRequired', true))
+        && (resource.data.get('attendanceDelegateId', '') == '' || request.resource.data.classId == resource.data.classId);
+      allow delete: if educator() && classWrite(resource.data.classId);
+    }
+    match /capstone_projects/{projectId} {
+      allow read: if signedIn() && classRead(resource.data.classId);
+      allow create: if educator() && classWrite(request.resource.data.classId);
+      allow update: if educator() && classWrite(resource.data.classId) && classWrite(request.resource.data.classId);
+      allow delete: if educator() && classWrite(resource.data.classId);
+    }
+    match /capstone_submissions/{submissionId} {
+      function projectClass(pid) { return get(/databases/$(database)/documents/capstone_projects/$(pid)).data.classId; }
+      allow read: if capstoneManager(resource.data);
+      function capstoneManager(data) { return admin() || (educator() && classWrite(projectClass(data.projectId))); }
+      allow create: if capstoneManager(request.resource.data);
+      allow update: if capstoneManager(resource.data) && request.resource.data.projectId == resource.data.projectId;
+      allow delete: if capstoneManager(resource.data);
+    }
+    match /weekly_progress_reports/{reportId} {
+      function projectTeacher(report) {
+        return educator() && teaches(classroom(get(/databases/$(database)/documents/capstone_projects/$(report.projectId)).data.classId));
+      }
+      allow read: if admin() || projectTeacher(resource.data);
+      allow create, delete: if admin();
+      allow update: if admin() || (projectTeacher(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['teacherFeedback'])
+        && request.resource.data.teacherFeedback is string);
+    }
+    match /students/{id} {
+      allow read, write: if admin();
+    }
+    match /certificates/{certId} {
+      allow read: if signedIn() && (admin() || sameStudent(resource.data.studentId));
+      allow create, update, delete: if false;
+    }
+    match /pcap_progress/{uid} {
+      allow read: if signedIn() && (educator() || sameStudent(uid));
+      allow create: if (educator() || (signedIn() && request.auth.uid == uid))
+        && !request.resource.data.keys().hasAny(['mockExam','modules','verifiedModules','legacyMinitests','studyClock']);
+      allow update: if (educator() || (signedIn() && request.auth.uid == uid))
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['mockExam','modules','verifiedModules','legacyMinitests','studyClock']);
+      allow delete: if manager();
+    }
+    match /curriculums/{id} {
+      allow get: if educator() && (resource == null || classWrite(resource.data.classId));
+      allow list: if manager();
+      allow create: if educator() && classWrite(request.resource.data.classId)
+        && request.resource.data.classId.matches('[A-Za-z0-9_-]+')
+        && id.matches(request.resource.data.classId + '_[0-9]+');
+      allow update: if educator() && classWrite(resource.data.classId)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['classId','hocPhan']);
+      allow delete: if educator() && classWrite(resource.data.classId);
+    }
+    match /pcap_settings/{key} {
+      allow get: if educator();
+      allow list, create, update, delete: if educator();
+    }
+    match /question_bank/{id} {
+      allow read, write: if educator();
+    }
+    match /user_sessions/{id} {
+      allow read: if manager();
+      allow create: if analyticsOwner(request.resource.data.userId);
+      allow update: if analyticsOwner(resource.data.userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['endedAt','activeSeconds'])
+        && (!request.resource.data.keys().hasAny(['activeSeconds']) ||
+          (request.resource.data.activeSeconds is int && request.resource.data.activeSeconds >= 0));
+    }
+    match /page_views/{id} {
+      allow read: if manager();
+      allow create: if analyticsOwner(request.resource.data.userId);
+      allow update: if analyticsOwner(resource.data.userId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durationMs','durationSeconds','durationSec','leftAt','duration']);
+    }
+    function analyticsOwner(uid) {
+      return signedIn() && request.auth.uid == uid &&
+        get(/databases/$(database)/documents/privacyPreferences/$(uid)).data.get('analytics',false) == true;
+    }
+    match /{catalog}/{id} {
+      allow read: if catalog in ['subjects','syllabus','learning_materials','pcap_lo_theory','pcap_module_docs','pcap_minitest_sets'] && signedIn();
+      allow read: if catalog == 'pcap_mock_exams' && educator();
+      allow create, update, delete: if catalog in ['syllabus','learning_materials'] && educator();
+      allow create, update, delete: if catalog in ['subjects','pcap_lo_theory','pcap_module_docs','pcap_mock_exams','pcap_minitest_sets'] && admin();
+      allow read: if catalog in ['_trash','admin_audit_log'] && admin();
+    }
+  }
+}

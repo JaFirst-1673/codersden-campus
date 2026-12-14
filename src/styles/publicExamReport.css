@@ -1,0 +1,58 @@
+.public-exam-report {
+    display: grid;
+    gap: 16px;
+    width: min(100%, 960px);
+    margin-inline: auto;
+    color: #172b49;
+}
+.public-exam-heading, .public-exam-panel {
+    padding: clamp(16px, 3vw, 30px);
+    border: 1px solid #d6e2f1;
+    border-radius: 16px;
+    background: #fff;
+}
+.public-exam-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(135deg, #fff, #edf5ff);
+}
+.public-exam-heading > div:first-child { flex: 1 1 240px; min-width: 0; }
+.public-exam-heading h2, .public-exam-panel h3, .public-exam-section h4 { margin: 0; overflow-wrap: anywhere; }
+.public-exam-heading h2 { font-size: clamp(22px, 4vw, 36px); }
+.public-exam-heading p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.public-exam-score { padding: 10px 16px; border-radius: 12px; background: #dbeafe; color: #184c89; }
+.public-exam-score strong { font-size: 32px; line-height: 1; }
+.public-exam-score span, .public-exam-section small { font-size: 13px; color: #475e7b; }
+.public-exam-panel h3 { font-size: 21px; }
+.public-exam-feedback { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 0; }
+.public-exam-section { margin-top: 18px; }
+.public-exam-section > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
+.public-exam-section h4 { font-size: 16px; }
+.public-exam-section small { margin-inline-start: 6px; font-weight: 500; }
+.public-exam-section ul {
+    padding: 0;
+    margin: 8px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 122px), 1fr));
+    gap: 8px;
+    list-style: none;
+}
+.public-exam-section li {
+    display: grid;
+    gap: 3px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #edf3fa;
+    color: #244d7a;
+}
+.public-exam-section li[data-status="correct"] { background: #e0f4eb; color: #12614a; }
+.public-exam-section li[data-status="wrong"] { background: #fbe8e8; color: #8d2829; }
+.public-exam-section li[data-status="blank"], .public-exam-section li[data-status="excluded"] { background: #f1f3f7; color: #465674; }
+.public-exam-section li span { font-size: 13px; }
+
+.public-exam-report { grid-template-columns: minmax(0, 1fr); }
+.public-exam-panel { min-width: 0; }
+.public-exam-panel > .published-rich-text { margin-top: 10px; }

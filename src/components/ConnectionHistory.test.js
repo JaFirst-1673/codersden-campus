@@ -1,0 +1,23 @@
+import { settle } from '../testUtils/settle';
+import React from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import ConnectionHistory from './ConnectionHistory';
+import { monitoringApi } from '../services/proctoring/monitoringApi';
+jest.mock('../services/proctoring/monitoringApi');
+beforeEach(() => { jest.useFakeTimers(); jest.resetAllMocks(); });
+afterEach(() => jest.useRealTimers());
+test('loads persisted history, filters selected student and pages older events', async () => {
+    monitoringApi.mockResolvedValueOnce({ entries: [{ id: '1', studentId: 'a', state: 'disconnected', time: 100 }, { id: '2', studentId: 'b', state: 'receiving', time: 200 }], cursor: 'next' });
+    const { unmount } = render(<ConnectionHistory examId="exam" selectedStudentId="a" students={[{ studentId: 'a', displayName: 'An' }, { studentId: 'b', displayName: 'Bình' }]} />);
+    await settle();
+    expect(screen.getByText('An')).toBeInTheDocument();
+    expect(screen.queryByText('Bình')).toBeNull();
+    monitoringApi.mockResolvedValueOnce({ entries: [{ id: '0', studentId: 'a', state: 'receiving', time: 50, peerChanged: true }], cursor: null });
+    fireEvent.click(screen.getByText('Xem lịch sử cũ hơn')); await settle();
+    expect(monitoringApi).toHaveBeenLastCalledWith('exam', 'connections', { cursor: 'next' });
+    expect(screen.getByText(/Đổi phiên chia sẻ/)).toBeInTheDocument();
+    unmount();
+    const count = monitoringApi.mock.calls.length;
+    await act(async () => { jest.advanceTimersByTime(10000); });
+    expect(monitoringApi).toHaveBeenCalledTimes(count);
+});

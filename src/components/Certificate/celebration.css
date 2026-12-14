@@ -1,0 +1,575 @@
+.celebrate-modal .ant-modal-content,
+.celebrate-modal .ant-modal-container {
+  padding: 0 !important;
+  border-radius: 26px !important;
+  background: white !important;
+  overflow: hidden;
+}
+.celebrate-modal .ant-modal-close {
+  background: #08255788 !important;
+  color: white !important;
+  border-radius: 50% !important;
+}
+.denCheers {
+  color: #0d2248;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 790px) {
+  .celebrate-modal {
+    width: min(500px, calc(100vw - 24px)) !important;
+  }
+}
+@keyframes denFloat {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes denSpark {
+  from {
+    opacity: 0.3;
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1.18) rotate(15deg);
+  }
+}
+@keyframes denShine {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+.denCheers button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.denCheers button:focus-visible {
+  outline: 3px solid orange;
+}
+.denCheers {
+  position: relative;
+  display: grid;
+  grid-template-columns: 54% 46%;
+  width: min(990px, 100%);
+  background: white;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px #030d22aa;
+  animation: denArrive 0.65s both;
+}
+.denCheers article {
+  padding: 38px 40px 40px;
+}
+.denCheers header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.denCheers header img {
+  width: 119px;
+}
+.denCheers header span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #597393;
+  border-left: 1px solid #ced8e7;
+  padding-left: 15px;
+  font-weight: 600;
+}
+.denCheers h1 {
+  font-size: clamp(28px, 3.3vw, 39px);
+  line-height: 1.24;
+  letter-spacing: -1.4px;
+  margin: 31px 0 16px;
+}
+.denCheers h1 b {
+  color: #1459e2;
+}
+.denCheers p {
+  color: #415575;
+  margin: 0 0 22px;
+}
+.denCheers strong {
+  color: #132e59;
+}
+.denCheers section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+  background: #f2f7ff;
+  border: 1px solid #dce9fc;
+  padding: 15px 0;
+  border-radius: 16px;
+  text-align: center;
+}
+.denCheers section div + div {
+  border-left: 1px solid #d5e3f7;
+}
+.denCheers section b {
+  font-size: 23px;
+  color: #114bbe;
+  display: block;
+}
+.denCheers section span {
+  font-size: 12px;
+  color: #435c80;
+}
+.denCheers blockquote {
+  margin: 23px 0;
+  padding-left: 15px;
+  border-left: 3px solid #ffbd41;
+  color: #354b6b;
+  font-size: 14px;
+}
+.denCheers blockquote b {
+  display: block;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.denCheers .view {
+  background: #1459e7;
+  color: white;
+  border-radius: 12px;
+  padding: 13px 22px;
+  box-shadow: 0 6px 15px #144fe328;
+}
+.denCheers .view:hover {
+  background: #093eb7;
+}
+.denCheers .view span {
+  margin-left: 14px;
+}
+.denCheers aside {
+  background: radial-gradient(ellipse at 50% 50%, #4cbaff, var(--hue) 53%, #0838b5);
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.denCheers aside:before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 8deg, #ffffff0c 0deg 8deg, transparent 9deg 22deg);
+}
+.denCheers .scene {
+  width: 85%;
+  position: relative;
+  aspect-ratio: 1/1.12;
+}
+.denCheers .dog {
+  position: absolute;
+  top: -5%;
+  left: 19%;
+  width: 62%;
+  animation:
+    denBounceIn 0.8s 0.12s both,
+    denFloat 3s 1s infinite;
+}
+.denCheers .paper {
+  position: absolute;
+  bottom: 1%;
+  left: 0;
+  width: 100%;
+  padding: 0;
+  transform: rotate(-5deg);
+  box-shadow: 0 18px 40px #03277180;
+  transition: transform 0.25s;
+  cursor: zoom-in;
+}
+.denCheers .paper img {
+  width: 100%;
+  display: block;
+}
+.denCheers .paper:hover {
+  transform: rotate(0) scale(1.04);
+}
+.denCheers h1 {
+  color: #0d2248;
+  font-weight: 750;
+}
+.denCheers .controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.denCheers .sound {
+  font-size: 13px;
+  color: #365b95;
+}
+.denCheers .scene i {
+  position: absolute;
+  font: bold 23px monospace;
+  color: #ffe79d;
+  animation: denSpark 1.6s infinite alternate;
+}
+.denCheers .paper {
+  animation: denLand 0.95s 0.4s backwards;
+  overflow: hidden;
+  background: white;
+}
+.denCheers .paper:hover {
+  scale: 1.03;
+}
+.denCheers .paper:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, #ffffffaa, transparent 65%);
+  animation: denShine 1.8s 1.3s both;
+}
+.denCheers .legacy {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  width: 100%;
+  background: white;
+  padding: 12px;
+  text-align: center;
+  border-radius: 12px;
+}
+@media (max-width: 790px) {
+  .denCheers {
+    display: flex;
+    flex-direction: column;
+    width: min(500px, 100%);
+    border-radius: 20px;
+  }
+  .denCheers aside {
+    order: -1;
+    height: 235px;
+  }
+  .denCheers .scene {
+    width: 190px;
+  }
+  .denCheers article {
+    padding: 22px;
+  }
+  .denCheers header img {
+    width: 96px;
+  }
+  .denCheers h1 {
+    margin: 18px 0 12px;
+    font-size: 27px;
+  }
+  .denCheers p {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .denCheers section {
+    padding: 10px 0;
+  }
+  .denCheers section b {
+    font-size: 20px;
+  }
+  .denCheers section span {
+    font-size: 11px;
+  }
+  .denCheers blockquote {
+    margin: 16px 0;
+  }
+  .denCheers .view {
+    width: 100%;
+  }
+  .denCheers .controls {
+    justify-content: center;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .denCheers,
+  .denCheers *,
+  .denCheers *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .denSky,
+  .denCheers .paper:after {
+    display: none;
+  }
+}
+
+.celebrate-modal.denMedalModal {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  top: 0 !important;
+  vertical-align: top !important;
+}
+.denMedalModal .ant-modal-container,
+.denMedalModal .ant-modal-content {
+  border-radius: 0 !important;
+  background: #081a40 !important;
+}
+.denSky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2100;
+}
+.denMedal button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.denMedal h2 {
+  color: white;
+  overflow-wrap: anywhere;
+}
+.denMedal > div {
+  max-width: min(90vw, 800px);
+  overflow-wrap: anywhere;
+}
+.denMedal button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.denMedal {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: white;
+  z-index: 7;
+  overflow: auto;
+  background: radial-gradient(circle at 50% 44%, #1549a0 0%, #081a40 45%, #030c21 85%);
+  padding: 42px 18px;
+}
+.denMedal span {
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9de6ff;
+}
+.denMedal h2 {
+  margin: 12px 0 5px;
+  letter-spacing: -1px;
+  font-size: clamp(25px, 5vw, 40px);
+  line-height: 1.2;
+}
+.denMedal p {
+  color: #c3dafa;
+  font-size: 16px;
+}
+.denMedal .unlock {
+  border-radius: 50px;
+  color: #172445;
+  font-weight: 700;
+  background: linear-gradient(125deg, #fff8d2, #ffcd64);
+  padding: 14px 32px;
+  box-shadow: 0 0 40px #ffb61d40;
+  transition: transform 0.2s;
+}
+.denMedal .unlock:hover {
+  transform: translateY(-3px);
+}
+.denMedal .seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(44vw, 28svh, 218px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 56px auto;
+  background: repeating-conic-gradient(#ffde82 0 1deg, #c87e25 1deg 2deg);
+  box-shadow:
+    0 0 0 3px #ffe8a8,
+    0 12px 0 #945719,
+    0 20px 80px #ffb84c55;
+  animation: denHovering 3s infinite ease-in-out;
+  perspective: 700px;
+}
+.denMedal .coin {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 20%, #fff, #fff6da 55%, #efbd54);
+  border: 5px solid #ffdb7b;
+  box-shadow:
+    inset 0 0 0 2px #c68f3c,
+    inset 0 0 0 7px #fff3c3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.denMedal .coin img {
+  width: 61%;
+}
+.denMedal .coin:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 33%, #fff9, transparent 65%);
+  animation: denGleam 2.8s infinite;
+  pointer-events: none;
+}
+.denMedal .orbit {
+  position: absolute;
+  inset: -18%;
+  border: 1px solid #a1e5ff45;
+  border-radius: 50%;
+  animation: denOrbit 8s linear infinite;
+}
+.denMedal .orbit:before,
+.denMedal .orbit:after {
+  content: '✦';
+  position: absolute;
+  color: #ffe196;
+  text-shadow: 0 0 14px gold;
+  font-size: 27px;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+.denMedal .orbit:after {
+  left: 100%;
+  font-size: 17px;
+}
+.denMedal .orbit.second {
+  inset: -30%;
+  animation: denOrbit 13s linear infinite reverse;
+  border-style: dashed;
+}
+.denMedal.go {
+  animation: denVanish 0.24s 0.62s both;
+}
+.denMedal.go .seal {
+  animation: denUnlock 0.82s both;
+}
+.denMedal.go .unlock,
+.denMedal.go h2,
+.denMedal.go p,
+.denMedal.go span {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.denCheers h1,
+.denCheers article p,
+.denCheers section div,
+.denCheers blockquote,
+.denCheers .controls {
+  animation: denRise 0.55s 0.25s both;
+}
+.denCheers article p {
+  animation-delay: 0.42s;
+}
+.denCheers section div {
+  animation-delay: 0.65s;
+}
+.denCheers section div:nth-child(2) {
+  animation-delay: 0.77s;
+}
+.denCheers section div:nth-child(3) {
+  animation-delay: 0.89s;
+}
+.denCheers blockquote,
+.denCheers .controls {
+  animation-delay: 1s;
+}
+.denMedal .music {
+  color: #d8eaff;
+  font-size: 13px;
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px;
+}
+@keyframes denHovering {
+  50% {
+    transform: translateY(-8px) rotateY(15deg);
+  }
+}
+@keyframes denOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes denGleam {
+  0% {
+    transform: translateX(-110%);
+  }
+  60%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+@keyframes denUnlock {
+  30% {
+    transform: scale(0.78) rotateY(-35deg);
+  }
+  75% {
+    transform: scale(1.22) rotateY(360deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes denVanish {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes denArrive {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  70% {
+    transform: scale(1.015);
+  }
+}
+@keyframes denRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes denBounceIn {
+  0% {
+    transform: translateY(105%) rotate(-10deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(-10%) rotate(4deg);
+  }
+}
+@keyframes denLand {
+  0% {
+    transform: translateY(135%) rotate(18deg) scale(0.5);
+  }
+  65% {
+    transform: translateY(-8%) rotate(-9deg) scale(1.04);
+  }
+}
+@media (max-height: 620px) {
+  .denMedal .seal {
+    margin: 28px auto;
+    width: 22svh;
+  }
+  .denMedal p {
+    margin-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .denMedal *,
+  .denMedal *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .denMedal .coin:after {
+    display: none;
+  }
+}

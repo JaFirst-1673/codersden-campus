@@ -1,0 +1,24 @@
+.edutrack-design :is(.exam-scoreboard,.assignment-scoreboard) .scoreboard-grade-button.ant-btn {
+    height: auto !important;
+    min-height: 32px;
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    color: #164b93 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+}
+.edutrack-design :is(.exam-scoreboard,.assignment-scoreboard) .scoreboard-grade-button.ant-btn:hover {
+    background: #e6f0fd !important;
+    border-color: #c8dbf4 !important;
+}
+.assignment-scoreboard .scoreboard-grading-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.exam-scoreboard .embedded-grading, .assignment-scoreboard .embedded-grading { min-height: 100%; }

@@ -1,0 +1,311 @@
+/* App-wide visual contract. Explicit legacy adapters avoid touching lesson HTML,
+   code editors, canvases, certificates, or content authored by teachers. */
+body.edutrack-design {
+  --ui-primary:var(--cd-blue); --ui-primary-hover:var(--cd-blue-hover); --ui-primary-soft:var(--cd-blue-soft);
+  --ui-canvas:var(--cd-bg); --ui-surface:var(--cd-surface); --ui-subtle:var(--cd-bg);
+  --ui-text:var(--cd-ink); --ui-muted:var(--cd-muted); --ui-border:var(--cd-border);
+  --ui-radius:var(--cd-radius-lg); --ui-control-radius:var(--cd-radius);
+  --ui-shadow:var(--cd-shadow);
+  --ui-shadow-hover:0 6px 22px rgba(15,23,42,.08);
+  --ui-font:var(--cd-font-body);
+  --page-ink:var(--ui-text); --page-muted:var(--ui-muted); --page-surface:var(--ui-canvas);
+  background:var(--ui-canvas); color:var(--ui-text); font-family:var(--ui-font);
+  --surface-glass:var(--ui-surface); --surface-glass-hover:var(--ui-subtle); --surface-glass-active:var(--ui-primary-soft);
+  --surface-glass-border:var(--ui-border); --shadow-glass:var(--ui-shadow); --shadow-glass-hover:var(--ui-shadow-hover);
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:var(--cd-radius-lg);
+}
+/* Keep the hand-drawn outlines legible at toolbar and navigation sizes. */
+[data-koboyo-icon] svg path {
+  stroke:currentColor;
+  stroke-width:.34px;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+.edutrack-design .et-light-pages {
+  --surface-glass:var(--ui-surface); --surface-glass-hover:var(--ui-subtle); --surface-glass-active:var(--ui-primary-soft);
+  --surface-glass-border:var(--ui-border); --shadow-glass:var(--ui-shadow); --shadow-glass-hover:var(--ui-shadow-hover);
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:var(--cd-radius-lg);
+}
+.edutrack-design :is(.lg-bg-aurora,.aurora-theme-wrapper,.sc-wrapper) {
+  background:var(--ui-canvas)!important; font-family:var(--ui-font)!important;
+}
+
+.edutrack-design :is(.lg-card,.lg-glass,.lg-surface,.liquid-glass,.glass-card,.sc-glass,.sc-solid,.lm-sidebar,.lm-card,.lm-row,.class-card,.gb-class-card,.gb-hp-card,.gb-stat,.student-card,.stat-tile,.rubric-cat-card) {
+  border-radius:var(--ui-radius)!important;
+  border-color:var(--ui-border)!important;
+  box-shadow:var(--ui-shadow)!important;
+  backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+}
+.edutrack-design :is(.lg-card,.lg-glass,.lg-surface,.liquid-glass,.glass-card,.sc-glass,.sc-solid,.lm-sidebar,.lm-card,.lm-row,.class-card,.gb-class-card,.gb-hp-card,.gb-stat,.student-card,.stat-tile,.rubric-cat-card):not(.legacy-page-hero):not(.legacy-colored-stat) {
+  background-color:var(--ui-surface)!important;
+  --page-ink:var(--ui-text); --page-muted:var(--ui-muted);
+}
+.edutrack-design :is(.lg-card,.class-card,.lm-card,.gb-class-card):hover { box-shadow:var(--ui-shadow-hover)!important; transform:translateY(-2px); }
+.edutrack-design :is(.legacy-page-hero,.student-hero,.pcapp-hero,.pcapp-hero-pad) {
+  background:var(--cd-bg)!important; color:var(--ui-text);
+  --page-ink:var(--ui-text); --page-muted:var(--ui-muted);
+  border-radius:var(--ui-radius)!important; box-shadow:none!important;
+}
+.edutrack-design :is(.pcapp-hero,.pcapp-hero-pad) {
+  background:var(--cd-blue-hover)!important;
+  --page-ink:#fff; --page-muted:#eff6ff; color:#fff;
+}
+.edutrack-design .syl-hero .lg-surface {
+  background:var(--ui-surface)!important; border-color:var(--ui-border)!important;
+}
+.edutrack-design :is(h1,h2,h3,h4,h5,h6,.ant-card-head-title,.ant-modal-title,.ant-drawer-title) {
+  font-family:var(--cd-font-heading);
+}
+.edutrack-design :is(code,pre,kbd,samp) { font-family:var(--cd-font-code); }
+/* Native Ant components share one form/table language, including body portals. */
+.edutrack-design .ant-btn { font-family:var(--ui-font); font-weight:600; border-radius:var(--ui-control-radius)!important; letter-spacing:normal!important; }
+.edutrack-design .ant-btn:not(.ant-btn-circle):not(.ant-btn-icon-only) { min-height:32px; }
+.edutrack-design :is(.ant-btn-primary,.lg-btn:not(.lg-btn--secondary):not(.lg-btn--danger):not(.lg-btn--success),.btn-glow,.btn-glow-blue,.btn-indigo,.sc-btn-glow):not(:disabled):not(.ant-btn-disabled) {
+  background:var(--ui-primary)!important; color:#fff!important; border-color:var(--ui-primary)!important;
+  --page-ink:#fff; --page-muted:#eff6ff;
+  box-shadow:0 2px 6px rgba(37,99,235,.16)!important;
+}
+.edutrack-design :is(.ant-btn-primary,.btn-glow,.sc-btn-glow):not(:disabled):not(.ant-btn-dangerous):hover { background:var(--ui-primary-hover)!important; }
+.edutrack-design .ant-btn-primary.ant-btn-dangerous:not(:disabled) { background:#b91c1c!important; border-color:#b91c1c!important; }
+.edutrack-design .ant-btn:disabled { background:#f1f5f9!important; border-color:var(--ui-border)!important; color:var(--ui-muted)!important; box-shadow:none!important; }
+.edutrack-design :is(.btn-glow,.btn-glow-blue,.sc-btn-glow)::before { display:none; }
+.edutrack-design :is(.ant-input-affix-wrapper,.ant-select-selector,.ant-picker,.ant-input-number) { border-radius:var(--ui-control-radius)!important; }
+.edutrack-design :is(.ant-input,.ant-input-affix-wrapper,.ant-input-number,.ant-select-selector,.ant-picker):not(:where(
+  :disabled, :focus-within, [class*="-status-"], .ant-select-focused *, .ant-select-disabled *, [class*="-status-"] > .ant-select-selector
+)) { border-color:var(--cd-control-border); }
+.edutrack-design .ant-form-item-label>label { font-size:13px; font-weight:600; }
+.edutrack-design .ant-form-item-explain-error { font-size:12px; line-height:1.6; }
+.edutrack-design .ant-table { border-radius:var(--ui-radius); }
+.edutrack-design .ant-table-thead>tr>th { background:var(--ui-subtle)!important; color:var(--ui-muted)!important; font-size:12px; font-weight:700; letter-spacing:.3px!important; border-bottom:1px solid var(--ui-border)!important; }
+.edutrack-design .ant-table-tbody>tr>td { border-bottom-color:var(--ui-border)!important; }
+.edutrack-design .ant-pagination-item-active { border-color:var(--ui-primary); background:var(--ui-primary-soft); }
+.edutrack-design .ant-tag { border-radius:6px!important; font-weight:600; }
+.edutrack-design .ant-tabs-tab { font-weight:600; }
+.edutrack-design :is(.ant-modal-content,.ant-drawer-content) { color:var(--ui-text); background:#fff!important; }
+.edutrack-design .ant-modal-content { border:1px solid var(--ui-border); border-radius:16px!important; box-shadow:0 16px 64px #17223824!important; }
+.edutrack-design .ant-modal-header { background:#fff!important; }
+.edutrack-design .ant-modal-title { color:var(--ui-text)!important; font-size:18px; }
+.edutrack-design :is(.sc-gradient-text,.gradient-text-super) { color:var(--ui-primary)!important; background:none!important; -webkit-text-fill-color:currentColor!important; filter:none!important; }
+/* Ant controls draw focus and validation on their own border or wrapper. */
+.edutrack-design :is(button,a,input,textarea,select,[tabindex]):focus-visible:not(:where(
+  .ant-input, .ant-checkbox-input, .ant-radio-input,
+  :is(.ant-input-affix-wrapper,.ant-input-number,.ant-select,.ant-picker,.ant-mentions) :is(input,textarea)
+)) { outline:2px solid var(--cd-focus); outline-offset:2px; }
+.edutrack-design :is(.ant-input-affix-wrapper,.ant-input-number,.ant-select,.ant-picker,.ant-mentions) :is(input,textarea):focus {
+  outline:none;
+  box-shadow:none;
+}
+.edutrack-design .et-content-inner { min-width:0; background:var(--ui-surface); }
+@media(max-width:768px) {
+  .edutrack-design .ant-modal { width:calc(100% - 24px)!important; max-width:calc(100% - 24px)!important; margin:12px auto!important; top:0; }
+  .edutrack-design .ant-modal-content { height:auto!important; max-height:calc(100dvh - 24px); padding:20px!important; }
+  .edutrack-design .ant-modal-body { min-height:0; overflow:auto; }
+  .edutrack-design :is(.pcapp-page-pad,.pcapp-hero-pad) { padding-left:16px!important; padding-right:16px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .edutrack-design :is(.lg-card,.sc-card-hover,.class-card,.lm-card,.ant-btn) { transition:none!important; transform:none!important; }
+}
+/* Data presentation keeps hierarchy without oversized headings or heavy glow. */
+.edutrack-design .ant-table-wrapper .ant-table-thead>tr>th { background:var(--ui-subtle)!important; color:var(--ui-muted)!important; }
+.edutrack-design :is(.card-title,.sc-gradient-text) { font-weight:700!important; }
+.edutrack-design :is(.lg-stat__label,.lg-stat__sub,.lg-rank) { color:var(--page-muted,var(--ui-muted)); }
+.edutrack-design .ant-modal-title :is(h2,h3,h4,span:not(.anticon)) { color:var(--ui-text)!important; }
+.edutrack-design .ant-drawer-title { color:var(--ui-text); font-weight:700; }
+.edutrack-design .ant-input::placeholder, .edutrack-design .ant-select-selection-placeholder { color:#58677a!important; }
+.edutrack-design .lg-modal:not(.ant-modal) {
+  background:var(--ui-surface); color:var(--ui-text); border:1px solid var(--ui-border);
+  --page-ink:var(--ui-text); --page-muted:var(--ui-muted);
+  border-radius:var(--ui-radius); box-shadow:0 16px 64px #17223824;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+/* Compact, readable controls on white surfaces. */
+.edutrack-design .ant-btn-default:not(:disabled):not(.ant-btn-dangerous),
+.edutrack-design .btn-ai:not(:disabled) {
+  color:var(--ui-primary-hover)!important; background:var(--ui-subtle)!important; border-color:var(--ui-border)!important;
+  opacity:1; text-shadow:none!important; filter:none!important;
+  backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+}
+.edutrack-design .ant-btn-default:not(:disabled):hover,
+.edutrack-design .btn-ai:not(:disabled):hover { background:var(--ui-primary-soft)!important; border-color:var(--ui-primary)!important; }
+.edutrack-design .syl-hero .syl-hero-badge,
+.edutrack-design .syl-hero .syl-hero-stat {
+  background:var(--ui-surface); border:1px solid var(--ui-border); border-radius:var(--cd-radius);
+  --page-ink:var(--ui-text); --page-muted:var(--ui-muted);
+}
+.edutrack-design .syl-hero .anticon { color:#047857!important; }
+.edutrack-design .syl-hero > .syl-anim { background:transparent; border:0; box-shadow:none; }
+.edutrack-design .lg-stat { background:#fff!important; border:1px solid var(--ui-border)!important; border-radius:14px!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+/* Page surfaces use the Light Tech canvas without the legacy aurora layers. */
+.edutrack-design .lg-bg-aurora::before,
+.edutrack-design .lg-bg-aurora::after,
+.edutrack-design .lg-bg-aurora-orb { display:none; }
+/* Focused layout refinements; avoid applying input-box styles to nested inputs. */
+.edutrack-design .lm-search .ant-input-affix-wrapper { min-height:42px; padding:8px 12px!important; }
+.edutrack-design .lm-search .ant-input-affix-wrapper > input.ant-input { height:auto!important; min-height:0!important; padding:0!important; border:0!important; box-shadow:none!important; background:transparent!important; border-radius:0!important; line-height:24px!important; }
+.assignment-filter-panel { container: assignment-filters / inline-size; }
+.assignment-filter-panel .cd-filter-heading { margin-bottom:16px; }
+.assignment-filter-panel .cd-filter-heading .ant-btn { min-height:40px; }
+.assignment-filter-panel .assignment-overview {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-bottom:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--cd-border);
+}
+.assignment-result-count { margin:4px 0 0; }
+.assignment-list-panel > .assignment-list-table { background:#fff; border:1px solid var(--cd-border); border-radius:12px; }
+.assignment-list-panel .assignment-list-table .ant-table :is(th,td).ant-table-cell { padding:10px 12px; }
+.assignment-list-panel .ant-table-content { border-radius:11px; }
+.assignment-list-title { display:flex; align-items:center; gap:10px; overflow-wrap:anywhere; }
+.assignment-list-title small { display:block; color:var(--cd-muted); }
+.assignment-list-icon { display:grid; place-items:center; inline-size:34px; block-size:34px; flex:none; border-radius:8px; background:var(--cd-blue-soft); color:var(--cd-blue-hover); }
+.assignment-list-class { overflow-wrap:anywhere; }
+.assignment-list-formats { display:flex; flex-wrap:wrap; gap:4px; }
+.assignment-list-formats .ant-tag, .assignment-list-deadline .ant-tag { margin-inline-end:0; }
+.assignment-list-deadline { display:grid; gap:3px; justify-items:start; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.assignment-filters {
+  display:grid;
+  grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr) minmax(152px, .6fr);
+  gap:12px 16px;
+}
+.assignment-filter-field { display:grid; align-content:start; gap:5px; min-width:0; color:var(--cd-muted); font-size:13px; }
+.assignment-filter-field > :is(.ant-select,.ant-input-affix-wrapper) { width:100%; min-height:44px; height:auto; }
+.assignment-filter-field .ant-input-prefix { margin-inline-end:8px; color:var(--cd-muted); }
+.assignment-filter-class .ant-select .ant-select-selector { min-height:44px; height:auto; padding-block:4px; }
+.assignment-filter-class .ant-select .ant-select-selection-wrap::after { line-height:34px; }
+.assignment-filter-class .ant-select .ant-select-selection-item,
+.assignment-class-options .ant-select-item-option-content { white-space:normal; overflow-wrap:anywhere; text-overflow:clip; line-height:1.4; }
+.assignment-filter-class .ant-select .ant-select-selection-item { padding-inline-end:26px; }
+.assignment-class-options .ant-select-item-option-content { padding-block:2px; }
+@container assignment-filters (max-width:700px) {
+  .assignment-filters { grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); }
+  .assignment-filter-class { grid-column:1 / -1; }
+}
+@container assignment-filters (max-width:400px) {
+  .assignment-filters { grid-template-columns:minmax(0, 1fr); }
+  .assignment-filter-panel .assignment-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:768px) {
+}
+.edutrack-design .lm-search.ant-input-affix-wrapper > input.ant-input { height:auto!important; min-height:0!important; padding:0!important; border:0!important; border-radius:0!important; box-shadow:none!important; background:transparent!important; line-height:24px!important; }
+@media(max-width:768px) {
+  .edutrack-design .db-root .dashboard-stat { padding:14px!important; }
+}
+
+/* Assignment list: readable cards and compact controls on phones. */
+.assignment-mobile-list { display:grid; gap:12px; min-width:0; }
+.assignment-mobile-card { min-width:0; padding:16px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; }
+.assignment-mobile-card h3 { font-size:16px; line-height:1.5; margin:10px 0 6px; color:#172238; overflow-wrap:anywhere; }
+.assignment-mobile-card p { font-size:12px; line-height:1.5; margin:6px 0; color:#475569; overflow-wrap:anywhere; }
+.assignment-mobile-meta { display:flex; justify-content:space-between; gap:8px; font-size:11px; font-weight:600; color:#64748b; }
+.assignment-mobile-formats { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0; }
+.assignment-mobile-formats > span { padding:3px 8px; border-radius:6px; background:var(--cd-bg); color:var(--cd-blue-hover); font-size:11px; }
+.assignment-mobile-actions { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px solid #edf0f5; padding-top:12px; margin-top:12px; }
+.edutrack-design .assignment-mobile-actions .ant-btn { height:40px!important; padding:0 12px!important; font-size:12px!important; white-space:nowrap; }
+@media(max-width:767px) {
+  .edutrack-design .assignment-page { padding:12px 12px 88px!important; min-height:0!important; }
+}
+@media(max-width:767px) {
+  .edutrack-design .em-root[style*="padding"], .edutrack-design .cp-root[style*="padding"] { padding:12px 12px 88px!important; }
+  .edutrack-design .em-root .exam-card { min-width:0; }
+  .edutrack-design .em-root .exam-card-body { padding:14px!important; }
+  .edutrack-design .em-root .stat-card-em { min-height:0!important; padding:12px!important; }
+  .edutrack-design .cp-root .student-card { padding:14px!important; min-width:0; }
+  .edutrack-design .cp-root .cp-stats-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:10px!important; }
+  .edutrack-design .cp-root .ant-space { max-width:100%; flex-wrap:wrap; }
+  .edutrack-design .cp-root .ant-space-item { min-width:0; max-width:100%; }
+  .edutrack-design .cp-root .ant-btn { white-space:normal; min-height:40px; height:auto; }
+  .edutrack-design .cp-root img, .edutrack-design .cp-root iframe { max-width:100%; }
+  .edutrack-design .cp-root .ant-table-content { overflow-x:auto!important; }
+}
+@media(max-width:767px) {
+  .edutrack-design .em-root .ant-table-content,
+  .edutrack-design .sgm-root .ant-table-content,
+  .edutrack-design .assignment-page .ant-table-content { overflow-x:auto!important; }
+  .edutrack-design .em-root .ant-table { min-width:680px; }
+}
+.exam-question-toggle { display:none; }
+@media(max-width:767px) {
+  .edutrack-design .mobile-exam-room { height:100dvh!important; min-width:0; overflow:hidden; }
+  .exam-question-toggle { display:block; border:0; border-bottom:1px solid #e2e8f0; padding:10px 12px; background:var(--cd-bg); color:var(--cd-blue-hover); font-weight:600; }
+  .ssm-root > .custom-scrollbar { padding:12px!important; }
+  .ssm-root > div[style*="sticky"] { padding:12px!important; position:relative!important; }
+  .ssm-root > div[style*="sticky"] > div { flex-wrap:wrap; min-width:0; }
+  .ssm-root .ant-space { max-width:100%; flex-wrap:wrap; }
+  .ssm-root .ant-radio-wrapper, .mobile-exam-room .ant-radio-wrapper { width:100%; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+  .ssm-root .ant-radio-wrapper > span:last-child, .mobile-exam-room .ant-radio-wrapper > span:last-child { min-width:0; }
+  .ssm-root img, .mobile-exam-room img, .erm3-main img { max-width:100%!important; height:auto!important; }
+  .ssm-root pre, .mobile-exam-room pre, .erm3-main pre { max-width:100%; overflow:auto; }
+  .ssm-root iframe, .mobile-exam-room iframe { max-width:100%; }
+  .ssm-root .ant-tabs, .mobile-exam-room .ant-tabs, .erm3-main { min-width:0; }
+  .ssm-root input, .ssm-root textarea, .mobile-exam-room input, .mobile-exam-room textarea { font-size:16px!important; }
+  .erm3-topbar { height:auto!important; min-height:56px; padding:10px!important; gap:8px!important; flex-wrap:wrap; }
+}
+@media(max-width:767px) {
+  .edutrack-design .student-next-lesson { padding:16px!important; margin-bottom:12px!important; }
+  .student-next-lesson > .ant-row > .ant-col:first-child > div:nth-child(2) { font-size:18px!important; line-height:1.4!important; overflow-wrap:anywhere; }
+  .student-next-lesson > .ant-row > .ant-col:last-child > div { padding:12px!important; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .student-next-lesson > .ant-row > .ant-col:last-child > div > div { margin:0!important; }
+  .student-next-lesson > .ant-row > .ant-col:last-child > div > div:nth-child(2) { font-size:28px!important; color:#2563eb!important; }
+  .edutrack-design .sd3-root { padding:12px 10px 88px!important; }
+  .sd3-root .ant-tabs-content-holder, .sd3-root .ant-tabs-tabpane { min-width:0; }
+  .sd3-root .ant-table-content { overflow-x:auto!important; }
+  .sd3-root .ant-table { min-width:640px; }
+  .sd3-root .ant-space { max-width:100%; flex-wrap:wrap; }
+}
+@media(max-width:767px) {
+  .edutrack-design .student-summary-stat { padding:12px!important; min-height:0!important; }
+  .student-summary-stat > div:first-child { display:none!important; }
+  .student-summary-stat .lg-stat__label { font-size:11px!important; letter-spacing:0!important; color:#475569!important; }
+  .student-summary-stat .lg-stat__value { font-size:27px!important; }
+  .student-next-lesson .ant-col:first-child > div:first-child span { color:var(--cd-blue-hover)!important; letter-spacing:.3px!important; }
+}
+@media(max-width:767px) {
+ .edutrack-design .syl-stats-row { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px!important; }
+ .edutrack-design .syl-hero-stat { min-width:0!important; padding:14px!important; }
+ .pcap-root .pcap-fu > div { min-width:0; }
+ .pcap-root .ant-tag { white-space:normal!important; height:auto; overflow-wrap:anywhere; }
+ .edutrack-design .sc-wrapper { padding:12px 10px 88px!important; }
+ .sc-wrapper select, .sc-wrapper input, .sc-wrapper textarea { max-width:100%; font-size:16px!important; }
+}
+@media(max-width:767px) {
+ .pcap-theory-hub { height:auto!important; padding-bottom:80px; }
+ .pcap-theory-hub > div:first-child { height:auto!important; padding:10px!important; flex-wrap:wrap; gap:8px!important; }
+ .pcap-theory-hub > div:first-child > div:nth-child(3) { margin:0!important; width:100%; }
+ .pcap-theory-hub > div:first-child > div:nth-child(3) > button { flex:1; min-height:40px; }
+ .pcap-reading-layout { flex-direction:column; height:auto!important; }
+ .pcap-reading-layout > div:first-child { width:100%!important; max-height:230px; overflow:auto; }
+ .pcap-reading-layout > div:last-child { min-width:0; width:100%; overflow:visible!important; }
+ .pcap-reading-layout > div:last-child > div { padding:16px!important; min-width:0; }
+ .pcap-reading-layout pre { max-width:100%; overflow-x:auto; }
+ .pcap-doc-content { overflow-wrap:anywhere; }
+ .pcap-doc-content img { max-width:100%; height:auto; }
+ .pcap-doc-content table { display:block; max-width:100%; overflow-x:auto; }
+}
+
+@media(max-width:767px) {
+ .edutrack-design .pcapp-root .pcapp-hero { padding:20px 16px!important; }
+ .pcapp-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+ .pcapp-summary-grid > div { min-width:0; }
+ .pcapp-root .pcapp-page-pad { padding:16px 12px 90px!important; }
+ .pcapp-module-card > div:first-child { gap:8px; }
+ .pcapp-module-card > div:first-child > div:first-child { min-width:0; flex:1; }
+ .pcapp-module-card > div:first-child > div:first-child > div:last-child { min-width:0; }
+ .pcapp-root .pcapp-glass { min-width:0; }
+ .pcapp-root .ant-space { flex-wrap:wrap; max-width:100%; }
+ .pcapp-root pre { overflow:auto; max-width:100%; }
+ .pcapp-root .pcapp-watermark { display:none; }
+}
+
+@media(max-width:767px) {
+ .sd3-root .sd3-task { display:grid!important; grid-template-columns:32px minmax(0,1fr); gap:10px!important; padding:12px!important; }
+ .sd3-root .sd3-task > div:first-child { width:32px!important; height:32px!important; }
+ .sd3-root .sd3-task > div:nth-child(2) > div:first-child { white-space:normal!important; overflow:visible!important; line-height:1.5; }
+ .sd3-root .sd3-task > div:last-child { grid-column:2; justify-content:flex-end; }
+ .sd3-root .sd3-task .ant-btn { min-height:40px; }
+}
+
+.student-exam-cards { display:grid; gap:12px; }
+.student-exam-card { padding:16px; border:1px solid #e2e8f0; border-radius:14px; background:#fff; min-width:0; overflow-wrap:anywhere; }
+.student-exam-meta { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; font-size:12px; color:#475569; }
+.student-exam-action { display:flex; justify-content:flex-end; margin-top:12px; }
+.student-exam-action .ant-btn { min-height:42px; }

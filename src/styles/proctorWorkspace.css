@@ -1,0 +1,169 @@
+.proctor-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.proctor-drawer .ant-drawer-header { border-color: #d8e4f1; }
+.proctor-drawer .ant-drawer-title { color: #173554; }
+.proctor-drawer .ant-drawer-body { padding: 16px; background: #f2f6fb; }
+.proctor-sections { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.proctor-sections button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid #cbd9eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #26486d;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.proctor-sections button[aria-pressed="true"] { background: #e3eefc; border-color: #9bb9dc; color: #153c67; }
+.proctor-sections span { padding: 0 5px; border-radius: 5px; background: #1e487a; color: #fff; }
+
+.proctor-inbox { display: grid; gap: 8px; }
+.proctor-inbox--inline { flex: none; margin-inline: clamp(8px, 1.5vw, 24px); }
+.proctor-inbox--inline:has(.proctor-notice) { margin-block: 8px 2px; }
+.proctor-notice, .proctor-card {
+  border: 1px solid #c9daee;
+  border-radius: 10px;
+  background: #fff;
+  color: #193452;
+  padding: 12px;
+}
+.proctor-notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 6px 10px;
+  background: #edf5ff;
+  border-inline-start: 3px solid #346db1;
+}
+.proctor-inbox--inline .proctor-notice { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 8px 12px; }
+.proctor-notice-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #dbeafb;
+  color: #214f84;
+}
+.proctor-notice-copy strong { display: block; font-size: 14px; }
+.proctor-notice-copy p, .proctor-message-text { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.proctor-inbox--inline .proctor-notice-copy p { max-height: 3.1em; overflow: auto; }
+.proctor-notice-copy small { display: block; margin-top: 4px; color: #486382; }
+.proctor-notice-actions { grid-column: 2 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+.proctor-inbox--inline .proctor-notice-actions { grid-column: 3; }
+.proctor-notice .ant-btn { min-height: 36px; }
+.proctor-notice .ant-btn-primary { background: #234e83; border-color: #234e83; color: #fff; }
+.proctor-feedback, .proctor-empty { margin: 4px 0; padding: 9px 12px; border-radius: 8px; background: #edf4fc; color: #345474; font-size: 13px; }
+.proctor-revoked { text-decoration: line-through; }
+.proctor-card h3 { margin: 0 0 6px; font-size: 15px; }
+.proctor-card p { margin-block: 6px; }
+.proctor-read-history summary { font-weight: 650; cursor: pointer; }
+.proctor-read-history article { border-top: 1px solid #d8e4f1; padding-top: 8px; margin-top: 8px; }
+.proctor-card > header, .proctor-reply > header, .proctor-item-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
+.proctor-recording p, .em-class-countdown span { color: #465f7d; font-size: 13px; }
+.proctor-pill { border-radius: 6px; background: #eaf1fa; color: #2d527b; padding: 3px 7px; font-size: 11px; font-weight: 700; }
+.proctor-pill:is([data-state="pending"], [data-state="urgent"]) { background: #fff2da; color: #794e13; }
+.proctor-pill:is([data-state="resolved"], [data-state="approved"], [data-state="read"]) { background: #e3f3ed; color: #166049; }
+
+.proctor-dialog .ant-modal-content { border: 1px solid #d8e4f1; border-radius: 14px; padding: 0; color: #193452; }
+.proctor-dialog .ant-modal-header { margin: 0; padding: 16px 48px 14px 20px; border-bottom: 1px solid #d8e4f1; border-radius: 14px 14px 0 0; }
+.proctor-dialog .ant-modal-title { color: #173554; }
+.proctor-dialog .ant-modal-body { padding: 16px 20px; max-height: min(72dvh, 760px); overflow: auto; }
+.proctor-dialog .ant-modal-footer { margin: 0; padding: 12px 20px; border-top: 1px solid #d8e4f1; }
+.proctor-dialog p, .proctor-dialog small { overflow-wrap: anywhere; }
+.proctor-dialog .em-assistance-item { background: #f7faff; border-color: #d8e4f1; }
+.proctor-dialog .em-assistance-item > h3 { margin: 0 0 8px; font-size: 14px; }
+.proctor-dialog .em-assistance-item > p { margin-block: 8px; }
+.proctor-dialog .em-assistance-item > .em-button { margin: 4px 6px 0 0; }
+.proctor-dialog .ant-input, .proctor-dialog .ant-select-selector { border-color: #b9cce2; }
+
+:is(.proctor-dialog, .proctor-drawer, .em-student-requests, .proctor-inbox) :is(.em-button, .proctor-primary, .proctor-recording button, .em-class-countdown button) {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #c3d5eb;
+  border-radius: 8px;
+  color: #234e83;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+:is(.proctor-dialog, .proctor-drawer, .em-student-requests) .proctor-primary {
+  background: #234e83;
+  border-color: #234e83;
+  color: #fff;
+}
+:is(.proctor-dialog, .proctor-drawer, .em-student-requests, .proctor-inbox) button:disabled { opacity: .58; cursor: not-allowed; }
+:is(.proctor-dialog, .proctor-drawer, .em-student-requests) :is(.em-operations, .em-conversation) label { display: grid; gap: 5px; font-size: 13px; font-weight: 650; }
+:is(.proctor-dialog, .proctor-drawer, .em-student-requests) :is(.em-operations, .em-conversation) :is(textarea, select, input:not([type="checkbox"], [type="radio"])) {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #b9cce2;
+  border-radius: 8px;
+  background: #fff;
+  color: #193452;
+  font: inherit;
+}
+.em-conversation { min-width: 0; margin-block: 8px; }
+.proctor-chat-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  max-height: min(36dvh, 340px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #f2f6fb;
+  border-block: 1px solid #e0e9f4;
+}
+.proctor-reply {
+  box-sizing: border-box;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 88%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #d5e0ed;
+  border-radius: 12px 12px 12px 4px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.proctor-reply[data-own="true"] {
+  align-self: flex-end;
+  border-color: #c8dcf5;
+  border-radius: 12px 12px 4px 12px;
+  background: #e0edff;
+}
+.proctor-reply header { font-size: 12px; }
+.proctor-reply small { color: #4b6482; }
+.proctor-chat-composer { padding: 10px 12px; display: grid; gap: 8px; }
+.proctor-chat-input { display: flex; align-items: end; gap: 8px; }
+.proctor-chat-input textarea { flex: 1; resize: vertical; line-height: 1.4; }
+.proctor-chat-input button.proctor-primary {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-content: center;
+  font-size: 16px;
+}
+.proctor-chat-attachment input { font-size: 12px; }
+.proctor-drawer [hidden] { display: none !important; }
+@media (max-width: 680px) {
+  .proctor-inbox--inline .proctor-notice { grid-template-columns: auto minmax(0, 1fr); }
+  .proctor-inbox--inline .proctor-notice-actions { grid-column: 2; }
+  .proctor-drawer .ant-drawer-body, .proctor-dialog .ant-modal-body { padding: 12px; }
+}

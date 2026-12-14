@@ -1,0 +1,2236 @@
+{
+  "8jsJAxV9BwZZPwel7Fqb": {
+    "loCode": "PCAP-31-03-1.3",
+    "before": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "import random\n\nrandom.seed(0)\n\nprint(random.choice([1, 2, 3, 4, 5]))",
+      "optionA": "2",
+      "explanation": "With seed(0), choice([1,2,3,4,5]) deterministically returns 2."
+    },
+    "update": {
+      "questionText": "Which statement is guaranteed for this code?",
+      "codeSnippet": "import random\n\nvalues = [1, 2, 3, 4, 5]\nresult = random.Random(0).choice(values)",
+      "optionA": "result is one element of values.",
+      "explanation": "choice returns one element of the input sequence. The exact choice is implementation dependent unless the execution environment is specified."
+    }
+  },
+  "mytLUsuC8lAQUhC2t2FZ": {
+    "loCode": "PCAP-31-03-1.3",
+    "before": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "import random\n\nrandom.seed(10)\n\nprint(random.choice([True, False]))",
+      "optionA": "False",
+      "explanation": "With seed(10), choice([True,False]) returns False."
+    },
+    "update": {
+      "questionText": "Which statement is guaranteed for this code?",
+      "codeSnippet": "import random\n\nvalues = [True, False]\nresult = random.Random(0).choice(values)",
+      "optionA": "result is one element of values.",
+      "explanation": "choice returns one element of the input sequence. The exact choice is implementation dependent unless the execution environment is specified."
+    }
+  },
+  "06XkwdJ7hy8sSpRoVIbI": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    assert 2 + 2 == 5, 'math error'\n\nexcept AssertionError as e:\n\n    print(e)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    assert 2 + 2 == 5, 'math error'\n\nexcept AssertionError as e:\n\n    print(e)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "112ealxFeV6d6NOCl68X": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('v')\n\nexcept Exception:\n\n    print('caught')\n\nfinally:\n\n    print('done')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('v')\n\nexcept Exception:\n\n    print('caught')\n\nfinally:\n\n    print('done')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "35ELcgNGHvVLFyRgUUat": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError\n\nexcept Exception:\n\n    print('Exception caught')\n\nexcept ValueError:\n\n    print('ValueError caught')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError\n\nexcept Exception:\n\n    print('Exception caught')\n\nexcept ValueError:\n\n    print('ValueError caught')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "3DZ7Puzo63TcmKoCRRB6": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise Exception('a')\n\nexcept Exception as e:\n\n    e2 = Exception('b')\n\n    raise e2\n\nexcept Exception as e:\n\n    print(e)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise Exception('a')\n\nexcept Exception as e:\n\n    e2 = Exception('b')\n\n    raise e2\n\nexcept Exception as e:\n\n    print(e)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "4RCGiqxCHaWOIQRnHVC0": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    print('try')\n\nexcept:\n\n    print('except')\n\nelse:\n\n    print('else')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    print('try')\n\nexcept:\n\n    print('except')\n\nelse:\n\n    print('else')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "5oJWe0imtKqZA27efK6l": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = int('5')\n\nexcept ValueError:\n\n    print('bad')\n\nelse:\n\n    print('ok:', x)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = int('5')\n\nexcept ValueError:\n\n    print('bad')\n\nelse:\n\n    print('ok:', x)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "84sVH5SMn0OCgGwB2qCf": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    try:\n\n        raise ValueError\n\n    except ValueError:\n\n        print('inner')\n\n        raise\n\nexcept ValueError:\n\n    print('outer')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    try:\n\n        raise ValueError\n\n    except ValueError:\n\n        print('inner')\n\n        raise\n\nexcept ValueError:\n\n    print('outer')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "ATPWSZmWDSzxILxwi8Y5": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    assert True\n\nexcept AssertionError:\n\n    print('failed')\n\nelse:\n\n    print('passed')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    assert True\n\nexcept AssertionError:\n\n    print('failed')\n\nelse:\n\n    print('passed')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "C7YMTRKiJnHBubbtnDqa": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError\n\nexcept ValueError:\n\n    print('caught')\n\nprint('after')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError\n\nexcept ValueError:\n\n    print('caught')\n\nprint('after')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "E7ukYKq7vbikFiWkKcmt": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = [][0]\n\nexcept IndexError as e:\n\n    print(type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = [][0]\n\nexcept IndexError as e:\n\n    print(type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "FBmZVpIz5wMZmP83sv8V": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('test')\n\nexcept Exception as e:\n\n    print(isinstance(e, ValueError))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('test')\n\nexcept Exception as e:\n\n    print(isinstance(e, ValueError))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "GHBnQeM5ieJgHgmpcxcr": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise OverflowError\n\nexcept ArithmeticError:\n\n    print('ArithmeticError')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise OverflowError\n\nexcept ArithmeticError:\n\n    print('ArithmeticError')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "GQ9qpcZ2h1pkbPChVStV": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('v')\n\nfinally:\n\n    print('finally')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('v')\n\nfinally:\n\n    print('finally')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "GRSWDHI86tymdO5Qgbm7": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = 1 / 0\n\nexcept ArithmeticError:\n\n    print('ArithmeticError')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = 1 / 0\n\nexcept ArithmeticError:\n\n    print('ArithmeticError')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "Gf43FpvNHC8IeQ36ofL7": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    pass\n\nexcept:\n\n    print('except')\n\nelse:\n\n    print('else')\n\nfinally:\n\n    print('finally')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    pass\n\nexcept:\n\n    print('except')\n\nelse:\n\n    print('else')\n\nfinally:\n\n    print('finally')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "JVTdNQfjnNcR7jbn4FPb": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise TypeError('t')\n\nexcept (ValueError, TypeError) as e:\n\n    print(type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise TypeError('t')\n\nexcept (ValueError, TypeError) as e:\n\n    print(type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "Kh3qmDXMUbkf1EZI49kL": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    assert 0 == 0\n\n    print('ok')\n\nexcept AssertionError:\n\n    print('fail')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    assert 0 == 0\n\n    print('ok')\n\nexcept AssertionError:\n\n    print('fail')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "KnSKfL66sbKUrUly7EZI": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('err')\n\nexcept ValueError:\n\n    raise\n\nexcept Exception:\n\n    print('Exception')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('err')\n\nexcept ValueError:\n\n    raise\n\nexcept Exception:\n\n    print('Exception')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "L7fCWFggpvHHzUAZZsM8": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise Exception('a', 'b')\n\nexcept Exception as e:\n\n    print(len(e.args))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise Exception('a', 'b')\n\nexcept Exception as e:\n\n    print(len(e.args))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "LG2sgbjvojYkJV9eHbiz": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = int('abc')\n\nexcept ValueError:\n\n    print('ValueError')\n\nexcept TypeError:\n\n    print('TypeError')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = int('abc')\n\nexcept ValueError:\n\n    print('ValueError')\n\nexcept TypeError:\n\n    print('TypeError')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "MS1AOc2U8V0s7qnjVrCL": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('v')\n\nexcept TypeError:\n\n    print('T')\n\nexcept ValueError:\n\n    print('V')\n\nexcept Exception:\n\n    print('E')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('v')\n\nexcept TypeError:\n\n    print('T')\n\nexcept ValueError:\n\n    print('V')\n\nexcept Exception:\n\n    print('E')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "MU5XT4HGe6U8AeFWIzik": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = [1, 2, 3]\n\n    print(x[5])\n\nexcept LookupError:\n\n    print('LookupError caught')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = [1, 2, 3]\n\n    print(x[5])\n\nexcept LookupError:\n\n    print('LookupError caught')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "NKOD5jfeFOsLYJHjfApx": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('x')\n\nexcept ValueError as e:\n\n    msg = e.args[0]\n\nprint(msg)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('x')\n\nexcept ValueError as e:\n\n    msg = e.args[0]\n\nprint(msg)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "Narqyf55LeYM0Q0FsJgE": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nitems = []\n\ntry:\n\n    items.append(1)\n\n    raise ValueError\n\n    items.append(2)\n\nexcept ValueError:\n\n    items.append(3)\n\nfinally:\n\n    items.append(4)\n\nprint(items)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "items = []\n\ntry:\n\n    items.append(1)\n\n    raise ValueError\n\n    items.append(2)\n\nexcept ValueError:\n\n    items.append(3)\n\nfinally:\n\n    items.append(4)\n\nprint(items)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "Svadl7Xs3dYYJnadEGIg": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    try:\n\n        raise ValueError\n\n    except TypeError:\n\n        print('inner')\n\nfinally:\n\n    print('outer finally')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    try:\n\n        raise ValueError\n\n    except TypeError:\n\n        print('inner')\n\nfinally:\n\n    print('outer finally')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "VnH7M3AuVAqiobPasqox": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    1 / 0\n\nexcept ZeroDivisionError as e:\n\n    print(e.args[0])",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    1 / 0\n\nexcept ZeroDivisionError as e:\n\n    print(e.args[0])",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "XsV2RHmU1yG7iAy3KPCJ": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    print('try')\n\nexcept:\n\n    print('except')\n\nfinally:\n\n    print('finally')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    print('try')\n\nexcept:\n\n    print('except')\n\nfinally:\n\n    print('finally')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "YKo775LEmEDaOuU804YW": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError\n\nexcept TypeError:\n\n    print('TypeError')\n\nexcept ValueError:\n\n    print('ValueError')\n\nfinally:\n\n    print('finally')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError\n\nexcept TypeError:\n\n    print('TypeError')\n\nexcept ValueError:\n\n    print('ValueError')\n\nfinally:\n\n    print('finally')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "ZOJPhcA8xAqkMhUaYH64": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('oops')\n\nexcept ValueError as e:\n\n    print(e)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('oops')\n\nexcept ValueError as e:\n\n    print(e)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "ZgD1cPygDNBaUIbBVBQz": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise Exception('hello')\n\nexcept Exception as e:\n\n    print(str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise Exception('hello')\n\nexcept Exception as e:\n\n    print(str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "aJyygbmwH87iQx4VXrDh": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise Exception('e1')\n\nexcept Exception as e:\n\n    print(e.args[0])",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise Exception('e1')\n\nexcept Exception as e:\n\n    print(e.args[0])",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "aOKxdHDLJ48qPoVmvq05": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    int('x')\n\nexcept ValueError as e:\n\n    print(len(e.args) > 0)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    int('x')\n\nexcept ValueError as e:\n\n    print(len(e.args) > 0)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "adx2oo5FO8Ou88UPbeKg": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = 1 / 0\n\nexcept ZeroDivisionError:\n\n    print('Caught!')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = 1 / 0\n\nexcept ZeroDivisionError:\n\n    print('Caught!')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "b7RjC84RGq2FnvmcMCNX": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    print(1 / 0)\n\nexcept ZeroDivisionError:\n\n    print('zero')\n\nelse:\n\n    print('ok')\n\nfinally:\n\n    print('done')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    print(1 / 0)\n\nexcept ZeroDivisionError:\n\n    print('zero')\n\nelse:\n\n    print('ok')\n\nfinally:\n\n    print('done')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "cda2DEvqRybPNDIiH1bJ": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('v')\n\nexcept Exception as e:\n\n    print(type(e).__name__, e.args[0])",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('v')\n\nexcept Exception as e:\n\n    print(type(e).__name__, e.args[0])",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "dfb2EZzK2rtVsnuJcdOj": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = int(None)\n\nexcept TypeError as e:\n\n    print(type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = int(None)\n\nexcept TypeError as e:\n\n    print(type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "eQ0Mh5QUzfYviOc4ts7y": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = int('3')\n\nexcept ValueError:\n\n    print('error')\n\nelse:\n\n    print(x * 2)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = int('3')\n\nexcept ValueError:\n\n    print('error')\n\nelse:\n\n    print(x * 2)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "euzSxaCO4jg5tMOEljs9": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise RuntimeError('r')\n\nexcept RuntimeError as e:\n\n    print(type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise RuntimeError('r')\n\nexcept RuntimeError as e:\n\n    print(type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "eyJ3rYrtqpkZ25TOp4SC": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = 1\n\nexcept:\n\n    x = 2\n\nelse:\n\n    x = 3\n\nfinally:\n\n    x = 4\n\nprint(x)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = 1\n\nexcept:\n\n    x = 2\n\nelse:\n\n    x = 3\n\nfinally:\n\n    x = 4\n\nprint(x)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "gxAigOV7ATmlU8Wy4YNg": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise SystemExit(0)\n\nexcept Exception:\n\n    print('Exception')\n\nexcept BaseException:\n\n    print('BaseException')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise SystemExit(0)\n\nexcept Exception:\n\n    print('Exception')\n\nexcept BaseException:\n\n    print('BaseException')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "h4myLVFEHLHh7K4FeQay": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('x', 'y')\n\nexcept ValueError as e:\n\n    print(e.args)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('x', 'y')\n\nexcept ValueError as e:\n\n    print(e.args)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "kXy2B5j2qW1IZZuSGIA3": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nresult = []\n\ntry:\n\n    result.append('try')\n\n    raise RuntimeError\n\nexcept RuntimeError:\n\n    result.append('except')\n\nfinally:\n\n    result.append('finally')\n\nprint(result)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "result = []\n\ntry:\n\n    result.append('try')\n\n    raise RuntimeError\n\nexcept RuntimeError:\n\n    result.append('except')\n\nfinally:\n\n    result.append('finally')\n\nprint(result)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "lW1gRkpYrmnTcNuaTJ7x": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    assert False, 'assertion failed'\n\nexcept AssertionError as e:\n\n    print(str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    assert False, 'assertion failed'\n\nexcept AssertionError as e:\n\n    print(str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "mLs6BX79Fndy0XBHeb72": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    {}['key']\n\nexcept KeyError:\n\n    print('KeyError')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    {}['key']\n\nexcept KeyError:\n\n    print('KeyError')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "miwJKWqjccwDs7Wq7cum": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ndef risky():\n\n    try:\n\n        raise ValueError\n\n    finally:\n\n        return 42\n\nprint(risky())",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "def risky():\n\n    try:\n\n        raise ValueError\n\n    finally:\n\n        return 42\n\nprint(risky())",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "pwVVLJrnUMIsA3QcMQ1A": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ncount = 0\n\nfor i in range(3):\n\n    try:\n\n        if i == 1: raise ValueError\n\n    except ValueError:\n\n        count += 1\n\nprint(count)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "count = 0\n\nfor i in range(3):\n\n    try:\n\n        if i == 1: raise ValueError\n\n    except ValueError:\n\n        count += 1\n\nprint(count)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "qKRITOQLz8vbReJxzirn": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    try:\n\n        raise ValueError('inner')\n\n    finally:\n\n        print('inner finally')\n\nexcept ValueError:\n\n    print('outer except')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    try:\n\n        raise ValueError('inner')\n\n    finally:\n\n        print('inner finally')\n\nexcept ValueError:\n\n    print('outer except')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "qggm8hwZ0Pqjx6WlMSbO": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    pass\n\nexcept Exception:\n\n    print('except')\n\nelse:\n\n    print('else')\n\nfinally:\n\n    print('finally')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    pass\n\nexcept Exception:\n\n    print('except')\n\nelse:\n\n    print('else')\n\nfinally:\n\n    print('finally')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "rtH1oyo5gTNP5x0268sf": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ndef f():\n\n    raise ValueError('from f')\n\ntry:\n\n    f()\n\nexcept ValueError as e:\n\n    print(e)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "def f():\n\n    raise ValueError('from f')\n\ntry:\n\n    f()\n\nexcept ValueError as e:\n\n    print(e)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "soyRVIM520p6H9K2CnQq": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    x = 'a' + 1\n\nexcept TypeError:\n\n    print('TypeError')\n\nexcept:\n\n    print('other')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    x = 'a' + 1\n\nexcept TypeError:\n\n    print('TypeError')\n\nexcept:\n\n    print('other')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "svaVdzWtvMIDH9YuwEDr": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('oops')\n\nexcept (TypeError, ValueError) as e:\n\n    print(e.args[0])",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('oops')\n\nexcept (TypeError, ValueError) as e:\n\n    print(e.args[0])",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "tJvIvAsEpIqg9SK9bdOF": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    pass\n\nfinally:\n\n    print('cleanup')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    pass\n\nfinally:\n\n    print('cleanup')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "tLkKeTolGNmAicFIolKT": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('v')\n\nexcept ValueError as e:\n\n    print(repr(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('v')\n\nexcept ValueError as e:\n\n    print(repr(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "umoQFMb8f0Z0Y6ISOlxm": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise ValueError('a')\n\nexcept ValueError as e:\n\n    print(e.args[0].upper())",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise ValueError('a')\n\nexcept ValueError as e:\n\n    print(e.args[0].upper())",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "upRq8xrymYejzdZvRK7i": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ntry:\n\n    raise\n\nexcept RuntimeError as e:\n\n    print('RuntimeError')\n\nexcept:\n\n    print('other')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": "",
+      "correctAnswer": "B",
+      "explanation": "bare raise outside an active exception context raises RuntimeError."
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "try:\n\n    raise\n\nexcept RuntimeError as e:\n\n    print('RuntimeError')\n\nexcept:\n\n    print('other')",
+      "hasCode": true,
+      "codeLanguage": "python",
+      "correctAnswer": "A",
+      "explanation": "A bare raise outside an active exception handler raises RuntimeError. The first except branch prints RuntimeError."
+    }
+  },
+  "xcXrHPI81mf1R4hoV0ds": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\ndef f():\n\n    try:\n\n        return 'try'\n\n    finally:\n\n        return 'finally'\n\nprint(f())",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "def f():\n\n    try:\n\n        return 'try'\n\n    finally:\n\n        return 'finally'\n\nprint(f())",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "1NM97BfqkYw2NscOjAon": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ne = MyError('test')\n\nprint(e.args[0])",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ne = MyError('test')\n\nprint(e.args[0])",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "3uaC2rlEkeXN9U1iDdib": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(isinstance(MyError(), Exception))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(isinstance(MyError(), Exception))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "4MdhUmdnhSbPIffI2P5P": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass DatabaseError(Exception):\n\n    pass\n\nclass ConnectionError(DatabaseError):\n\n    pass\n\ntry:\n\n    raise ConnectionError('conn failed')\n\nexcept DatabaseError as e:\n\n    print(type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class DatabaseError(Exception):\n\n    pass\n\nclass ConnectionError(DatabaseError):\n\n    pass\n\ntry:\n\n    raise ConnectionError('conn failed')\n\nexcept DatabaseError as e:\n\n    print(type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "5INQdAkMI5IYvMvpiqED": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass AppError(Exception):\n\n    pass\n\nclass SubError(AppError):\n\n    pass\n\nprint(issubclass(SubError, Exception))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class AppError(Exception):\n\n    pass\n\nclass SubError(AppError):\n\n    pass\n\nprint(issubclass(SubError, Exception))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "5THDbVbFjCL44dB2HWE6": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass E(Exception):\n\n    pass\n\nclass F(E):\n\n    pass\n\nprint(issubclass(F, E), issubclass(E, F))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class E(Exception):\n\n    pass\n\nclass F(E):\n\n    pass\n\nprint(issubclass(F, E), issubclass(E, F))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "78s5hSxE74cL9dKUjWf2": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(issubclass(MyError, Exception))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(issubclass(MyError, Exception))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "9IURA3Y6HMVPc8dFASm7": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass Err(Exception):\n\n    pass\n\nclass SubErr(Err):\n\n    pass\n\ntry:\n\n    raise SubErr('s')\n\nexcept Err:\n\n    print('Err')\n\nexcept SubErr:\n\n    print('SubErr')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class Err(Exception):\n\n    pass\n\nclass SubErr(Err):\n\n    pass\n\ntry:\n\n    raise SubErr('s')\n\nexcept Err:\n\n    print('Err')\n\nexcept SubErr:\n\n    print('SubErr')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "9iBYcfk86GOGMlODjMAE": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass Err(Exception): pass\n\nclass SubErr(Err): pass\n\ntry:\n\n    raise Err('base')\n\nexcept SubErr:\n\n    print('SubErr')\n\nexcept Err:\n\n    print('Err')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class Err(Exception): pass\n\nclass SubErr(Err): pass\n\ntry:\n\n    raise Err('base')\n\nexcept SubErr:\n\n    print('SubErr')\n\nexcept Err:\n\n    print('Err')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "A99nwf5I6p3EWv4rZ4WQ": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyErr(Exception):\n\n    def __init__(self, msg, code):\n\n        super().__init__(msg)\n\n        self.code = code\n\n    def __str__(self):\n\n        return f'[{self.code}] {self.args[0]}'\n\ntry:\n\n    raise MyErr('Not Found', 404)\n\nexcept MyErr as e:\n\n    print(str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyErr(Exception):\n\n    def __init__(self, msg, code):\n\n        super().__init__(msg)\n\n        self.code = code\n\n    def __str__(self):\n\n        return f'[{self.code}] {self.args[0]}'\n\ntry:\n\n    raise MyErr('Not Found', 404)\n\nexcept MyErr as e:\n\n    print(str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "AhFW7jyCFCdj1vmhe2pI": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('x')\n\nexcept MyError as e:\n\n    print(type(e) is MyError, type(e) is Exception)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('x')\n\nexcept MyError as e:\n\n    print(type(e) is MyError, type(e) is Exception)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "BJvEcDS4CSZSz4eqvW5K": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass ValidationError(Exception):\n\n    def __init__(self, field, msg):\n\n        self.field = field\n\n        super().__init__(f'{field}: {msg}')\n\ntry:\n\n    raise ValidationError('email', 'invalid')\n\nexcept ValidationError as e:\n\n    print(e.field, str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class ValidationError(Exception):\n\n    def __init__(self, field, msg):\n\n        self.field = field\n\n        super().__init__(f'{field}: {msg}')\n\ntry:\n\n    raise ValidationError('email', 'invalid')\n\nexcept ValidationError as e:\n\n    print(e.field, str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "Bq7Cj6952tvEF0kJJz0r": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(MyError.__base__.__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(MyError.__base__.__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "CewngCygE5zhX2DwpxLX": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    def __init__(self, msg):\n\n        self.msg = msg\n\n        super().__init__(msg)\n\ntry:\n\n    raise MyError('test')\n\nexcept MyError as e:\n\n    print(e.msg, e.args[0])",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    def __init__(self, msg):\n\n        self.msg = msg\n\n        super().__init__(msg)\n\ntry:\n\n    raise MyError('test')\n\nexcept MyError as e:\n\n    print(e.msg, e.args[0])",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "Cqp9lJQe8KbwayEVsZ43": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('hi')\n\nexcept Exception as e:\n\n    print(str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('hi')\n\nexcept Exception as e:\n\n    print(str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "E0GbGYXH2odkKfPNSNJC": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass Base(Exception):\n\n    pass\n\nclass Child(Base):\n\n    pass\n\nprint(issubclass(Base, Child))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class Base(Exception):\n\n    pass\n\nclass Child(Base):\n\n    pass\n\nprint(issubclass(Base, Child))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "E0qkHguJXIoKuCf9aU2l": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(MyError.__bases__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(MyError.__bases__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "FvNH5LLKXEDRhrjKTfy7": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('msg')\n\nexcept MyError as e:\n\n    print(len(e.args))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('msg')\n\nexcept MyError as e:\n\n    print(len(e.args))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "HF8XaxWMznac1V3dIxsU": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError\n\nexcept Exception as e:\n\n    print(e.__class__.__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError\n\nexcept Exception as e:\n\n    print(e.__class__.__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "IFddSFDXTbzDSUcRV30b": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ne = MyError('a', 'b')\n\nprint(len(e.args))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ne = MyError('a', 'b')\n\nprint(len(e.args))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "JmVXNEYf5xYckziM2tP7": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(issubclass(MyError, ValueError))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(issubclass(MyError, ValueError))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "MeCG4hYgNPUcPUJyaI2B": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(issubclass(MyError, Exception))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(issubclass(MyError, Exception))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "MmB5NM0BsJyv3EKpoZrG": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass NetError(Exception):\n\n    pass\n\nclass TimeoutError(NetError):\n\n    pass\n\ntry:\n\n    raise TimeoutError\n\nexcept NetError:\n\n    print('NetError')\n\nexcept Exception:\n\n    print('Exception')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class NetError(Exception):\n\n    pass\n\nclass TimeoutError(NetError):\n\n    pass\n\ntry:\n\n    raise TimeoutError\n\nexcept NetError:\n\n    print('NetError')\n\nexcept Exception:\n\n    print('Exception')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "Mv2Q9vReM5ZXTZMclUA6": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass E(Exception):\n\n    pass\n\ntry:\n\n    raise E('test')\n\nexcept E as e:\n\n    exc = e\n\nprint(type(exc).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class E(Exception):\n\n    pass\n\ntry:\n\n    raise E('test')\n\nexcept E as e:\n\n    exc = e\n\nprint(type(exc).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "PPyRDXkVaQzCbFWsitVp": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception): pass\n\ntry:\n\n    raise MyError('a')\n\nexcept MyError as e:\n\n    print(e, type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception): pass\n\ntry:\n\n    raise MyError('a')\n\nexcept MyError as e:\n\n    print(e, type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "YM0xs0u8ShoapnUgohFI": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass Err(Exception):\n\n    pass\n\ntry:\n\n    raise Err('x')\n\nexcept Err as e:\n\n    new = Err('y')\n\n    raise new from e\n\nexcept Err as e2:\n\n    print(e2)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class Err(Exception):\n\n    pass\n\ntry:\n\n    raise Err('x')\n\nexcept Err as e:\n\n    new = Err('y')\n\n    raise new from e\n\nexcept Err as e2:\n\n    print(e2)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "YtYC3CKV2AYAPGG0a42J": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('m')\n\nexcept Exception as e:\n\n    print(isinstance(e, MyError))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('m')\n\nexcept Exception as e:\n\n    print(isinstance(e, MyError))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "Zjv248Jl9hZDJHTP3M1Q": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nx = MyError('hello')\n\nprint(x.args[0])",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nx = MyError('hello')\n\nprint(x.args[0])",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "aJywfcjnqk74tIKxKYD3": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass E1(Exception): pass\n\nclass E2(Exception): pass\n\ntry:\n\n    raise E1\n\nexcept (E1, E2) as e:\n\n    print(type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class E1(Exception): pass\n\nclass E2(Exception): pass\n\ntry:\n\n    raise E1\n\nexcept (E1, E2) as e:\n\n    print(type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "akUGazKXeP8MTz81t5cu": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    default_msg = 'default error'\n\n    def __init__(self):\n\n        super().__init__(self.default_msg)\n\ntry:\n\n    raise MyError()\n\nexcept MyError as e:\n\n    print(str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    default_msg = 'default error'\n\n    def __init__(self):\n\n        super().__init__(self.default_msg)\n\ntry:\n\n    raise MyError()\n\nexcept MyError as e:\n\n    print(str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "b3vq2cDAedaabeFWWfrk": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass AppError(Exception):\n\n    pass\n\nclass DBError(AppError):\n\n    pass\n\nclass ConnError(DBError):\n\n    pass\n\ntry:\n\n    raise ConnError('conn')\n\nexcept AppError as e:\n\n    print(isinstance(e, DBError), isinstance(e, AppError))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class AppError(Exception):\n\n    pass\n\nclass DBError(AppError):\n\n    pass\n\nclass ConnError(DBError):\n\n    pass\n\ntry:\n\n    raise ConnError('conn')\n\nexcept AppError as e:\n\n    print(isinstance(e, DBError), isinstance(e, AppError))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "bILmSqfvizU9Q9mIEdEO": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass Base(Exception): pass\n\nclass Child(Base): pass\n\nclass GrandChild(Child): pass\n\nprint(issubclass(GrandChild, Base), issubclass(Base, GrandChild))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class Base(Exception): pass\n\nclass Child(Base): pass\n\nclass GrandChild(Child): pass\n\nprint(issubclass(GrandChild, Base), issubclass(Base, GrandChild))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "dH26rYwlgcjSrekL7tzy": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise ValueError('v')\n\nexcept MyError:\n\n    print('MyError')\n\nexcept:\n\n    print('other')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise ValueError('v')\n\nexcept MyError:\n\n    print('MyError')\n\nexcept:\n\n    print('other')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "dc9e1eoUGXgMlyeTN1Jx": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass E(Exception): pass\n\ntry:\n\n    raise E('first')\n\nexcept E as e:\n\n    try:\n\n        raise E('second')\n\n    except E as e2:\n\n        print(e2.args[0], e.args[0])",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class E(Exception): pass\n\ntry:\n\n    raise E('first')\n\nexcept E as e:\n\n    try:\n\n        raise E('second')\n\n    except E as e2:\n\n        print(e2.args[0], e.args[0])",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "djEl6gdHlvhrjFdUI3QP": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('hello')\n\nexcept MyError as e:\n\n    print(e.args)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('hello')\n\nexcept MyError as e:\n\n    print(e.args)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "efF1YeZBY5hgHqP5zGZ9": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass Err(Exception):\n\n    pass\n\ntry:\n\n    raise Err('msg')\n\nexcept Err as e:\n\n    print(str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class Err(Exception):\n\n    pass\n\ntry:\n\n    raise Err('msg')\n\nexcept Err as e:\n\n    print(str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "fY6aVR1cBbvqB7XPDItD": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyErr(Exception):\n\n    def __init__(self, code):\n\n        self.code = code\n\ntry:\n\n    raise MyErr(503)\n\nexcept MyErr as e:\n\n    print(e.code)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyErr(Exception):\n\n    def __init__(self, code):\n\n        self.code = code\n\ntry:\n\n    raise MyErr(503)\n\nexcept MyErr as e:\n\n    print(e.code)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "fcwKIhlsecDKxxTV2tyL": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass Err(Exception):\n\n    pass\n\nprint(Err.__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class Err(Exception):\n\n    pass\n\nprint(Err.__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "gQm99zdt59xLhalPQVgw": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(MyError().__class__.__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(MyError().__class__.__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "j77JLLFpBKDo2jCTIfRz": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    def __init__(self, msg, code):\n\n        super().__init__(msg)\n\n        self.code = code\n\ntry:\n\n    raise MyError('bad', 404)\n\nexcept MyError as e:\n\n    print(e.code, str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    def __init__(self, msg, code):\n\n        super().__init__(msg)\n\n        self.code = code\n\ntry:\n\n    raise MyError('bad', 404)\n\nexcept MyError as e:\n\n    print(e.code, str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "joUoNKkGwQNU5wNCiH0S": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass APIError(Exception):\n\n    pass\n\nclass NotFoundError(APIError):\n\n    pass\n\nclass ServerError(APIError):\n\n    pass\n\ntry:\n\n    raise NotFoundError('404')\n\nexcept ServerError:\n\n    print('server')\n\nexcept APIError:\n\n    print('api')\n\nexcept Exception:\n\n    print('exception')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class APIError(Exception):\n\n    pass\n\nclass NotFoundError(APIError):\n\n    pass\n\nclass ServerError(APIError):\n\n    pass\n\ntry:\n\n    raise NotFoundError('404')\n\nexcept ServerError:\n\n    print('server')\n\nexcept APIError:\n\n    print('api')\n\nexcept Exception:\n\n    print('exception')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "kIQvJznxPEwbHU1hScNA": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass LevelA(Exception):\n\n    pass\n\nclass LevelB(LevelA):\n\n    pass\n\nclass LevelC(LevelB):\n\n    pass\n\ntry:\n\n    raise LevelC('deep')\n\nexcept LevelA as e:\n\n    print(type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class LevelA(Exception):\n\n    pass\n\nclass LevelB(LevelA):\n\n    pass\n\nclass LevelC(LevelB):\n\n    pass\n\ntry:\n\n    raise LevelC('deep')\n\nexcept LevelA as e:\n\n    print(type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "kXQjvzCjv3SH58vJqWPX": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(type(MyError()))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(type(MyError()))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "lUC2Td1CJUfvxtFiVFPY": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nclass SubError(MyError):\n\n    pass\n\nprint(issubclass(SubError, Exception))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nclass SubError(MyError):\n\n    pass\n\nprint(issubclass(SubError, Exception))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "lqOUWgFdPfbxY9Ve9r7D": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass AppError(Exception):\n\n    pass\n\ntry:\n\n    raise AppError('err')\n\nexcept AppError as e:\n\n    print(repr(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class AppError(Exception):\n\n    pass\n\ntry:\n\n    raise AppError('err')\n\nexcept AppError as e:\n\n    print(repr(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "mASfYt2PvGlROYZmAGmv": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass AppError(Exception):\n\n    pass\n\ntry:\n\n    raise AppError\n\nexcept Exception:\n\n    print('caught')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class AppError(Exception):\n\n    pass\n\ntry:\n\n    raise AppError\n\nexcept Exception:\n\n    print('caught')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "q9tROF2AsRKkOUkB4pJi": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass E(Exception):\n\n    def __str__(self):\n\n        return 'custom str'\n\ntry:\n\n    raise E()\n\nexcept E as e:\n\n    print(str(e))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class E(Exception):\n\n    def __str__(self):\n\n        return 'custom str'\n\ntry:\n\n    raise E()\n\nexcept E as e:\n\n    print(str(e))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "qSsiMWW1ZSnHEyRdcMta": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nclass SubError(MyError):\n\n    pass\n\ntry:\n\n    raise SubError\n\nexcept MyError:\n\n    print('MyError caught')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nclass SubError(MyError):\n\n    pass\n\ntry:\n\n    raise SubError\n\nexcept MyError:\n\n    print('MyError caught')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "rkLd4OIuKnnoxvrgLk1M": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\nprint(issubclass(MyError, BaseException))",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\nprint(issubclass(MyError, BaseException))",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "s6TlOPQK7GjODNEvh28N": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('test')\n\nexcept ValueError:\n\n    print('ValueError')\n\nexcept MyError:\n\n    print('MyError')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('test')\n\nexcept ValueError:\n\n    print('ValueError')\n\nexcept MyError:\n\n    print('MyError')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "vwdsE71QJTMRJqSWzOxA": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError\n\nexcept MyError:\n\n    print('caught MyError')\n\nexcept Exception:\n\n    print('caught Exception')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError\n\nexcept MyError:\n\n    print('caught MyError')\n\nexcept Exception:\n\n    print('caught Exception')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "w472UFvrE9k2kw7A6Iqn": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass NegativeError(ValueError):\n\n    pass\n\ntry:\n\n    raise NegativeError('no negatives')\n\nexcept ValueError as e:\n\n    print(type(e).__name__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class NegativeError(ValueError):\n\n    pass\n\ntry:\n\n    raise NegativeError('no negatives')\n\nexcept ValueError as e:\n\n    print(type(e).__name__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "wnAqfr9QCJVEwn0YU0u2": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('custom')\n\nexcept MyError as e:\n\n    print(e)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError('custom')\n\nexcept MyError as e:\n\n    print(e)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "zirLSY3mXLzy2EAqlCmh": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError\n\nexcept MyError:\n\n    print('caught')\n\nfinally:\n\n    print('finally')",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class MyError(Exception):\n\n    pass\n\ntry:\n\n    raise MyError\n\nexcept MyError:\n\n    print('caught')\n\nfinally:\n\n    print('finally')",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "znyKvMZghUpqAyqA3FG9": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the output of this code?\n\n\n\nclass E(Exception):\n\n    pass\n\nprint(E.__mro__)",
+      "codeSnippet": "",
+      "hasCode": false,
+      "codeLanguage": ""
+    },
+    "update": {
+      "questionText": "What is the output of this code?",
+      "codeSnippet": "class E(Exception):\n\n    pass\n\nprint(E.__mro__)",
+      "hasCode": true,
+      "codeLanguage": "python"
+    }
+  },
+  "VUqmILAART3a7IGycPeB": {
+    "loCode": "PCAP-31-03-3.1",
+    "before": {
+      "optionA": "ABCDE",
+      "optionB": "abcde",
+      "optionC": "ABCDE",
+      "optionD": "Error"
+    },
+    "update": {
+      "optionA": "'ABCDE'",
+      "optionB": "'BCDEF'",
+      "optionC": "'abcde'",
+      "optionD": "'EDCBA'"
+    }
+  },
+  "jxTihEQ69PAvKiGFvyhF": {
+    "loCode": "PCAP-31-03-3.2",
+    "before": {
+      "optionA": "hi",
+      "optionB": "hi",
+      "optionC": "hi",
+      "optionD": "hi"
+    },
+    "update": {
+      "optionA": "'hi'",
+      "optionB": "' hi'",
+      "optionC": "'hi '",
+      "optionD": "'  hi  '"
+    }
+  },
+  "LKh603xbcZdUWXCoiHxf": {
+    "loCode": "PCAP-31-03-3.3",
+    "before": {
+      "optionA": "Python",
+      "optionB": "Python",
+      "optionC": "Python",
+      "optionD": "Python"
+    },
+    "update": {
+      "optionA": "'Python'",
+      "optionB": "' Python'",
+      "optionC": "'Python '",
+      "optionD": "' Pytho'"
+    }
+  },
+  "NtQCkAvXVicW8LWLbDrv": {
+    "loCode": "PCAP-31-03-3.3",
+    "before": {
+      "optionA": "***abc",
+      "optionB": "abc***",
+      "optionC": "abc",
+      "optionD": "abc"
+    },
+    "update": {
+      "optionA": "'***abc'",
+      "optionB": "'abc***'",
+      "optionC": "'**abc*'",
+      "optionD": "'abc'"
+    }
+  },
+  "hGtxnceXT0lQIfyvO0Kj": {
+    "loCode": "PCAP-31-03-3.3",
+    "before": {
+      "optionA": "00042",
+      "optionB": "42000",
+      "optionC": "42",
+      "optionD": "42"
+    },
+    "update": {
+      "optionA": "'00042'",
+      "optionB": "'00420'",
+      "optionC": "'42000'",
+      "optionD": "'42'"
+    }
+  },
+  "m8XTaaTafaSOWjvJfYNq": {
+    "loCode": "PCAP-31-03-3.3",
+    "before": {
+      "optionA": "Hello",
+      "optionB": "Hello",
+      "optionC": "Hello",
+      "optionD": "Hello"
+    },
+    "update": {
+      "optionA": "'   Hello   '",
+      "optionB": "'Hello'",
+      "optionC": "'Hello      '",
+      "optionD": "'      Hello'"
+    }
+  },
+  "OXhLWqIFEfJee9wE8Dte": {
+    "loCode": "PCAP-31-03-4.1",
+    "before": {
+      "codeSnippet": "class A:\n\n    x = 1\n\na = A()\n\nb = A()",
+      "optionA": "x = 2\n\nprint(b.x)\n\nA. 1"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    x = 1\n\na = A()\n\nb = A()\n\na.x = 2\n\nprint(b.x)",
+      "optionA": "1"
+    }
+  },
+  "SNxcDulutBqniWx3OHAa": {
+    "loCode": "PCAP-31-03-4.1",
+    "before": {
+      "codeSnippet": "class A:\n\n    pass\n\na = A()",
+      "optionA": "color = 'red'\n\nprint(a.color)\n\nA. red"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    pass\n\na = A()\n\na.color = 'red'\n\nprint(a.color)",
+      "optionA": "red"
+    }
+  },
+  "SX7yaCLZFA8k8b8Jwknz": {
+    "loCode": "PCAP-31-03-4.1",
+    "before": {
+      "codeSnippet": "class A:\n\n    x = 10\n\na = A()",
+      "optionA": "x = 20\n\nprint(A.x, a.x)\n\nA. 10 20"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    x = 10\n\na = A()\n\na.x = 20\n\nprint(A.x, a.x)",
+      "optionA": "10 20"
+    }
+  },
+  "bMJk5lPsFzcWY21d8cMB": {
+    "loCode": "PCAP-31-03-4.1",
+    "before": {
+      "codeSnippet": "class A:\n\n    x = 1\n\nclass B(A):\n\n    pass",
+      "optionA": "x = 99\n\nprint(B.x)\n\nA. 99"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    x = 1\n\nclass B(A):\n\n    pass\n\nA.x = 99\n\nprint(B.x)",
+      "optionA": "99"
+    }
+  },
+  "xEzcTFLdJW4JalDRHMhI": {
+    "loCode": "PCAP-31-03-4.1",
+    "before": {
+      "codeSnippet": "class A:\n\n    data = []\n\n    def add(self, v):\n\n        self.data.append(v)\n\na = A(); b = A()",
+      "optionA": "add(1)\n\nprint(b.data)\n\nA. [1]"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    data = []\n\n    def add(self, v):\n\n        self.data.append(v)\n\na = A(); b = A()\n\na.add(1)\n\nprint(b.data)",
+      "optionA": "[1]"
+    }
+  },
+  "8ImafmpNyG3x3pAmTQHa": {
+    "loCode": "PCAP-31-03-4.2",
+    "before": {
+      "codeSnippet": "class A:\n\n    x = 1\n\na = A(); b = A()",
+      "optionA": "x = 2\n\nprint('x' in a.__dict__, 'x' in b.__dict__)\n\nA. True False"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    x = 1\n\na = A(); b = A()\n\na.x = 2\n\nprint('x' in a.__dict__, 'x' in b.__dict__)",
+      "optionA": "True False"
+    }
+  },
+  "Ausq6B99hlGOTK8adjf2": {
+    "loCode": "PCAP-31-03-4.2",
+    "before": {
+      "codeSnippet": "class A:\n\n    x = 10\n\na = A()\n\nprint(a.x)",
+      "optionA": "x = 99\n\nprint(a.x, A.x)\n\nA. 10\n99 10"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    x = 10\n\na = A()\n\nprint(a.x)\n\na.x = 99\n\nprint(a.x, A.x)",
+      "optionA": "10\n99 10"
+    }
+  },
+  "UyZeRKo9tVsIbF9PRPtN": {
+    "loCode": "PCAP-31-03-4.2",
+    "before": {
+      "codeSnippet": "class A:\n\n    n = 0\n\n    def inc(self):\n\n        self.n += 1\n\na = A()",
+      "optionA": "inc()\n\nprint(a.n, A.n)\n\nA. 1 0"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    n = 0\n\n    def inc(self):\n\n        self.n += 1\n\na = A()\n\na.inc()\n\nprint(a.n, A.n)",
+      "optionA": "1 0"
+    }
+  },
+  "ZkXxsM15aGVRpo8erdOs": {
+    "loCode": "PCAP-31-03-4.2",
+    "before": {
+      "codeSnippet": "class A:\n\n    n = 0\n\nclass B(A): pass",
+      "optionA": "n = 5\n\nprint(B.n)\n\nA. 5"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    n = 0\n\nclass B(A): pass\n\nA.n = 5\n\nprint(B.n)",
+      "optionA": "5"
+    }
+  },
+  "zQ08FBBhT8AJq4XqE639": {
+    "loCode": "PCAP-31-03-4.2",
+    "before": {
+      "codeSnippet": "class A:\n\n    def __init__(self, x):\n\n        self.x = x\n\na = A(5)",
+      "optionA": "__dict__['x'] = 10\n\nprint(a.x)\n\nA. 10"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    def __init__(self, x):\n\n        self.x = x\n\na = A(5)\n\na.__dict__['x'] = 10\n\nprint(a.x)",
+      "optionA": "10"
+    }
+  },
+  "IZGuPIK0QLHBKD6gtJay": {
+    "loCode": "PCAP-31-03-4.3",
+    "before": {
+      "codeSnippet": "class A:\n\n    def add(self, other):\n\n        self.x = getattr(self, 'x', 0) + other\n\n        return self\n\na = A()",
+      "optionA": "add(3).add(4)\n\nprint(a.x)\n\nA. 7"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    def add(self, other):\n\n        self.x = getattr(self, 'x', 0) + other\n\n        return self\n\na = A()\n\na.add(3).add(4)\n\nprint(a.x)",
+      "optionA": "7"
+    }
+  },
+  "JFxDdm27i7GuWkui7KhY": {
+    "loCode": "PCAP-31-03-4.3",
+    "before": {
+      "codeSnippet": "class A:\n\n    def set_x(self, v):\n\n        self.x = v\n\n    def get_x(self):\n\n        return self.x\n\na = A()",
+      "optionA": "set_x(42)\n\nprint(a.get_x())\n\nA. 42"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    def set_x(self, v):\n\n        self.x = v\n\n    def get_x(self):\n\n        return self.x\n\na = A()\n\na.set_x(42)\n\nprint(a.get_x())",
+      "optionA": "42"
+    }
+  },
+  "O4pPlHX23NPQ6aftlDBv": {
+    "loCode": "PCAP-31-03-4.3",
+    "before": {
+      "codeSnippet": "class Counter:\n\n    def __init__(self):\n\n        self.count = 0\n\n    def increment(self):\n\n        self.count += 1\n\nc = Counter()",
+      "optionC": "increment()\n\nc.increment()\n\nprint(c.count)\n\nA. 2\n\nB. 1\n\nC. 0"
+    },
+    "update": {
+      "codeSnippet": "class Counter:\n\n    def __init__(self):\n\n        self.count = 0\n\n    def increment(self):\n\n        self.count += 1\n\nc = Counter()\n\nc.increment()\n\nc.increment()\n\nprint(c.count)",
+      "optionC": "0"
+    }
+  },
+  "tYFRYF8FLelVjaHcYsJK": {
+    "loCode": "PCAP-31-03-4.3",
+    "before": {
+      "codeSnippet": "class A:\n\n    def copy(self):\n\n        new = A()\n\n        new.__dict__.update(self.__dict__)\n\n        return new\n\n    def __init__(self, x=0): self.x = x\n\na = A(5)\n\nb = a.copy()",
+      "optionB": "x = 99\n\nprint(a.x, b.x)\n\nA. 5 99\n\nB. 99 99"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    def copy(self):\n\n        new = A()\n\n        new.__dict__.update(self.__dict__)\n\n        return new\n\n    def __init__(self, x=0): self.x = x\n\na = A(5)\n\nb = a.copy()\n\nb.x = 99\n\nprint(a.x, b.x)",
+      "optionB": "99 99"
+    }
+  },
+  "iBrZNaDAPxRGhYolpFvB": {
+    "loCode": "PCAP-31-03-4.4",
+    "before": {
+      "codeSnippet": "class A:\n\n    x = 5\n\na = A()\n\nprint(hasattr(a, 'x'))",
+      "optionA": "x = 10\n\ndelattr(a, 'x')\n\nprint(hasattr(a, 'x'))\n\nA. True\nTrue"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    x = 5\n\na = A()\n\nprint(hasattr(a, 'x'))\n\na.x = 10\n\ndelattr(a, 'x')\n\nprint(hasattr(a, 'x'))",
+      "optionA": "True\nTrue"
+    }
+  },
+  "F4w1TyYIfjkCxWYbqLrI": {
+    "loCode": "PCAP-31-03-4.6",
+    "before": {
+      "codeSnippet": "class A:\n\n    def __init__(self, x):\n\n        self.x = x\n\n    def reset(self, v):\n\n        self.__init__(v)\n\na = A(5)",
+      "optionA": "reset(99)\n\nprint(a.x)\n\nA. 99"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    def __init__(self, x):\n\n        self.x = x\n\n    def reset(self, v):\n\n        self.__init__(v)\n\na = A(5)\n\na.reset(99)\n\nprint(a.x)",
+      "optionA": "99"
+    }
+  },
+  "FtaOv1QP3pC6kCyZSa1E": {
+    "loCode": "PCAP-31-03-4.6",
+    "before": {
+      "codeSnippet": "class A:\n\n    def __init__(self, x):\n\n        self.x = x\n\na = A(1)",
+      "optionA": "__init__(99)\n\nprint(a.x)\n\nA. 99"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    def __init__(self, x):\n\n        self.x = x\n\na = A(1)\n\na.__init__(99)\n\nprint(a.x)",
+      "optionA": "99"
+    }
+  },
+  "HdyMDpVvGzqEkNoULvqP": {
+    "loCode": "PCAP-31-03-4.6",
+    "before": {
+      "codeSnippet": "class A:\n\n    def __init__(self, items):\n\n        self.items = items[:]\n\na = A([1, 2, 3])",
+      "optionA": "items[0] = 99\n\nprint(a.items)\n\nA. [99, 2, 3]"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    def __init__(self, items):\n\n        self.items = items[:]\n\na = A([1, 2, 3])\n\na.items[0] = 99\n\nprint(a.items)",
+      "optionA": "[99, 2, 3]"
+    }
+  },
+  "KxqAP4amG7hSGQDevYvW": {
+    "loCode": "PCAP-31-03-4.6",
+    "before": {
+      "codeSnippet": "class A:\n\n    def __init__(self):\n\n        self.data = []\n\n    def add(self, v):\n\n        self.data.append(v)\n\na = A()",
+      "optionA": "add(1); a.add(2)\n\nprint(a.data)\n\nA. [1, 2]"
+    },
+    "update": {
+      "codeSnippet": "class A:\n\n    def __init__(self):\n\n        self.data = []\n\n    def add(self, v):\n\n        self.data.append(v)\n\na = A()\n\na.add(1); a.add(2)\n\nprint(a.data)",
+      "optionA": "[1, 2]"
+    }
+  },
+  "IbeMkK2kNvUuLhoqu5T2": {
+    "loCode": "PCAP-31-03-5.2",
+    "before": {
+      "optionA": "[3,1,4,2,5]",
+      "explanation": "Sort by x%3: 0->3, 1->1,4, 2->2,5."
+    },
+    "update": {
+      "optionA": "[3, 4, 1, 2, 5]",
+      "explanation": "Python sorting is stable. 4 and 1 share remainder 1 and keep their original order, as do 2 and 5."
+    }
+  },
+  "0rAVfkZBkyfSISTsPPFh": {
+    "loCode": "PCAP-31-03-4.5",
+    "before": {
+      "questionText": "What is the diamond problem and how does Python solve it?",
+      "optionA": "When D inherits B and C which both inherit A; Python uses C3 MRO to call A only once",
+      "optionB": "Python raises TypeError",
+      "optionC": "Each parent's method is called independently",
+      "optionD": "Python ignores the second parent",
+      "explanation": "C3 linearization ensures each class appears once."
+    },
+    "update": {
+      "questionText": "In a diamond-shaped class hierarchy, what does Python’s C3 method resolution order determine?",
+      "optionA": "It determines the order in which Python looks up methods.",
+      "optionB": "It makes each instance execute every inherited method.",
+      "optionC": "It ignores the second listed parent class.",
+      "optionD": "It always raises TypeError when two branches share a base.",
+      "explanation": "C3 linearizes the inheritance graph for method lookup. Cooperative super() calls follow that order. Direct calls can still run a base implementation more than once."
+    }
+  },
+  "sOlPdFlUzT6BKALiTanb": {
+    "loCode": "PCAP-31-03-1.3",
+    "before": {
+      "questionText": "Which of the following CANNOT be used as a seed value?",
+      "explanation": "All can be used as seeds in Python 3",
+      "optionD": "3.14 — wait: float seeds are deprecated"
+    },
+    "update": {
+      "questionText": "In Python 3.11 and later, which value is not a supported seed for random.seed()?",
+      "explanation": "An int, a float, a string, bytes, bytearray and None are supported. A set is not a supported seed.",
+      "optionD": "{1, 2}"
+    }
+  },
+  "KBaKoOS7VjYUgYVRxvyT": {
+    "loCode": "PCAP-31-03-1.4",
+    "before": {
+      "questionText": "All platform module functions return values of which type?",
+      "explanation": "All platform info functions return strings or tuples of strings.",
+      "optionA": "Strings (str)"
+    },
+    "update": {
+      "questionText": "What type does platform.system() return?",
+      "explanation": "platform.system() returns a string. Other platform functions can return tuples.",
+      "optionA": "A string (str)"
+    }
+  },
+  "VfC29JFE0OM3mChDgIs9": {
+    "loCode": "PCAP-31-03-1.3",
+    "before": {
+      "questionText": "What is the difference between random.sample() and random.choice()?",
+      "explanation": "choice picks a single element; sample picks k unique elements from the population.",
+      "optionA": "sample() returns multiple unique items; choice() returns one item"
+    },
+    "update": {
+      "questionText": "How do random.sample() and random.choice() differ?",
+      "explanation": "sample can return equal values when those values appear at different positions in the source.",
+      "optionA": "sample selects positions without replacement. choice returns one element."
+    }
+  },
+  "of8KL5K1zQ4Z9Qf29hR0": {
+    "loCode": "PCAP-31-03-1.3",
+    "before": {
+      "explanation": "sample() draws k unique items — it never repeats an element in the result.",
+      "optionA": "A list of k unique elements chosen from population WITHOUT replacement"
+    },
+    "update": {
+      "explanation": "Sampling is without replacement. Duplicate values are possible if they occur in distinct source positions.",
+      "optionA": "A list of k elements selected from distinct positions."
+    }
+  },
+  "Tl6OtyvbGh2404J0pfoE": {
+    "loCode": "PCAP-31-03-2.1",
+    "before": {
+      "questionText": "In a try/except/else/finally, which block can NEVER access a variable defined only in the try block if an exception occurs?",
+      "explanation": "else only runs when no exception occurs, so if an exception happens, else never executes."
+    },
+    "update": {
+      "questionText": "An exception escapes the try suite and is caught by a matching except. Which suite is skipped?",
+      "explanation": "else runs only when the try suite finishes normally. A matching except runs, then finally if present."
+    }
+  },
+  "s4kNsJ1qNTRcpnEZlfKs": {
+    "loCode": "PCAP-31-03-2.2",
+    "before": {
+      "questionText": "What is the MRO (method resolution order) benefit for exception hierarchies?",
+      "explanation": "Python uses MRO to determine if a raised exception matches an except clause.",
+      "optionA": "Python searches base classes in MRO order for except to match",
+      "optionB": "MRO determines the exception message format",
+      "optionC": "MRO is only used for __init__ calls",
+      "optionD": "MRO doesn't apply to exception classes"
+    },
+    "update": {
+      "questionText": "If a ChildError is raised and both ParentError and ChildError handlers match, which runs?",
+      "explanation": "Except clauses are tested in source order. Put the specific exception class before its base class.",
+      "optionA": "The first matching handler in source order.",
+      "optionB": "The handler with the shorter name.",
+      "optionC": "Both matching handlers.",
+      "optionD": "The last matching handler."
+    }
+  },
+  "XCNiwDm1OcbsiF68RSiP": {
+    "loCode": "PCAP-31-03-4.2",
+    "before": {
+      "questionText": "What is the Python attribute lookup order for obj.x?",
+      "explanation": "Instance dict first, then class hierarchy.",
+      "optionA": "1) obj.__dict__, 2) type(obj).__dict__ (MRO chain)"
+    },
+    "update": {
+      "questionText": "For an ordinary instance attribute with no descriptor or custom lookup, where does Python look up obj.x?",
+      "explanation": "For ordinary attributes this is the lookup order. Data descriptors and custom attribute hooks can change what happens.",
+      "optionA": "In the instance dictionary first, then the class hierarchy."
+    }
+  },
+  "u6fGcrRytlCb9CS6Vw4q": {
+    "loCode": "PCAP-31-03-4.3",
+    "before": {
+      "questionText": "What is the first parameter of every instance method?",
+      "explanation": "By convention, the first parameter is self."
+    },
+    "update": {
+      "questionText": "What is the conventional name of the first parameter of an instance method?",
+      "explanation": "self is a convention. The instance is passed as the first argument in a bound method call."
+    }
+  },
+  "rZgqD6q0YgKOnBUrHgSj": {
+    "loCode": "PCAP-31-03-1.5",
+    "before": {
+      "questionText": "What file makes a directory a Python package?",
+      "explanation": "A directory is a package when it contains __init__.py (can be empty in Python 3, but still needed for traditional packages)."
+    },
+    "update": {
+      "questionText": "Which file identifies and initializes a regular Python package?",
+      "explanation": "Regular packages use __init__.py. Namespace packages can omit it."
+    }
+  },
+  "KkWo8dd98MsKcO03Gl5S": {
+    "loCode": "PCAP-31-03-1.5",
+    "before": {
+      "questionText": "What is the purpose of __init__.py in a package?",
+      "explanation": "__init__.py initialises the package and its code runs when the package is imported.",
+      "optionA": "Marks the directory as a package and runs when the package is imported"
+    },
+    "update": {
+      "questionText": "What does __init__.py do in a regular Python package?",
+      "explanation": "A regular package has __init__.py. An implicit namespace package can omit it.",
+      "optionA": "It initializes the package when imported."
+    }
+  },
+  "lcavtiNCMlYsmr7hIp3O": {
+    "loCode": "PCAP-31-03-1.5",
+    "before": {
+      "questionText": "What is the difference between a module and a package in Python?",
+      "explanation": "Module = single file. Package = directory (with __init__.py) containing modules.",
+      "optionA": "A module is a single .py file; a package is a directory containing modules and an __init__.py"
+    },
+    "update": {
+      "questionText": "In a project made of Python source files, what distinguishes a source module from a regular package?",
+      "explanation": "Python also supports other module kinds and namespace packages.",
+      "optionA": "A source module is a .py file. A regular package is a directory with __init__.py that can contain submodules."
+    }
+  },
+  "OkvzxmzuEGNs4TSp3Rgh": {
+    "loCode": "PCAP-31-03-5.4",
+    "before": {
+      "questionText": "What encoding does Python use for text files by default?",
+      "explanation": "Default encoding depends on the platform.",
+      "optionA": "The system's locale encoding (e.g., UTF-8 on most modern systems)",
+      "optionB": "Always ASCII",
+      "optionC": "Always UTF-8 regardless of platform",
+      "optionD": "Always Latin-1"
+    },
+    "update": {
+      "questionText": "Which argument makes text file encoding explicit when calling open()?",
+      "explanation": "The default may depend on Python version and runtime settings. An explicit encoding makes the intended format clear.",
+      "optionA": "encoding='utf-8'",
+      "optionB": "mode='r'",
+      "optionC": "newline=None",
+      "optionD": "buffering=1"
+    }
+  },
+  "dBouFAtFkwKi0cOhIWVd": {
+    "loCode": "PCAP-31-03-5.4",
+    "before": {
+      "questionText": "What happens when you read a text file?",
+      "explanation": "Text mode decodes bytes to str.",
+      "optionA": "Python decodes bytes using the system encoding and returns a string"
+    },
+    "update": {
+      "questionText": "What happens when you read from a file opened in text mode?",
+      "explanation": "The encoding can be set explicitly in open().",
+      "optionA": "Python decodes the bytes using the stream’s encoding and returns str."
+    }
+  },
+  "QhKrx4tbEQ0pc7VpK7cn": {
+    "loCode": "PCAP-31-03-5.5",
+    "before": {
+      "questionText": "What does file.readlines() return?",
+      "explanation": "readlines() returns list of lines.",
+      "optionA": "A list of all lines, each as a string including the newline"
+    },
+    "update": {
+      "questionText": "What does readlines() return for a file opened in text mode?",
+      "explanation": "The last line can lack a terminator. The current file position determines where reading starts.",
+      "optionA": "A list of the remaining lines as strings, retaining line terminators where present."
+    }
+  },
+  "YPgnnqiUAK73sR1kxP7c": {
+    "loCode": "PCAP-31-03-5.5",
+    "before": {
+      "questionText": "What does file.readline() return?",
+      "explanation": "readline() returns one line at a time.",
+      "optionA": "The next line as a string (including the newline character)"
+    },
+    "update": {
+      "questionText": "What does readline() return for a file opened in text mode?",
+      "explanation": "An empty final read is different from reading a blank line which still has a newline.",
+      "optionA": "The next line as a string, retaining its terminator if present, or an empty string at EOF."
+    }
+  },
+  "uNd1y0EmJeZ417m9NxEj": {
+    "loCode": "PCAP-31-03-1.4",
+    "before": {
+      "questionText": "What is the output of this code?",
+      "explanation": "For standard Python, implementation is 'CPython', which is in the list."
+    },
+    "update": {
+      "questionText": "What is printed when running the following code in CPython?",
+      "explanation": "platform.python_implementation() returns CPython in the stated runtime."
+    }
+  },
+  "2V96vBuSpeTxOJvZ7Zal": {
+    "loCode": "PCAP-31-03-1.4",
+    "before": {
+      "questionText": "What is the output of this code?",
+      "explanation": "Python 3 version strings contain '3', so the 'in' check is True."
+    },
+    "update": {
+      "questionText": "What is printed when running the following code in Python 3?",
+      "explanation": "The major version is 3, so the version string contains the digit 3."
+    }
+  }
+}

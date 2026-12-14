@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Thông tin đăng nhập | Coder’s Den Campus</title>
+  <link rel="icon" href="/brand/logo-symbol-144.png">
+  <link rel="stylesheet" href="/welcome-credentials.css">
+  <script src="/welcome-credentials.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><img src="/brand/logo-symbol.svg" width="36" height="36" alt=""> Coder’s Den Campus</header>
+    <h1>Thông tin đăng nhập</h1>
+    <p id="notice" role="status">Đang mở thông tin…</p>
+    <button id="retry" type="button" hidden>Thử lại</button>
+    <section id="credentials" aria-label="Tài khoản Campus" hidden>
+      <label for="account-email">Email đăng nhập</label>
+      <div class="credential">
+        <input id="account-email" type="text" readonly>
+        <button type="button" data-copy="account-email">Sao chép email</button>
+      </div>
+      <label for="account-password">Mật khẩu tạm</label>
+      <div class="credential">
+        <input id="account-password" type="text" readonly>
+        <button type="button" data-copy="account-password">Sao chép mật khẩu</button>
+      </div>
+      <p role="status" id="copy-status"></p>
+    </section>
+    <noscript>Bạn có thể chọn và sao chép thông tin đăng nhập ngay trong email chào mừng.</noscript>
+    <a href="/login">Đăng nhập Campus <span aria-hidden="true">↗</span></a>
+  </main>
+</body>
+</html>

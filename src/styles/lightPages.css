@@ -1,0 +1,65 @@
+/* Light Tech adapters for shared legacy content components. */
+.et-light-pages {
+  color: var(--cd-ink);
+  color-scheme: light;
+  --surface-glass: var(--cd-surface);
+  --surface-glass-hover: var(--cd-bg);
+  --surface-glass-active: var(--cd-blue-soft);
+  --surface-glass-border: var(--cd-border);
+  --shadow-glass: 0 6px 24px rgba(15,23,42,.08), inset 0 1px 0 #fff;
+  --shadow-glass-hover: 0 12px 32px rgba(15,23,42,.12), inset 0 1px 0 #fff;
+}
+.et-light-pages .lg-stat__value {
+  background: none;
+  color: var(--page-ink, var(--cd-ink));
+  -webkit-text-fill-color: currentColor;
+}
+.et-light-pages :is(.lg-stat__label, .lg-stat__sub) { color: var(--page-muted, #475569); }
+.et-light-pages :is(.lg-input, .lg-btn--secondary, .lg-nav-item, .lg-tab, .lg-tag, .lg-score) {
+  color: var(--page-ink, var(--cd-ink));
+  border-color: #cbd5e1;
+}
+.et-light-pages .lg-input { background: #fff; }
+.et-light-pages .lg-input::placeholder { color: #64748b; }
+.et-light-pages .lg-tag--success { color: #065f46; }
+.et-light-pages .lg-tag--warning { color: #92400e; }
+.et-light-pages .lg-tag--danger { color: #991b1b; }
+.et-light-pages .lg-tag--cyan { color: #155e75; }
+.et-light-pages :is(.lg-btn, .ant-btn-primary) {
+  --page-ink: #fff;
+  --page-muted: #eff6ff;
+  color: #fff;
+}
+.et-light-pages .lg-btn:not(.lg-btn--secondary) { background: var(--cd-blue); }
+.et-light-pages .lg-btn--secondary { --page-ink: var(--cd-ink); --page-muted: #475569; color: var(--cd-ink); background: #f1f5f9; }
+.et-light-pages .lg-nav-item.active { color: var(--cd-blue-hover); }
+.et-light-pages .lg-table-row td { color: var(--cd-ink); border-color: var(--cd-border) !important; }
+.et-light-pages .lg-nav-item--active { color: var(--cd-blue-hover); }
+.et-light-pages .lg-score--high { color: #065f46; }
+.et-light-pages .lg-score--mid { color: #92400e; }
+.et-light-pages .lg-score--low { color: #991b1b; }
+/* Avatar fills come from role/subject colors, so their glyphs remain inverse. */
+.et-light-pages .ant-avatar { --page-ink: #fff; --page-muted: #eff6ff; }
+
+/* Shared surface treatment for content panels. */
+.et-light-pages {
+  --radius-lg: var(--cd-radius-lg);
+  --radius-xl: var(--cd-radius-lg);
+  --shadow-glass: 0 4px 18px rgba(15,23,42,.05);
+  --shadow-glass-hover: 0 8px 24px rgba(15,23,42,.09);
+}
+.et-light-pages .lg-bg-aurora {
+  background: var(--cd-bg);
+}
+.et-light-pages :is(.lg-glass, .lg-surface, .lm-sidebar, .lm-card, .lm-row, .student-card, .stat-tile) {
+  background-color: #fff;
+  border-color: var(--cd-border);
+  box-shadow: 0 4px 18px rgba(15,23,42,.04);
+}
+.et-light-pages :is(.lm-card-foot, .cp-table .ant-table-thead > tr > th) { background: var(--cd-bg) !important; }
+.et-light-pages .legacy-colored-stat {
+  --page-ink: #fff;
+  --page-muted: #eff6ff;
+  color: #fff;
+}
+.et-light-pages .lg-tag { border-radius: 12px; }

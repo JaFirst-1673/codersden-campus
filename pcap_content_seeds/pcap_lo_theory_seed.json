@@ -1,0 +1,884 @@
+{
+  "PCAP-31-03-1.1": {
+    "code": "PCAP-31-03-1.1",
+    "module": 1,
+    "icon": "",
+    "shortName": "Nhập và sử dụng mô-đun, gói",
+    "fullName": "Nhập và sử dụng mô-đun, gói",
+    "summary": "Chọn cú pháp import phù hợp, theo dõi tên nào có mặt trong chương trình và xác định nơi Python tìm mô-đun.",
+    "sections": [
+      {
+        "title": "Tên nào được đưa vào chương trình?",
+        "content": "Với import math, tên math trỏ tới mô-đun và lời gọi cần tiền tố math. Với from math import sqrt, tên sqrt được đưa thẳng vào phạm vi hiện tại. Dùng as để đổi tên được đưa vào, chẳng hạn khi hai thư viện có tên hàm giống nhau.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "import math as m\nfrom math import sqrt as can_bac_hai\n\nassert m.sqrt(81) == can_bac_hai(81) == 9.0\nprint(round(m.pi, 2))  # 3.14",
+            "note": "from math import * có thể làm trùng tên với mã đang có. Mô-đun có __all__ thì danh sách đó quyết định những tên mà import * đưa vào."
+          }
+        ]
+      },
+      {
+        "title": "Tìm mô-đun và tra cứu tên",
+        "content": "Khi đọc import urllib.parse, tên urllib được gắn trong phạm vi hiện tại và có thể gọi urllib.parse.urlsplit. Một dạng khác là from urllib import parse. dir(obj) liệt kê các tên mà đối tượng công bố để tra cứu. sys.path chứa các vị trí mà bộ tìm kiếm chuẩn có thể duyệt để nạp mô-đun.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "import sys\nimport urllib.parse\n\nparts = urllib.parse.urlsplit('https://example.org/hoc?module=1')\nassert parts.path == '/hoc'\nassert 'urlsplit' in dir(urllib.parse)\nassert isinstance(sys.path, list)",
+            "note": "Đừng đặt tên tệp bài tập là math.py hay random.py nếu tệp đó có thể đứng trước thư viện chuẩn trong đường dẫn tìm kiếm."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Sau from math import sqrt, gọi sqrt(16) hay math.sqrt(16)?",
+        "a": "sqrt(16) trả 4.0. Dòng import đó đưa sqrt vào phạm vi hiện tại."
+      },
+      {
+        "q": "Dùng gì để xem danh sách nơi tìm mô-đun?",
+        "a": "Xem sys.path. Nội dung phụ thuộc cách khởi chạy chương trình và môi trường."
+      }
+    ]
+  },
+  "PCAP-31-03-1.2": {
+    "code": "PCAP-31-03-1.2",
+    "module": 1,
+    "icon": "",
+    "shortName": "Tính toán với mô-đun math",
+    "fullName": "Tính toán với mô-đun math",
+    "summary": "Phân biệt làm tròn về hai phía với cắt phần thập phân. Dùng các hàm toán học đúng miền giá trị.",
+    "sections": [
+      {
+        "title": "Làm tròn với số âm",
+        "content": "floor(x) đi về phía âm vô cực. ceil(x) đi về phía dương vô cực. trunc(x) bỏ phần lẻ để tới số nguyên gần 0 hơn. Với số dương, floor và trunc cho cùng kết quả, nên hãy dùng thêm số âm để kiểm tra sự khác biệt.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from math import ceil, floor, trunc\n\nassert (floor(-2.7), ceil(-2.7), trunc(-2.7)) == (-3, -2, -2)\nassert (floor(2.7), ceil(2.7), trunc(2.7)) == (2, 3, 2)",
+            "note": "Đừng suy ra floor(-2.7) bằng -2 từ ví dụ số dương."
+          }
+        ]
+      },
+      {
+        "title": "Giai thừa và khoảng cách",
+        "content": "factorial nhận số nguyên không âm và factorial(0) bằng 1. sqrt tính căn bậc hai thực, đầu vào âm báo ValueError. hypot(a, b) tính độ dài cạnh huyền từ hai thành phần vuông góc.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from math import factorial, hypot, sqrt\n\nassert factorial(5) == 120\nassert factorial(0) == 1\nassert hypot(3, 4) == 5.0\nassert sqrt(49) == 7.0",
+            "note": "Kết quả của sqrt và hypot là float. Với phép tính có sai số biểu diễn, tránh so sánh bằng tuyệt đối nếu có thể dùng math.isclose."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "floor(-0.1) và trunc(-0.1) lần lượt là gì?",
+        "a": "-1 và 0."
+      },
+      {
+        "q": "Dùng gì để tính khoảng cách từ (0, 0) đến (6, 8)?",
+        "a": "hypot(6, 8) trả 10.0."
+      }
+    ]
+  },
+  "PCAP-31-03-1.3": {
+    "code": "PCAP-31-03-1.3",
+    "module": 1,
+    "icon": "",
+    "shortName": "Sinh số ngẫu nhiên với random",
+    "fullName": "Sinh số ngẫu nhiên với random",
+    "summary": "Dùng đúng công cụ cho một lựa chọn, một mẫu nhiều phần tử và một lần chạy có thể tái lập.",
+    "sections": [
+      {
+        "title": "Số ngẫu nhiên và seed",
+        "content": "random() trả số thực trong nửa khoảng [0, 1). Bộ sinh ngẫu nhiên giả có trạng thái. Gọi seed với cùng giá trị trước cùng chuỗi thao tác sẽ lặp lại dãy trong ví dụ kiểm thử. Mỗi lần lấy số làm thay đổi trạng thái.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from random import random, seed\n\nseed(2026)\nfirst = [random() for _ in range(3)]\nseed(2026)\nassert first == [random() for _ in range(3)]\nassert all(0 <= n < 1 for n in first)",
+            "note": "Chỉ đặt seed ở đầu một kịch bản kiểm thử. Đặt lại trước từng phép rút sẽ làm lặp kết quả thay vì tiếp tục chuỗi."
+          }
+        ]
+      },
+      {
+        "title": "Chọn một hoặc lấy mẫu",
+        "content": "choice(seq) trả một phần tử. sample(population, k) trả một danh sách k phần tử lấy từ các vị trí khác nhau, không sửa đầu vào. Nếu các vị trí đầu vào chứa giá trị trùng nhau, đầu ra vẫn có thể chứa hai giá trị giống nhau.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from random import Random\n\nrng = Random(10)\ncards = ['A', 'B', 'C', 'D']\nassert rng.choice(cards) in cards\nhand = rng.sample(cards, 3)\nassert len(hand) == len(set(hand)) == 3\nassert cards == ['A', 'B', 'C', 'D']",
+            "note": "sample(cards, 5) báo ValueError vì không có đủ vị trí. choice trên dãy rỗng báo IndexError."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "random() có thể trả đúng 1.0 không?",
+        "a": "Không. Cận trên 1.0 bị loại."
+      },
+      {
+        "q": "Cần chọn ba vị trí khác nhau trong danh sách, dùng hàm nào?",
+        "a": "Dùng sample(danh_sach, 3)."
+      }
+    ]
+  },
+  "PCAP-31-03-1.4": {
+    "code": "PCAP-31-03-1.4",
+    "module": 1,
+    "icon": "",
+    "shortName": "Tra cứu môi trường chạy với platform",
+    "fullName": "Tra cứu môi trường chạy với platform",
+    "summary": "Phân biệt dữ liệu hệ điều hành, kiến trúc máy và bản triển khai Python để viết báo cáo chẩn đoán.",
+    "sections": [
+      {
+        "title": "Đọc thông tin hệ thống",
+        "content": "system() cho tên hệ điều hành. machine() mô tả kiểu máy hoặc kiến trúc, processor() mô tả bộ xử lý khi hệ thống cung cấp dữ liệu. version() trả phiên bản hệ thống, còn platform() tạo chuỗi tổng hợp để đọc nhanh.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "import platform\n\nreport = {\n    'system': platform.system(), 'machine': platform.machine(),\n    'processor': platform.processor(), 'os_version': platform.version(),\n    'details': platform.platform(),\n}\nassert all(isinstance(value, str) for value in report.values())\nprint(report['system'] or 'Không xác định')",
+            "note": "Một số giá trị có thể rỗng hoặc khác giữa máy cá nhân, máy ảo và máy chủ. Không gắn cứng kết quả mẫu của một máy."
+          }
+        ]
+      },
+      {
+        "title": "Đọc thông tin Python",
+        "content": "python_implementation() chỉ tên bản triển khai như CPython. python_version_tuple() trả ba chuỗi cho phiên bản chính, phụ và bản vá. Chuyển từng phần sang int trước khi so sánh theo số.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from platform import python_implementation, python_version_tuple\n\nmajor, minor, patch = map(int, python_version_tuple())\nprint(python_implementation(), major, minor, patch)\nassert major >= 3",
+            "note": "So sánh chuỗi như '10' và '9' theo thứ tự chữ cho kết quả khác so sánh số."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "platform.version() có phải phiên bản Python không?",
+        "a": "Không. Dùng python_version_tuple() để lấy phiên bản Python."
+      },
+      {
+        "q": "Phân biệt Linux và Windows bằng hàm nào?",
+        "a": "platform.system(), rồi xử lý cả trường hợp giá trị khác dự kiến."
+      }
+    ]
+  },
+  "PCAP-31-03-1.5": {
+    "code": "PCAP-31-03-1.5",
+    "module": 1,
+    "icon": "",
+    "shortName": "Tạo mô-đun và gói riêng",
+    "fullName": "Tạo mô-đun và gói riêng",
+    "summary": "Tổ chức mã có thể nhập lại. Kiểm soát phần chạy trực tiếp, cấu trúc thư mục và các tên được công bố.",
+    "sections": [
+      {
+        "title": "Phần chạy trực tiếp và khi import",
+        "content": "Khi chạy tệp làm chương trình chính, __name__ mang giá trị '__main__'. Khi import, __name__ là tên mô-đun. Mã ở cấp mô-đun vẫn được thực thi khi nạp lần đầu, nên đặt phần in thử hoặc nhập dữ liệu trong main rồi gọi dưới điều kiện bảo vệ.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "def total(prices):\n    return sum(prices)\n\ndef main():\n    print(total([10, 15]))\n\nif __name__ == '__main__':\n    main()  # 25 khi chạy trực tiếp",
+            "note": "__pycache__ có thể chứa bytecode Python tạo để tăng tốc nạp mô-đun. Đây không phải nơi cần chỉnh sửa mã nguồn."
+          }
+        ]
+      },
+      {
+        "title": "Tổ chức package nhiều tầng",
+        "content": "Một package thông thường có __init__.py để khởi tạo và công bố giao diện. Ví dụ từ thư mục cha của store, có thể nhập store.billing.totals. Tên bắt đầu bằng dấu gạch dưới là quy ước nội bộ, nên người dùng vẫn có thể truy cập rõ tên. Import phụ thuộc thư mục cha có thể được tìm qua sys.path.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport sys\n\nwith TemporaryDirectory() as folder:\n    package = Path(folder) / 'pcap_demo_store'\n    package.mkdir()\n    (package / '__init__.py').write_text('', encoding='utf-8')\n    (package / 'totals.py').write_text('def total(items): return sum(items)\\n', encoding='utf-8')\n    sys.path.insert(0, folder)\n    try:\n        from pcap_demo_store.totals import total\n        assert total([10, 15]) == 25\n    finally:\n        sys.path.pop(0)",
+            "note": "Dự án thực thường được chạy từ đúng thư mục cha hoặc được cài vào môi trường Python. Đoạn mã dùng thư mục tạm để ví dụ tự chạy."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Tại sao đặt phần demo dưới if __name__ == '__main__'?",
+        "a": "Để việc import các hàm không tự chạy demo."
+      },
+      {
+        "q": "_helper có bị cấm truy cập từ bên ngoài không?",
+        "a": "Không. Dấu gạch dưới đầu tên thể hiện quy ước nội bộ."
+      }
+    ]
+  },
+  "PCAP-31-03-2.1": {
+    "code": "PCAP-31-03-2.1",
+    "module": 2,
+    "icon": "",
+    "shortName": "Xử lý ngoại lệ có sẵn",
+    "fullName": "Xử lý ngoại lệ có sẵn",
+    "summary": "Đọc đường đi của chương trình khi dữ liệu lỗi, chọn đúng nhánh except và quyết định khi nào ném lại lỗi.",
+    "sections": [
+      {
+        "title": "try, except, else và finally",
+        "content": "Khi try ném lỗi, Python chọn nhánh except phù hợp đầu tiên. Đặt lớp con trước lớp cha, chẳng hạn FileNotFoundError trước OSError. Gom nhiều loại bằng except (ValueError, TypeError) as err. else chạy khi phần try kết thúc bình thường, còn finally chạy khi rời cấu trúc, kể cả khi return hoặc ngoại lệ truyền ra.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "def parse(raw):\n    try:\n        value = int(raw)\n    except (ValueError, TypeError) as err:\n        return ('lỗi dữ liệu', type(err).__name__)\n    else:\n        return ('đã đọc', value)\n\nassert parse('5') == ('đã đọc', 5)\nassert parse('x') == ('lỗi dữ liệu', 'ValueError')\nassert parse(None) == ('lỗi dữ liệu', 'TypeError')",
+            "note": "Exception bao trùm đa số lỗi ứng dụng. BaseException còn bao gồm những tín hiệu như KeyboardInterrupt và SystemExit mà ứng dụng thường nên để đi qua."
+          }
+        ]
+      },
+      {
+        "title": "raise, args và assert",
+        "content": "raise ValueError(...) báo lỗi có chủ đích. Trong except, raise không kèm đối tượng ném lại ngoại lệ hiện tại. raise err ném tường minh đối tượng và có thể thêm vị trí ném vào traceback. err.args là tuple đối số đã dùng để tạo ngoại lệ. assert báo AssertionError nếu điều kiện sai, nhưng có thể bị bỏ qua dưới chế độ tối ưu.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "def validate(score):\n    if not 0 <= score <= 10:\n        raise ValueError('Điểm ngoài khoảng', score)\n    return score\n\ntry:\n    validate(12)\nexcept ValueError as err:\n    assert err.args == ('Điểm ngoài khoảng', 12)\nfinally:\n    print('Đã hoàn tất kiểm tra')",
+            "note": "Kiểm tra dữ liệu người dùng bằng điều kiện và raise. Dùng assert để kiểm tra giả định nội bộ hoặc trong bài kiểm thử."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "except Exception nằm trước except ValueError thì nhánh nào bắt ValueError?",
+        "a": "Nhánh Exception vì được kiểm tra trước và ValueError là lớp con của Exception."
+      },
+      {
+        "q": "Khi try chạy bình thường, thứ tự giữa else và finally là gì?",
+        "a": "else trước, finally khi rời cấu trúc."
+      }
+    ]
+  },
+  "PCAP-31-03-2.2": {
+    "code": "PCAP-31-03-2.2",
+    "module": 2,
+    "icon": "",
+    "shortName": "Tạo ngoại lệ riêng",
+    "fullName": "Tạo ngoại lệ riêng",
+    "summary": "Đặt tên lỗi theo nghiệp vụ và dùng kế thừa để bên gọi có thể bắt riêng từng lỗi hoặc bắt cả nhóm.",
+    "sections": [
+      {
+        "title": "Một nhóm lỗi cho cùng nghiệp vụ",
+        "content": "Kế thừa Exception để tạo lỗi ứng dụng. Có thể tạo lớp cha như EnrollmentError rồi tạo lớp con cho từng lý do. Bên gọi bắt lớp con nếu xử lý riêng, hoặc bắt lớp cha nếu cách xử lý giống nhau.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class EnrollmentError(Exception):\n    pass\n\nclass ClassFullError(EnrollmentError):\n    pass\n\ndef enroll(seats):\n    if seats <= 0:\n        raise ClassFullError('Lớp đã hết chỗ')\n    return seats - 1\n\nassert enroll(2) == 1\ntry:\n    enroll(0)\nexcept EnrollmentError as err:\n    assert isinstance(err, ClassFullError)",
+            "note": "Đặt nhánh ClassFullError trước EnrollmentError nếu cả hai cùng xuất hiện."
+          }
+        ]
+      },
+      {
+        "title": "Gắn dữ liệu vào ngoại lệ",
+        "content": "Ngoại lệ là đối tượng nên có thể lưu thông tin có cấu trúc như số lượng hoặc mã lỗi. Gọi super().__init__ để lớp cha nhận thông báo. Bên xử lý dùng thuộc tính trực tiếp thay vì tách chuỗi thông báo.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class StockError(Exception):\n    def __init__(self, requested, available):\n        super().__init__('Không đủ hàng')\n        self.requested = requested\n        self.available = available\n\nerr = StockError(5, 2)\nassert err.requested - err.available == 3\nassert err.args == ('Không đủ hàng',)",
+            "note": "Đặt tên thuộc tính rõ ràng nếu thông tin sẽ được hiển thị hoặc sử dụng bởi bên gọi."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "except EnrollmentError có bắt ClassFullError không?",
+        "a": "Có. ClassFullError là lớp con của EnrollmentError."
+      },
+      {
+        "q": "Nên lấy số hàng còn lại từ đâu?",
+        "a": "Dùng err.available, vì đó là thuộc tính dữ liệu được khai báo."
+      }
+    ]
+  },
+  "PCAP-31-03-3.1": {
+    "code": "PCAP-31-03-3.1",
+    "module": 3,
+    "icon": "",
+    "shortName": "Biểu diễn ký tự",
+    "fullName": "Biểu diễn ký tự",
+    "summary": "Tách khái niệm ký tự trong str, điểm mã Unicode và các byte dùng khi lưu hoặc truyền văn bản.",
+    "sections": [
+      {
+        "title": "ASCII, Unicode và UTF-8",
+        "content": "ASCII định nghĩa 128 giá trị. Unicode cấp điểm mã cho ký tự, chẳng hạn U+0041 ứng với A. UTF-8 mã hóa điểm mã thành byte với độ dài thay đổi. Chuỗi Python và dữ liệu bytes là hai kiểu khác nhau.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "text = 'Aé'\nencoded = text.encode('utf-8')\nassert len(text) == 2\nassert len(encoded) == 3\nassert encoded.decode('utf-8') == text\nassert list(encoded) == [65, 195, 169]",
+            "note": "Với UTF-8, một điểm mã có thể cần nhiều byte. Một ký tự hiển thị còn có thể kết hợp nhiều điểm mã."
+          }
+        ]
+      },
+      {
+        "title": "Dãy thoát trong chuỗi",
+        "content": "Trong mã nguồn, \\n biểu diễn xuống dòng, \\t biểu diễn tab và \\\\ biểu diễn một dấu gạch chéo ngược. Với dãy Unicode, \\u có bốn chữ số hex. repr hiển thị dạng có dấu thoát, còn print hiển thị ký tự thực tế.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "label = 'Dòng 1\\nDòng 2'\nassert label.splitlines() == ['Dòng 1', 'Dòng 2']\nassert '\\u0041' == 'A'\nassert r'a\\nb' == 'a\\\\nb'\nprint(repr(label))",
+            "note": "Tiền tố r giữ dấu gạch chéo trong các dãy như \\n. Chuỗi raw vẫn có quy tắc cú pháp về dấu nháy kết thúc."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "len('é') và len('é'.encode('utf-8')) là bao nhiêu?",
+        "a": "Lần lượt là 1 và 2."
+      },
+      {
+        "q": "Biến b chứa bytes UTF-8, lấy str bằng cách nào?",
+        "a": "Dùng b.decode('utf-8')."
+      }
+    ]
+  },
+  "PCAP-31-03-3.2": {
+    "code": "PCAP-31-03-3.2",
+    "module": 3,
+    "icon": "",
+    "shortName": "Thao tác trên chuỗi",
+    "fullName": "Thao tác trên chuỗi",
+    "summary": "Đọc chỉ số và lát cắt chính xác, tạo chuỗi mới khi chỉnh sửa, và hiểu cách Python so sánh văn bản.",
+    "sections": [
+      {
+        "title": "Chỉ số, lát cắt và tính bất biến",
+        "content": "Chỉ số bắt đầu từ 0 và -1 là phần tử cuối. Trong s[start:stop:step], stop không được lấy. Chỉ số nằm ngoài giới hạn báo IndexError, trong khi lát cắt thường được giới hạn theo độ dài chuỗi. Chuỗi bất biến nên thay thế một phần bằng cách ghép chuỗi mới.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "s = 'Python'\nassert s[0] == 'P' and s[-1] == 'n'\nassert s[1:4] == 'yth'\nassert s[::-1] == 'nohtyP'\nnew_s = 'J' + s[1:]\nassert new_s == 'Jython' and s == 'Python'",
+            "note": "Không thể gán s[0] = 'J'. Slicing tạo giá trị chuỗi kết quả."
+          }
+        ]
+      },
+      {
+        "title": "Điểm mã, phép lặp và so sánh",
+        "content": "ord nhận một ký tự và trả điểm mã. chr chuyển điểm mã hợp lệ về ký tự. Có thể duyệt chuỗi bằng for, ghép bằng +, lặp bằng * và dò chuỗi con bằng in. So sánh chuỗi theo từng điểm mã từ trái sang phải, có phân biệt hoa thường.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "assert ord('A') == 65 and chr(65) == 'A'\nassert 'ab' * 2 == 'abab'\nassert 'th' in 'Python' and 'TH' not in 'Python'\nassert 'Z' < 'a'\nassert [ch for ch in 'abc'] == ['a', 'b', 'c']",
+            "note": "'Z' đứng trước 'a' theo điểm mã. Đó không phải quy tắc sắp xếp của mọi ngôn ngữ."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Kết quả của 'Python'[1:5:2]?",
+        "a": "'yh' vì lấy chỉ số 1 và 3."
+      },
+      {
+        "q": "Điều gì xảy ra khi gán s[-1] = '!'?",
+        "a": "TypeError vì str bất biến."
+      }
+    ]
+  },
+  "PCAP-31-03-3.3": {
+    "code": "PCAP-31-03-3.3",
+    "module": 3,
+    "icon": "",
+    "shortName": "Dùng phương thức của chuỗi",
+    "fullName": "Dùng phương thức của chuỗi",
+    "summary": "Làm sạch đầu vào, tách và ghép trường dữ liệu, tìm chuỗi con rồi sắp xếp khi cần.",
+    "sections": [
+      {
+        "title": "Tách, ghép và kiểm tra chuỗi",
+        "content": "strip bỏ ở hai đầu các ký tự cho trước hoặc khoảng trắng mặc định. split() gộp các đoạn khoảng trắng liên tiếp, còn split(',') coi từng dấu phẩy là dấu tách. join được gọi trên dấu phân cách. Các hàm isalpha, isdigit và isspace kiểm tra kiểu ký tự của chuỗi.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "raw = '  An, Bình ,Chi  '\nnames = [part.strip() for part in raw.strip().split(',')]\nassert ' | '.join(names) == 'An | Bình | Chi'\nassert '2'.isdigit() and 'á'.isalpha() and ' '.isspace()\nassert 'a,,b'.split(',') == ['a', '', 'b']",
+            "note": "strip('ab') bỏ mọi ký tự a hoặc b ở hai đầu. Nó không chỉ bỏ một tiền tố có nguyên văn 'ab'."
+          }
+        ]
+      },
+      {
+        "title": "Tìm vị trí và sắp xếp",
+        "content": "find trả chỉ số lần gặp đầu hoặc -1. rfind tìm từ phải để trả chỉ số lần gặp cuối. index báo ValueError khi không tìm thấy. sorted trả danh sách mới và có thể nhận key để chọn tiêu chí sắp xếp.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "s = 'banana'\nassert s.find('na') == 2 and s.rfind('na') == 4\nassert s.find('x') == -1\ntry:\n    s.index('x')\nexcept ValueError:\n    print('Không tìm thấy')\nassert ''.join(sorted('cab')) == 'abc'",
+            "note": "Điều kiện if s.find('ban') bị sai khi kết quả bằng 0. Kiểm tra bằng in hoặc so sánh kết quả với -1."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Dùng find hay index nếu không tìm thấy là tình huống bình thường?",
+        "a": "find trả -1, nên có thể xử lý bằng điều kiện."
+      },
+      {
+        "q": "','.join(['A','B']) trả gì?",
+        "a": "Chuỗi 'A,B'."
+      }
+    ]
+  },
+  "PCAP-31-03-4.1": {
+    "code": "PCAP-31-03-4.1",
+    "module": 4,
+    "icon": "",
+    "shortName": "Kiến thức hướng đối tượng",
+    "fullName": "Kiến thức hướng đối tượng",
+    "summary": "Nhận diện lớp, đối tượng, trạng thái và hành vi. Sử dụng đóng gói và kế thừa để diễn đạt quan hệ trong bài toán.",
+    "sections": [
+      {
+        "title": "Lớp là khuôn, đối tượng có trạng thái",
+        "content": "class mô tả các hành vi chung. Mỗi lần gọi lớp tạo một đối tượng có trạng thái riêng. Thuộc tính là dữ liệu truy cập qua dấu chấm. Phương thức là hành vi được gọi trên đối tượng.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def add(self):\n        self.value += 1\n\na, b = Counter(), Counter()\na.add()\nassert (a.value, b.value) == (1, 0)",
+            "note": "Đừng nhầm Counter là một đối tượng đếm cụ thể. a và b mới là hai đối tượng có giá trị riêng."
+          }
+        ]
+      },
+      {
+        "title": "Đóng gói và quan hệ kế thừa",
+        "content": "Đóng gói giúp người gọi thao tác qua giao diện như add thay vì tự sửa chi tiết lưu trữ. Lớp con kế thừa khả năng từ lớp cha và có thể thay hành vi tại một số phương thức. Chọn kế thừa khi lớp con thật sự là một dạng của lớp cha.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Report:\n    def label(self):\n        return 'Báo cáo'\n\nclass WeeklyReport(Report):\n    def label(self):\n        return 'Báo cáo tuần'\n\nreport = WeeklyReport()\nassert isinstance(report, Report)\nassert report.label() == 'Báo cáo tuần'",
+            "note": "Với quan hệ một đối tượng chứa đối tượng khác, cân nhắc lưu đối tượng đó trong thuộc tính."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Kể tên một thuộc tính và một phương thức của Counter.",
+        "a": "value là thuộc tính trạng thái, add là phương thức."
+      },
+      {
+        "q": "WeeklyReport là lớp cha hay lớp con?",
+        "a": "Lớp con của Report."
+      }
+    ]
+  },
+  "PCAP-31-03-4.2": {
+    "code": "PCAP-31-03-4.2",
+    "module": 4,
+    "icon": "",
+    "shortName": "Thuộc tính lớp và đối tượng",
+    "fullName": "Thuộc tính lớp và đối tượng",
+    "summary": "Biết thuộc tính nằm ở đâu và tránh tình huống nhiều đối tượng dùng chung dữ liệu có thể thay đổi.",
+    "sections": [
+      {
+        "title": "Tra cứu thuộc tính và __dict__",
+        "content": "Thuộc tính tạo bằng self.name trong __init__ thường thuộc đối tượng. Thuộc tính khai báo trong thân class thuộc lớp. Nếu tra tên qua instance mà chưa có thuộc tính riêng, có thể nhận giá trị từ lớp. __dict__ cho thấy các tên được lưu trên đối tượng hoặc lớp trong ví dụ thông thường.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Member:\n    level = 'Cơ bản'\n\n    def __init__(self, name):\n        self.name = name\n\na, b = Member('An'), Member('Chi')\na.level = 'Nâng cao'\nassert a.__dict__ == {'name': 'An', 'level': 'Nâng cao'}\nassert Member.__dict__['level'] == b.level == 'Cơ bản'",
+            "note": "Gán a.level tạo thuộc tính riêng che giá trị lớp. Nó không đổi Member.level."
+          }
+        ]
+      },
+      {
+        "title": "Dữ liệu dùng chung và name mangling",
+        "content": "Danh sách đặt trong thân lớp được chia sẻ nếu chưa bị che bởi thuộc tính riêng. Dùng self.items = [] để tạo danh sách riêng cho từng đối tượng. Tên dạng __name không kết thúc bằng hai gạch dưới được Python biến đổi để giảm va chạm trong lớp con.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Cart:\n    def __init__(self):\n        self.items = []\n        self.__limit = 5\n\na, b = Cart(), Cart()\na.items.append('sách')\nassert b.items == []\nassert '_Cart__limit' in a.__dict__",
+            "note": "Name mangling giúp giảm va chạm tên. Nó không ngăn truy cập từ bên ngoài."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Đặt danh sách ở đâu để mỗi đối tượng có danh sách riêng?",
+        "a": "Tạo self.items = [] trong __init__."
+      },
+      {
+        "q": "Khi a.level được gán riêng, b.level có đổi theo không?",
+        "a": "Không. Nếu b chưa có thuộc tính riêng, nó vẫn đọc giá trị từ lớp."
+      }
+    ]
+  },
+  "PCAP-31-03-4.3": {
+    "code": "PCAP-31-03-4.3",
+    "module": 4,
+    "icon": "",
+    "shortName": "Phương thức của lớp",
+    "fullName": "Phương thức của lớp",
+    "summary": "Hiểu cách Python gắn instance khi gọi phương thức và cách các phương thức phối hợp để cập nhật, kiểm tra trạng thái.",
+    "sections": [
+      {
+        "title": "self và lời gọi qua đối tượng",
+        "content": "Khi gọi obj.method(arg), Python gắn obj làm đối số đầu tiên của phương thức instance. Theo quy ước, đối số đó tên self. Gọi qua lớp theo dạng Class.method(obj, arg) cho thấy đối số này rõ ràng.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Wallet:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def add(self, amount):\n        self.balance += amount\n        return self.balance\n\nw = Wallet(10)\nassert w.add(5) == 15\nassert Wallet.add(w, 2) == 17",
+            "note": "Quên khai báo self trong phương thức instance sẽ làm lệch số đối số lúc gọi qua đối tượng."
+          }
+        ]
+      },
+      {
+        "title": "Chia trách nhiệm giữa các phương thức",
+        "content": "Một phương thức có thể gọi phương thức khác bằng self.method(). Đặt việc kiểm tra điều kiện vào phương thức riêng khi nhiều thao tác dùng chung. Dùng giá trị trả về cho kết quả mà bên gọi cần.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Stock:\n    def __init__(self, count):\n        self.count = count\n\n    def has(self, amount):\n        return 0 < amount <= self.count\n\n    def take(self, amount):\n        if not self.has(amount):\n            return False\n        self.count -= amount\n        return True\n\ns = Stock(3)\nassert s.take(2) and not s.take(2)\nassert s.count == 1",
+            "note": "Gọi self.has(amount) dùng đúng trạng thái của đối tượng đang thao tác."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "w.add(5) tương đương cách gọi nào qua lớp?",
+        "a": "Wallet.add(w, 5)."
+      },
+      {
+        "q": "Khi nào cần dùng self.balance?",
+        "a": "Khi đọc hoặc sửa trạng thái balance của instance hiện tại."
+      }
+    ]
+  },
+  "PCAP-31-03-4.4": {
+    "code": "PCAP-31-03-4.4",
+    "module": 4,
+    "icon": "",
+    "shortName": "Khảo sát cấu trúc lớp",
+    "fullName": "Khảo sát cấu trúc lớp",
+    "summary": "Dùng introspection để đọc tên, mô-đun và lớp cha, đồng thời phân biệt giữa lớp, instance và thuộc tính được kế thừa.",
+    "sections": [
+      {
+        "title": "Tên lớp, mô-đun và lớp cha trực tiếp",
+        "content": "__name__ của lớp cho tên lớp. __module__ cho tên mô-đun đã định nghĩa lớp. __bases__ là tuple lớp cha trực tiếp. Khi có một instance, có thể dùng type(obj) để lấy lớp trước rồi đọc các thông tin này.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Device:\n    pass\n\nclass Sensor(Device):\n    pass\n\ns = Sensor()\nassert type(s).__name__ == 'Sensor'\nassert Sensor.__module__ == __name__\nassert Sensor.__bases__ == (Device,)",
+            "note": "__bases__ chỉ liệt kê cha trực tiếp. Dùng __mro__ hoặc mro() để xem thứ tự tìm kiếm rộng hơn."
+          }
+        ]
+      },
+      {
+        "title": "Kiểm tra thuộc tính",
+        "content": "hasattr(obj, name) thử lấy thuộc tính theo tên. Kết quả có thể đúng nhờ thuộc tính được kế thừa. Việc tra cứu có thể kích hoạt property, vì vậy đây không phải phép kiểm tra chỉ trên dữ liệu trong __dict__.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Device:\n    category = 'Thiết bị'\n\nclass Sensor(Device):\n    pass\n\ns = Sensor()\nassert hasattr(s, 'category')\nassert 'category' not in s.__dict__\nassert not hasattr(s, 'serial_number')",
+            "note": "Nếu cần biết tên có được lưu trực tiếp trong instance thông thường hay không, tra obj.__dict__."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Thuộc tính nào cho biết các lớp cha trực tiếp?",
+        "a": "__bases__ của lớp."
+      },
+      {
+        "q": "hasattr có thể trả True với thuộc tính từ lớp cha không?",
+        "a": "Có. Nó dùng cơ chế tra cứu thuộc tính thông thường."
+      }
+    ]
+  },
+  "PCAP-31-03-4.5": {
+    "code": "PCAP-31-03-4.5",
+    "module": 4,
+    "icon": "",
+    "shortName": "Kế thừa và phân cấp lớp",
+    "fullName": "Kế thừa và phân cấp lớp",
+    "summary": "Dự đoán phương thức được gọi khi ghi đè, nhận biết cùng đối tượng và đọc thứ tự tra cứu của đa kế thừa.",
+    "sections": [
+      {
+        "title": "Ghi đè, đa hình và __str__",
+        "content": "Cùng một lời gọi như obj.label() có thể thực thi phương thức khác nhau tùy kiểu của đối tượng. __str__ cho dạng văn bản thân thiện khi gọi str hoặc print. isinstance(obj, Base) kiểm tra cả quan hệ lớp con. is so sánh danh tính, còn == so sánh giá trị theo quy tắc của kiểu.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Notice:\n    def label(self):\n        return 'Thông báo'\n\n    def __str__(self):\n        return self.label()\n\nclass Reminder(Notice):\n    def label(self):\n        return 'Nhắc học'\n\na, b = Reminder(), Reminder()\nassert isinstance(a, Notice) and str(a) == 'Nhắc học'\nassert a is not b\nassert [1] == [1] and [1] is not [1]",
+            "note": "Một đối tượng có thể được công nhận thuộc lớp cha nhờ isinstance dù phương thức đang dùng do lớp con ghi đè."
+          }
+        ]
+      },
+      {
+        "title": "Đa kế thừa và hình thoi",
+        "content": "Thứ tự tra cứu MRO giúp Python chọn phương thức trong hệ nhiều cha. Khi các lớp phối hợp với super(), lời gọi đi tiếp theo MRO trên lớp thực tế của đối tượng. Trong hình thoi có thể đi qua hai nhánh và gặp lớp gốc một lần.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Root:\n    def chain(self):\n        return ['Root']\n\nclass Left(Root):\n    def chain(self):\n        return ['Left'] + super().chain()\n\nclass Right(Root):\n    def chain(self):\n        return ['Right'] + super().chain()\n\nclass Leaf(Left, Right):\n    pass\n\nassert Leaf().chain() == ['Left', 'Right', 'Root']\nassert Leaf.__mro__[:4] == (Leaf, Left, Right, Root)",
+            "note": "Đọc toàn bộ MRO trước khi suy ra super() trỏ đến đâu. Nó có thể đi sang nhánh khác."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "str(obj) gọi phương thức nào để trình bày đối tượng?",
+        "a": "__str__."
+      },
+      {
+        "q": "Leaf(Left, Right) đi qua nhánh nào trước trong ví dụ?",
+        "a": "Left trước, sau đó Right rồi Root."
+      }
+    ]
+  },
+  "PCAP-31-03-4.6": {
+    "code": "PCAP-31-03-4.6",
+    "module": 4,
+    "icon": "",
+    "shortName": "Khởi tạo đối tượng",
+    "fullName": "Khởi tạo đối tượng",
+    "summary": "Viết __init__ để thiết lập trạng thái ban đầu, truyền đối số và nối phần khởi tạo của lớp cha khi cần.",
+    "sections": [
+      {
+        "title": "Đối số khi gọi lớp",
+        "content": "__init__ thiết lập trạng thái sau khi đối tượng được tạo. Khi gọi Lesson('Chuỗi', 30), Python truyền các đối số vào __init__ sau self. Có thể dùng giá trị mặc định cho trường dữ liệu tùy chọn. Không trả đối tượng mới từ __init__.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Lesson:\n    def __init__(self, title, minutes=45):\n        self.title = title\n        self.minutes = minutes\n\na = Lesson('Chuỗi')\nb = Lesson('Ngoại lệ', minutes=30)\nassert (a.minutes, b.minutes) == (45, 30)",
+            "note": "__init__ phải trả None. Thường chỉ cần không viết return."
+          }
+        ]
+      },
+      {
+        "title": "Khởi tạo lớp con và kiểm tra đầu vào",
+        "content": "Khi lớp con tự định nghĩa __init__, nó có thể dùng super().__init__ để khởi tạo phần trạng thái do lớp cha quản lý. Kiểm tra dữ liệu ở điểm tạo đối tượng giúp ngăn trạng thái vô nghĩa ngay từ đầu.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "class Item:\n    def __init__(self, name):\n        self.name = name\n\nclass PricedItem(Item):\n    def __init__(self, name, price):\n        super().__init__(name)\n        if price < 0:\n            raise ValueError('Giá không được âm')\n        self.price = price\n\nitem = PricedItem('Bút', 10)\nassert (item.name, item.price) == ('Bút', 10)",
+            "note": "Nếu lớp con ghi đè __init__, Python không tự gọi __init__ của lớp cha thay bạn."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Khi tạo Lesson('Chuỗi'), minutes nhận giá trị nào?",
+        "a": "45, vì lời gọi không cung cấp đối số minutes."
+      },
+      {
+        "q": "Dùng gì để gọi phần khởi tạo của lớp cha?",
+        "a": "super().__init__(...) với đối số phù hợp."
+      }
+    ]
+  },
+  "PCAP-31-03-5.1": {
+    "code": "PCAP-31-03-5.1",
+    "module": 5,
+    "icon": "",
+    "shortName": "Tạo danh sách với list comprehension",
+    "fullName": "Tạo danh sách với list comprehension",
+    "summary": "Đọc comprehension theo vòng lặp tương đương, phân biệt lọc phần tử với chọn giá trị cho từng phần tử.",
+    "sections": [
+      {
+        "title": "Biến đổi và lọc",
+        "content": "Trong [expression for x in items if condition], Python xét condition rồi mới tính expression cho phần tử được giữ. Nếu cần giữ mọi phần tử nhưng dùng hai cách tính khác nhau, đặt biểu thức điều kiện trước for.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "numbers = [-2, -1, 0, 1, 2]\nsquares = [n*n for n in numbers if n > 0]\nlabels = ['dương' if n > 0 else 'không dương' for n in numbers]\nassert squares == [1, 4]\nassert len(labels) == len(numbers)",
+            "note": "if nằm sau for có thể làm giảm số phần tử. Biểu thức if...else trước for chỉ đổi giá trị kết quả."
+          }
+        ]
+      },
+      {
+        "title": "Hai vòng lặp và danh sách lồng",
+        "content": "Viết các mệnh đề for theo thứ tự vòng lặp bên ngoài đến bên trong. Để giữ cấu trúc nhiều hàng, dùng một comprehension riêng cho từng hàng. Để nối phần tử thành một danh sách, viết hai mệnh đề for trong cùng comprehension.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "rows = [[1, 2], [3, 4]]\nflat = [n for row in rows for n in row]\ndoubled = [[2*n for n in row] for row in rows]\nassert flat == [1, 2, 3, 4]\nassert doubled == [[2, 4], [6, 8]]",
+            "note": "Khi có nhiều điều kiện và nhánh khó đọc, viết vòng lặp for riêng để dễ gỡ lỗi."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Giữ lại đúng các phần tử chẵn như thế nào?",
+        "a": "[n for n in numbers if n % 2 == 0]."
+      },
+      {
+        "q": "Trong ví dụ flat, for row hay for n đứng trước?",
+        "a": "for row đứng trước và là vòng bên ngoài."
+      }
+    ]
+  },
+  "PCAP-31-03-5.2": {
+    "code": "PCAP-31-03-5.2",
+    "module": 5,
+    "icon": "",
+    "shortName": "Dùng hàm lambda",
+    "fullName": "Dùng hàm lambda",
+    "summary": "Dùng hàm một biểu thức làm đối số, biến đổi phần tử với map và lọc với filter.",
+    "sections": [
+      {
+        "title": "Truyền một hàm vào hàm khác",
+        "content": "lambda arguments: expression tạo một callable trả giá trị của expression. Dùng cho phép biến đổi ngắn hoặc khóa sắp xếp. Hàm nhận callable có thể gọi callable trên mỗi phần tử. Với logic nhiều bước, dùng def để đặt tên và viết rõ từng bước.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "def apply_twice(fn, value):\n    return fn(fn(value))\n\nassert apply_twice(lambda n: n + 3, 4) == 10\nitems = [('Bình', 6), ('An', 8)]\nassert sorted(items, key=lambda item: item[1], reverse=True)[0] == ('An', 8)",
+            "note": "Truyền fn hoặc biểu thức lambda vào hàm nhận callable. fn(...) gọi hàm trước rồi truyền giá trị kết quả."
+          }
+        ]
+      },
+      {
+        "title": "map và filter",
+        "content": "Trong Python 3, map và filter trả iterator. map gọi hàm biến đổi trên từng phần tử. filter giữ phần tử gốc nếu hàm kiểm tra cho kết quả truthy. Dùng list để xem kết quả và nhớ rằng iterator đã duyệt hết thì không tự khởi động lại.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "numbers = [1, 2, 3, 4]\nsquares = map(lambda n: n*n, numbers)\nassert list(squares) == [1, 4, 9, 16]\nassert list(squares) == []\nassert list(filter(lambda n: n % 2 == 0, numbers)) == [2, 4]",
+            "note": "filter trả lại phần tử gốc, vì vậy kết quả không phải danh sách True và False."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "map(lambda n: n + 1, [1, 2]) khi chuyển sang list cho gì?",
+        "a": "[2, 3]."
+      },
+      {
+        "q": "filter(lambda n: n > 2, [1, 3, 4]) giữ lại gì?",
+        "a": "3 và 4, theo đúng thứ tự ban đầu."
+      }
+    ]
+  },
+  "PCAP-31-03-5.3": {
+    "code": "PCAP-31-03-5.3",
+    "module": 5,
+    "icon": "",
+    "shortName": "Tạo và dùng closure",
+    "fullName": "Tạo và dùng closure",
+    "summary": "Tạo hàm nhớ cấu hình hoặc trạng thái của phạm vi bao ngoài sau khi hàm ngoài đã kết thúc.",
+    "sections": [
+      {
+        "title": "Ghi nhớ cấu hình",
+        "content": "Hàm lồng có thể dùng tên từ phạm vi bao ngoài. Khi trả hàm lồng ra ngoài, phần liên kết cần thiết vẫn được giữ. Hai lần gọi hàm tạo cấu hình có thể cho hai closure riêng.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "def make_multiplier(factor):\n    def multiply(value):\n        return value * factor\n    return multiply\n\ndouble = make_multiplier(2)\ntriple = make_multiplier(3)\nassert (double(5), triple(5)) == (10, 15)",
+            "note": "Trả multiply để bên gọi nhận hàm. Viết return multiply(...) sẽ gọi ngay và trả kết quả."
+          }
+        ]
+      },
+      {
+        "title": "Cập nhật biến và bẫy vòng lặp",
+        "content": "Dùng nonlocal khi muốn gán lại biến đã có ở hàm bao ngoài. Closure đọc liên kết biến vào lúc gọi. Nhiều closure tạo trong cùng một vòng lặp có thể cùng thấy giá trị cuối, nên có thể chụp giá trị qua đối số mặc định khi phù hợp.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "def make_counter():\n    count = 0\n    def next_value():\n        nonlocal count\n        count += 1\n        return count\n    return next_value\n\nstep = make_counter()\nassert [step(), step()] == [1, 2]\nreaders = [lambda i=i: i for i in range(3)]\nassert [fn() for fn in readers] == [0, 1, 2]",
+            "note": "Nếu bỏ nonlocal, phép gán count += 1 làm count trở thành biến cục bộ của hàm lồng."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Vì sao double vẫn nhớ 2 sau khi make_multiplier kết thúc?",
+        "a": "Hàm double vẫn giữ liên kết với factor trong phạm vi bao ngoài."
+      },
+      {
+        "q": "Từ khóa dùng để gán lại biến ở hàm bao ngoài?",
+        "a": "nonlocal, với điều kiện tên đó đã tồn tại ở một phạm vi hàm bao ngoài."
+      }
+    ]
+  },
+  "PCAP-31-03-5.4": {
+    "code": "PCAP-31-03-5.4",
+    "module": 5,
+    "icon": "",
+    "shortName": "Khái niệm nhập xuất",
+    "fullName": "Khái niệm nhập xuất",
+    "summary": "Chọn chế độ mở tệp và phân biệt luồng văn bản, luồng byte, stdin, stdout và stderr.",
+    "sections": [
+      {
+        "title": "Chế độ mở và dữ liệu được đọc",
+        "content": "r dùng để đọc tệp có sẵn. w tạo tệp hoặc xóa nội dung tệp hiện có khi mở. a dùng để ghi nối cuối. x tạo mới và báo lỗi nếu tệp tồn tại. Thêm b khi cần bytes, thêm + khi cần đọc và ghi. Với chế độ văn bản nên chỉ định encoding nếu định dạng đã biết.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'demo.txt'\n    with open(path, 'w', encoding='utf-8') as stream:\n        stream.write('Chào')\n    with open(path, 'rb') as stream:\n        assert stream.read() == 'Chào'.encode('utf-8')",
+            "note": "Đừng mở bằng w chỉ để xem tệp, vì nội dung có thể bị xóa ngay lúc mở."
+          }
+        ]
+      },
+      {
+        "title": "Luồng chuẩn và đối tượng tệp",
+        "content": "Luồng là giao diện để đọc hoặc ghi dữ liệu theo trình tự. open trả đối tượng tệp để thao tác với luồng. Ở tầng hệ điều hành có thể có định danh hoặc handle. sys.stdin là đầu vào chuẩn, sys.stdout là đầu ra chuẩn, sys.stderr phù hợp cho thông báo lỗi.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from io import StringIO\n\nsource = StringIO('12\\n')\noutput = StringIO()\nnumber = int(source.readline())\nprint(number * 2, file=output)\nassert output.getvalue() == '24\\n'",
+            "note": "print ghi vào stdout mặc định. Dùng file=sys.stderr để gửi thông báo phù hợp sang luồng lỗi."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "Chế độ nào phù hợp để đọc ảnh dạng byte?",
+        "a": "rb."
+      },
+      {
+        "q": "Nếu cần thêm dòng vào tệp cuối buổi thì dùng a hay w?",
+        "a": "a để ghi nối. w có thể xóa nội dung đã có."
+      }
+    ]
+  },
+  "PCAP-31-03-5.5": {
+    "code": "PCAP-31-03-5.5",
+    "module": 5,
+    "icon": "",
+    "shortName": "Đọc và ghi dữ liệu",
+    "fullName": "Đọc và ghi dữ liệu",
+    "summary": "Đọc theo dòng, xử lý lỗi tệp và dùng bộ đệm bytearray cho luồng nhị phân.",
+    "sections": [
+      {
+        "title": "Đọc từng dòng và quản lý tài nguyên",
+        "content": "read(n) đọc tối đa n đơn vị, là ký tự ở chế độ văn bản hoặc byte ở chế độ nhị phân. readline đọc một dòng, còn readlines trả danh sách các dòng còn lại. write ghi dữ liệu và trả số đơn vị đã ghi. close giải phóng tài nguyên. with đóng luồng khi rời khối.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / 'scores.txt'\n    with open(path, 'w', encoding='utf-8') as out:\n        assert out.write('8\\n9\\n') == 4\n    with open(path, encoding='utf-8') as source:\n        assert source.readline() == '8\\n'\n        assert source.readlines() == ['9\\n']\n        assert source.read() == ''\n    assert source.closed",
+            "note": "Trong tệp văn bản, readline trả '' ở cuối luồng. Một dòng trống có ký tự xuống dòng sẽ trả '\\n'."
+          }
+        ]
+      },
+      {
+        "title": "Mã lỗi và bộ đệm nhị phân",
+        "content": "OSError có thuộc tính errno khi hệ điều hành cung cấp mã lỗi. So sánh với hằng như errno.ENOENT hoặc errno.EACCES. bytearray là vùng byte sửa được. readinto(buffer) ghi vào bộ đệm và trả số byte thực tế, vì thế chỉ xử lý phần lát cắt hợp lệ.",
+        "subsections": [
+          {
+            "title": "Ví dụ Python",
+            "code": "import errno\nfrom io import BytesIO\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    try:\n        (Path(folder) / 'missing.bin').open('rb')\n    except FileNotFoundError as error:\n        assert error.errno == errno.ENOENT\n\nbuffer = bytearray(8)\nwith BytesIO(b'PCAP') as source:\n    count = source.readinto(buffer)\n    assert count == 4 and bytes(buffer[:count]) == b'PCAP'",
+            "note": "Đọc ngắn hơn kích thước bộ đệm là bình thường. Đừng xử lý byte phía sau count như dữ liệu mới."
+          }
+        ]
+      }
+    ],
+    "quickRef": [
+      {
+        "q": "readlines() trả kiểu gì?",
+        "a": "Một list chứa các dòng còn lại."
+      },
+      {
+        "q": "Nếu readinto trả 4 cho bộ đệm 8 byte, lát cắt nào có dữ liệu mới?",
+        "a": "buffer[:4]."
+      }
+    ]
+  }
+}

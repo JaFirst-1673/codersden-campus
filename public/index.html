@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <% if (process.env.NODE_ENV === 'production') { %>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://www.recaptcha.net/recaptcha/; worker-src 'self' blob:">
+    <% } %>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#EFF6FF" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Coder’s Den · Learn · Build · Innovate. Học lập trình · Thực hành · Kiến tạo sản phẩm." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Coder’s Den Campus" />
+    <meta property="og:description" content="Learn · Build · Innovate. Học lập trình · Thực hành · Kiến tạo sản phẩm." />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
+    <link rel="icon" href="%PUBLIC_URL%/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>Coder’s Den Campus</title>
+  </head>
+  <body>
+    <noscript>Vui lòng bật JavaScript để sử dụng Coder’s Den.</noscript>
+    <div id="root">
+      <main id="campus-start" role="status" style="text-align:center;padding:18vh 20px;font:16px/1.6 system-ui,sans-serif;color:#132b50;background:white">
+        <strong>Đang mở Coder’s Den Campus…</strong>
+        <p>Nếu trang tải quá lâu, hãy kiểm tra kết nối rồi thử lại.</p>
+        <a href="" style="display:inline-block;padding:10px 22px;background:#204fcb;color:white;border-radius:10px">Tải lại trang</a>
+      </main>
+    </div>
+  </body>
+</html>

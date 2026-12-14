@@ -1,0 +1,198 @@
+.learner-study {
+  --study-accent: #1d4ed8;
+  --study-wash: #edf4ff;
+  --study-rule: #dbe4f1;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: var(--cd-ink);
+}
+.learner-study--exams { --study-accent: #5635a4; --study-wash: #f4f0fc; }
+.learner-study--reports { --study-accent: #096559; --study-wash: #edf6f3; }
+
+.learner-study .learner-study-panel {
+  padding: clamp(13px, 2vw, 26px);
+  background: var(--cd-surface);
+  border: 1px solid var(--cd-border);
+  border-radius: var(--cd-radius-lg);
+  min-width: 0;
+  container-type: inline-size;
+}
+.learner-study-panel-header { margin-bottom: 12px; }
+.learner-study-panel-header h2 { margin: 0; color: var(--cd-ink); font-size: clamp(18px, 2vw, 23px); }
+.learner-study-facets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--study-rule);
+}
+.learner-study-facet {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 5px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--cd-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.learner-study-facet[aria-pressed="true"] { color: var(--study-accent); border-bottom-color: currentColor; }
+.learner-study-facet:hover { color: var(--study-accent); }
+.learner-study-facet:focus-visible { outline: 2px solid var(--study-accent); outline-offset: -2px; }
+.learner-study-facet span { color: var(--study-accent); background: var(--study-wash); border-radius: 5px; padding: 1px 5px; }
+.learner-study .learner-work-filters > .ant-input-affix-wrapper { max-width: none; }
+
+.learner-study-register {
+  overflow-x: auto;
+  border: 1px solid var(--study-rule);
+  border-top: 2px solid var(--study-accent);
+  border-radius: 0 0 8px 8px;
+}
+.learner-study-register:focus-visible { outline: 2px solid var(--study-accent); outline-offset: 3px; }
+.learner-study-register table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: start;
+}
+.learner-study-register th,
+.learner-study-register td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--study-rule);
+  border-inline-end: 1px solid var(--study-rule);
+  vertical-align: middle;
+  text-align: start;
+}
+.learner-study-register tr > :last-child { border-inline-end: 0; text-align: end; }
+.learner-study-register tbody tr:last-child > * { border-bottom: 0; }
+.learner-study-register thead th {
+  color: var(--study-accent);
+  background: var(--study-wash);
+  white-space: nowrap;
+}
+.learner-study-register tbody th {
+  width: 34%;
+  min-width: var(--study-title-min, 200px);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.learner-study--exams { --study-title-min: 180px; }
+.learner-study--reports { --study-title-min: 146px; }
+.learner-study-register tbody tr:nth-child(even) { background: var(--cd-bg, #f8fafc); }
+.learner-study-register tbody tr:hover,
+.learner-study-register tbody tr:focus-within { background: var(--study-wash); }
+.learner-study-title { display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+.learner-study-title .learner-work-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--study-wash);
+  color: var(--study-accent);
+  font-size: 15px;
+}
+.learner-study-class { min-width: 116px; overflow-wrap: anywhere; }
+.learner-study-date,
+.learner-study-number,
+.learner-study-score {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.learner-study-date small { display: block; color: var(--cd-muted); }
+.learner-study-register .learner-study-number,
+.learner-study-register .learner-study-score { text-align: center; }
+.learner-study-score strong { color: var(--study-accent); }
+.learner-study-status { display: flex; flex-wrap: wrap; gap: 4px; }
+.learner-study-register .ant-tag { margin: 0; }
+.learner-study-register td:last-child { white-space: nowrap; }
+
+.capstone-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 20px;
+  margin: 4px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--cd-border);
+  border-radius: 12px;
+  background: var(--cd-bg, #f8fafc);
+}
+.capstone-filter-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  flex: 1 1 450px;
+  max-width: 660px;
+  min-width: 0;
+  gap: 12px;
+}
+.capstone-filter-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--cd-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.capstone-filter-control {
+  position: relative;
+  display: block;
+}
+.capstone-filter-control select {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  padding: 0 34px;
+  border: 1px solid var(--cd-border);
+  border-radius: 9px;
+  background: var(--cd-surface);
+  color: var(--cd-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.capstone-filter-control[data-active="true"] select {
+  background: var(--study-wash);
+  color: var(--study-accent);
+}
+.capstone-filter-control select:hover { border-color: var(--study-accent); }
+.capstone-filter-control select:focus-visible {
+  outline: 2px solid var(--study-accent);
+  outline-offset: 2px;
+}
+.capstone-filter-control .anticon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--cd-muted);
+}
+.capstone-filter-icon { inset-inline-start: 12px; font-size: 16px; }
+.capstone-filter-arrow { inset-inline-end: 12px; font-size: 11px; }
+.capstone-filter-summary {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--cd-muted);
+  font-size: 13px;
+}
+.capstone-filter-summary .ant-btn { color: var(--study-accent); }
+.capstone-filter-summary span[role="status"] { white-space: nowrap; }
+@container (max-width: 540px) {
+  .capstone-filter-bar { padding: 12px; gap: 6px; }
+  .capstone-filter-fields { grid-template-columns: minmax(0, 1fr); }
+  .capstone-filter-summary { min-height: 32px; }
+}

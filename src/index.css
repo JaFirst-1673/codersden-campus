@@ -1,0 +1,145 @@
+/* --- src/index.css --- */
+
+/* Reset & Font */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--cd-font-body);
+  background: var(--cd-bg);
+  color: var(--cd-ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+/* --- 1. CSS CHO MOBILE MODAL (QUAN TRỌNG) --- */
+@media (max-width: 768px) {
+  /* Bắt buộc Modal full chiều rộng trên mobile */
+  .ant-modal {
+    max-width: 100% !important;
+    margin: 0 !important;
+    top: 0 !important;
+    padding-bottom: 0 !important;
+    width: 100% !important;
+  }
+  .ant-modal-content {
+    display: flex;
+    flex-direction: column;
+    height: 100vh !important; /* Full chiều cao */
+    border-radius: 0 !important;
+    padding: 15px !important;
+  }
+  .ant-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0 !important;
+  }
+  .ant-modal-footer {
+    margin-top: auto;
+  }
+}
+
+/* --- 2. CSS CHO LAYOUT CHẤM ĐIỂM (3 CỘT) --- */
+/* Class này sẽ được thêm vào div cha trong 2 file Modal chấm điểm ở Bước 3 */
+.grading-container {
+  display: flex;
+  height: 70vh; /* Mặc định desktop */
+  gap: 0;
+}
+
+.grading-col-left {
+  width: 30%;
+  overflow-y: auto;
+  border-right: 1px solid #f0f0f0;
+}
+
+.grading-col-mid {
+  width: 35%;
+  padding-left: 20px;
+  overflow-y: auto;
+  border-right: 1px solid #f0f0f0;
+}
+
+.grading-col-right {
+  width: 35%;
+  padding-left: 20px;
+  overflow-y: auto;
+}
+
+/* Khi màn hình nhỏ (Mobile/iPad dọc) */
+@media (max-width: 992px) {
+  .grading-container {
+    flex-direction: column; /* Xếp dọc */
+    height: auto !important; /* Bỏ chiều cao cố định */
+  }
+  
+  .grading-col-left, 
+  .grading-col-mid, 
+  .grading-col-right {
+    width: 100% !important; /* Full chiều rộng */
+    padding: 0 !important;
+    border-right: none !important;
+    border-bottom: 1px solid #e8e8e8;
+    margin-bottom: 20px;
+    height: auto !important;
+    max-height: 400px; /* Giới hạn chiều cao mỗi phần để dễ cuộn */
+  }
+}
+
+/* --- 3. TINH CHỈNH CHUNG --- */
+/* Giúp ảnh trong bài thi không bị tràn */
+img { max-width: 100%; height: auto; }
+
+/* Ẩn thanh cuộn xấu xí nhưng vẫn cuộn được */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #888; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   [TỐI ƯU MOBILE] Ghi đè toàn cục — nhắm vào các class "nền trang" dùng
+   CHUNG ở rất nhiều trang (cùng danh sách đã dùng cho Dark Mode trước đây)
+   để giảm padding lãng phí trên màn hình nhỏ, thay vì sửa tay từng file.
+   Trên điện thoại 375px, padding ngang 28-32px mỗi bên đã chiếm gần 1/3
+   chiều rộng màn hình — giảm xuống còn ~12-14px giúp nội dung có thêm
+   không gian đáng kể mà không cần đụng vào logic từng trang.
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 576px) {
+  .db-root, .cp-root, .cm-root, .em-root, .gb-root, .lm-root, .lp-root,
+  .pf-root, .syl-root, .edu-report-root, .sd3-root {
+    padding: 14px 12px !important;
+  }
+
+  /* Tiêu đề trang — chữ to trên desktop (thường 22-28px) dễ bị tràn dòng
+     trên điện thoại, giảm nhẹ để vẫn đọc được mà không xuống dòng lung tung */
+  .ant-typography h1, .ant-typography h2, .ant-typography h3 { font-size: 18px !important; }
+
+  /* Vùng chạm nút bấm — chuẩn khuyến nghị tối thiểu 40-44px để bấm bằng ngón
+     tay không bị trượt, nhiều nút "size=large" của antd mặc định chỉ ~40px
+     nhưng padding ngang hẹp lại trên mobile dễ bấm nhầm nút cạnh bên */
+  .ant-btn { min-height: 40px; }
+  .ant-btn-icon-only { min-width: 40px; }
+
+  /* Card/Panel — giảm padding trong để tiết kiệm không gian trên màn hình hẹp */
+  .ant-card-body { padding: 14px !important; }
+
+  /* Bảng — đảm bảo luôn có thể cuộn ngang thay vì bị bóp méo/tràn ra ngoài */
+  .ant-table-wrapper { overflow-x: auto; }
+  .ant-table { font-size: 12.5px; }
+
+  /* Modal full-width trên mobile đã có sẵn ở trên — thêm padding hợp lý hơn */
+  .ant-modal-body { font-size: 13.5px; }
+
+  /* Space/Row có nhiều control (bộ lọc, nút bấm...) — đảm bảo luôn xuống dòng
+     thay vì bị ép nằm ngang gây tràn viền */
+  .ant-space { row-gap: 8px !important; }
+}
+
+@media (max-width: 400px) {
+  /* Điện thoại rất nhỏ (VD: iPhone SE) — giảm thêm 1 chút nữa */
+  .db-root, .cp-root, .cm-root, .em-root, .gb-root, .lm-root, .lp-root,
+  .pf-root, .syl-root, .edu-report-root, .sd3-root {
+    padding: 10px 8px !important;
+  }
+}

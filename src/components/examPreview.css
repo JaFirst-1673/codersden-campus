@@ -1,0 +1,393 @@
+.et-light-pages.exam-preview {
+    --preview-ink: #142742;
+    --preview-muted: #526784;
+    --preview-line: #d9e3ef;
+    --preview-surface: #fff;
+    --preview-blue: #194b9b;
+    --preview-anchor-offset: 92px;
+    color: var(--preview-ink);
+    font-family: var(--cd-font-body, system-ui, sans-serif);
+    background: #eef3f9;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+.exam-preview-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--preview-surface);
+    border-bottom: 1px solid var(--preview-line);
+}
+
+.exam-preview-header-inner,
+.exam-preview-layout {
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 3vw, 40px);
+}
+
+.exam-preview-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-sizing: border-box;
+    min-height: 72px;
+    padding-block: 10px;
+}
+
+.exam-preview-title {
+    min-width: 0;
+    flex: 1;
+}
+
+.exam-preview-title > span {
+    color: var(--preview-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.exam-preview-title h1 {
+    margin: 1px 0 0;
+    color: var(--preview-ink);
+    font-size: clamp(17px, 2vw, 23px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.exam-preview-control,
+.exam-preview-navigation button {
+    font: inherit;
+    color: var(--preview-blue);
+    cursor: pointer;
+}
+
+.exam-preview-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 1px solid var(--preview-line);
+    border-radius: 8px;
+    background: var(--preview-surface);
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.exam-preview-key-toggle[aria-pressed="true"],
+.exam-preview-control:hover {
+    background: #ebf3ff;
+    border-color: #b8ceed;
+}
+
+.exam-preview-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding-block: 20px 44px;
+}
+
+.exam-preview-layout:has(.exam-preview-sidebar) {
+    grid-template-columns: clamp(210px, 19vw, 248px) minmax(0, 1fr);
+}
+
+.exam-preview-sidebar {
+    position: sticky;
+    top: var(--preview-anchor-offset);
+    min-width: 0;
+}
+
+.exam-preview-navigation {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--preview-line);
+    border-radius: 12px;
+    background: var(--preview-surface);
+    max-height: calc(100dvh - var(--preview-anchor-offset) - 18px);
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.exam-preview-mobile-nav {
+    display: none;
+}
+
+.exam-preview-nav-group {
+    display: grid;
+    gap: 7px;
+}
+
+.exam-preview-navigation .exam-preview-nav-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 7px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    border: 0;
+    background: transparent;
+    border-radius: 6px;
+}
+
+.exam-preview-nav-label span {
+    color: var(--preview-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.exam-preview-numbers {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.exam-preview-numbers button {
+    min-height: 32px;
+    padding: 2px;
+    font-size: 12px;
+    font-weight: 650;
+    border: 1px solid var(--preview-line);
+    border-radius: 6px;
+    background: #f7faff;
+    overflow-wrap: anywhere;
+}
+
+.exam-preview-navigation button:hover,
+.exam-preview-navigation button[aria-current] {
+    background: #dceaff;
+    border-color: #a9c4e9;
+}
+
+.exam-preview :is(button, summary):focus-visible {
+    outline: 2px solid #2863bd;
+    outline-offset: 2px;
+}
+
+.exam-preview-content {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+
+.exam-preview-content [id][tabindex] {
+    scroll-margin-top: var(--preview-anchor-offset);
+}
+
+.exam-preview-content [id][tabindex]:focus-visible {
+    outline: 2px solid #5686cc;
+    outline-offset: 3px;
+}
+
+.exam-preview-facts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, auto));
+    gap: 12px;
+    margin: 0;
+    padding: 15px 18px;
+    border: 1px solid var(--preview-line);
+    border-radius: 12px;
+    background: var(--preview-surface);
+}
+
+.exam-preview-facts dt {
+    color: var(--preview-muted);
+    font-size: 12px;
+}
+
+.exam-preview-facts dd {
+    margin: 3px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.exam-preview-paper,
+.exam-preview-question {
+    min-width: 0;
+    padding: clamp(13px, 2vw, 20px);
+    border: 1px solid var(--preview-line);
+    border-radius: 12px;
+    background: var(--preview-surface);
+}
+
+.exam-preview-section {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.exam-preview h2,
+.exam-preview h3 {
+    color: var(--preview-ink);
+}
+
+.exam-preview-paper > h2,
+.exam-preview-section > h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.exam-preview-section > h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 0;
+}
+
+.exam-preview-section > h2 span {
+    color: var(--preview-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.exam-preview-question > h3 {
+    margin: 0 0 8px;
+    color: var(--preview-blue);
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.exam-preview .published-rich-text {
+    color: inherit;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.exam-preview-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0;
+    margin: 12px 0 0;
+    list-style: none;
+}
+
+.exam-preview-options > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px;
+    color: var(--preview-ink);
+    background: #f7faff;
+    border: 1px solid var(--preview-line);
+    border-radius: 8px;
+}
+
+.exam-preview-options > li[data-correct="true"] {
+    color: #144f39;
+    background: #ecf8f0;
+    border-color: #a2d3b7;
+}
+
+.exam-preview-option-letter {
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    height: 24px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.exam-preview-option-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.exam-preview-correct {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.exam-preview-explanation {
+    margin-top: 12px;
+    padding: 7px 12px;
+    color: var(--preview-ink);
+    background: #f2f6fc;
+    border-radius: 8px;
+}
+
+.exam-preview-explanation > summary {
+    padding-block: 3px;
+    color: var(--preview-blue);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.exam-preview-explanation > .published-rich-text {
+    padding-top: 5px;
+}
+
+@media (max-width: 800px) {
+    .exam-preview-layout:has(.exam-preview-sidebar) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .exam-preview-sidebar {
+        position: static;
+    }
+
+    .exam-preview-mobile-nav {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .exam-preview-navigation {
+        margin-top: 6px;
+        max-height: 42vh;
+    }
+
+    .exam-preview-navigation[data-open="false"] {
+        display: none;
+    }
+
+    .exam-preview-numbers {
+        grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .et-light-pages.exam-preview {
+        --preview-anchor-offset: 116px;
+    }
+
+    .exam-preview-header-inner {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 8px;
+    }
+
+    .exam-preview-header-inner > .cd-component-brand {
+        display: none;
+    }
+
+    .exam-preview-title {
+        flex: 0 0 100%;
+        order: 1;
+    }
+
+    .exam-preview-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .exam-preview-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

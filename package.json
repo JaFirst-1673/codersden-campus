@@ -1,0 +1,112 @@
+{
+  "name": "student-management",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "@google/generative-ai": "^0.24.1",
+    "@livekit/components-react": "^2.9.17",
+    "@livekit/components-styles": "^1.2.0",
+    "@monaco-editor/react": "^4.7.0",
+    "@react-pdf/renderer": "^4.3.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@zegocloud/zego-uikit-prebuilt": "^2.17.2",
+    "antd": "^5.28.1",
+    "buffer": "^6.0.3",
+    "dayjs": "^1.11.13",
+    "dompurify": "3.5.1",
+    "exceljs": "^4.4.0",
+    "file-saver": "^2.0.5",
+    "firebase": "13.4.0",
+    "he": "^1.2.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "4.2.1",
+    "jszip": "^3.10.1",
+    "livekit-client": "^2.16.1",
+    "mammoth": "^1.8.0",
+    "moment": "2.31.0",
+    "monaco-editor": "^0.55.1",
+    "pdfjs-dist": "^4.10.38",
+    "peerjs": "1.5.5",
+    "prismjs": "1.30.0",
+    "react": "^18.3.1",
+    "react-confetti": "^6.4.0",
+    "react-dom": "^18.3.1",
+    "react-firebase-hooks": "^5.1.1",
+    "react-is": "^19.2.3",
+    "react-markdown": "^10.1.0",
+    "react-pdf-html": "^2.1.4",
+    "react-router-dom": "7.18.7",
+    "react-sketch-canvas": "^6.2.0",
+    "react-speech-recognition": "^4.0.1",
+    "recharts": "^3.4.1",
+    "web-vitals": "^2.1.4",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 react-scripts build",
+    "postbuild": "node scripts/build-public-site.cjs && node scripts/build-password-action.cjs && node scripts/previous-assets.cjs restore",
+    "test": "react-scripts test",
+    "test:release": "cross-env CI=true react-scripts test --watchAll=false --runInBand && npm --prefix functions test",
+    "test:integration": "firebase emulators:exec --only auth,firestore,storage --project demo-edutrack \"node scripts/test-system-emulator.cjs\"",
+    "eject": "react-scripts eject",
+    "prestart": "node scripts/copy-pdf-worker.cjs && node scripts/previous-assets.cjs save",
+    "prebuild": "node scripts/copy-pdf-worker.cjs && node scripts/previous-assets.cjs save",
+    "postinstall": "patch-package --error-on-fail"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "patch-package": "8.0.1",
+    "react-scripts": "5.0.1"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.14.7"
+    },
+    "dompurify": "3.5.1",
+    "exceljs": {
+      "uuid": "11.1.1",
+      "unzipper": "0.12.5",
+      "glob": "15.0.3"
+    },
+    "underscore": "1.13.8",
+    "websocket-driver": "0.8.3",
+    "protobufjs": "7.6.6",
+    "css-what": "8.1.0",
+    "@tootallnate/once": "2.0.1",
+    "glob": "15.0.3",
+    "qs": "^6.16.1",
+    "serialize-javascript": "^7.1.3",
+    "uuid": "11.1.1",
+    "webpack-dev-middleware": "^7.4.6",
+    "webpack-dev-server": "^5.2.6",
+    "test-exclude": {
+      ".": "8.0.0",
+      "minimatch": "^11.0.8"
+    },
+    "@svgr/webpack": "8.1.0",
+    "postcss": "8.5.35"
+  }
+}

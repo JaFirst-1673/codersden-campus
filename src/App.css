@@ -1,0 +1,23 @@
+/* File này dùng để định dạng 'toàn cục'
+  cho toàn bộ ứng dụng của chúng ta.
+*/
+
+body {
+  margin: 0; /* Xóa mọi khoảng đệm mặc định của trình duyệt */
+  padding: 0;
+  
+  /* Đặt phông chữ cơ bản cho toàn bộ trang */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  
+  /* Đặt màu nền xám nhạt */
+  background-color: #f4f4f4; 
+  
+  /* Giúp chữ hiển thị mượt mà hơn */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Đặt lại kích thước hộp cho tất cả các phần tử */
+* {
+  box-sizing: border-box;
+}

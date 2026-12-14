@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkstudent_management=self.webpackChunkstudent_management||[]).push([[1729],{91729(e,a,t){t.r(a),t.d(a,{auth:()=>n.j2,firebaseConfig:()=>n.CN});var n=t(70211),s=t(46068),u=t(54306);const c=n.Ay,d=(0,u._A)(n.Ay,{localCache:(0,u.vK)({tabManager:(0,u.K7)()})}),r=(0,s.c7)(n.Ay);t.d(a,["db",0,d,"default",0,c,"storage",0,r])}}]);
+//# sourceMappingURL=1729.5f59ca29.chunk.js.map

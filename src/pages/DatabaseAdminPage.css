@@ -1,0 +1,80 @@
+.db-console { display: grid; gap: 12px; min-width: 0; }
+.db-console .ant-tabs-nav { margin-bottom: 0; }
+.db-console .ant-tabs-content-holder { display: none; }
+.db-console-toolbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.db-console-toolbar h2, .db-console-heading h2, .db-console-children h3 { margin: 0; }
+.db-console-toolbar h2 { flex: 1; font-size: 19px; }
+.db-console-heading { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+.db-console-search { width: min(310px, 100%); }
+.db-console-card .ant-card-body { display: grid; gap: 14px; padding: clamp(12px, 2vw, 20px); }
+.db-console-card .ant-table .ant-btn-link { text-align: start; padding-inline: 0; white-space: normal; height: auto; }
+.db-console-children { display: grid; gap: 8px; }
+.db-console-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.db-console-json { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.db-console-value { display: block; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; }
+.db-console-work-title { font-weight: 600; overflow-wrap: anywhere; }
+.db-console-create-fields { display: grid; gap: 8px; margin: 12px 0; }
+.db-console-new-field { display: grid; gap: 3px; }
+.db-console, .db-console-card .ant-card-body { grid-template-columns: minmax(0, 1fr); }
+.db-console-card, .db-console-card .ant-table-wrapper { min-width: 0; }
+.db-console-reference summary { color: var(--cd-muted, #53627a); }
+
+.db-console-workspace { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.db-console-records { min-width: 0; }
+.db-console-directory {
+    --directory-border: var(--cd-border, #d8e2ef);
+    --directory-surface: #fff;
+    --directory-secondary: #f5f8fe;
+    --directory-ink: #17243a;
+    --directory-muted: #53627a;
+    --directory-active: #153eb4;
+    background: var(--directory-surface);
+    border: 1px solid var(--directory-border);
+    border-radius: 12px;
+    min-width: 0;
+}
+.db-console-directory-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+    border-bottom: 1px solid var(--directory-border);
+}
+.db-console-directory-actions { display: flex; flex-wrap: wrap; gap: 2px; }
+.db-console-catalog-groups { max-height: min(62vh, 640px); overflow: auto; padding: 8px; }
+.db-console-catalog-groups details + details { border-top: 1px solid var(--directory-border); }
+.db-console-catalog-groups summary,
+.db-console-directory-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: start;
+    font: inherit;
+    color: var(--directory-ink);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+.db-console-catalog-groups summary { padding: 8px 6px; min-height: 38px; font-weight: 650; }
+.db-console-catalog-groups summary::-webkit-details-marker { display: none; }
+.db-console-catalog-groups summary::after { content: ''; width: 6px; height: 6px; border-block-end: 1px solid; border-inline-end: 1px solid; transform: rotate(-45deg); margin-inline: 4px; }
+.db-console-catalog-groups details[open] summary::after { transform: rotate(45deg); }
+.db-console-catalog-groups summary:hover,
+.db-console-directory-row:hover { background: var(--directory-secondary); }
+.db-console-catalog-groups summary small {
+    margin-inline-start: auto;
+    color: var(--directory-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.db-console-catalog-groups ul { margin: 0 0 6px; padding: 0; list-style: none; }
+.db-console-directory-row { justify-content: space-between; width: 100%; min-height: 36px; padding: 6px 8px 6px 24px; overflow-wrap: anywhere; border-radius: 6px; }
+.db-console-directory-row[aria-current="true"] { color: var(--directory-active); background: #e9f0ff; font-weight: 650; }
+.db-console-directory-row > .anticon { color: var(--directory-muted); flex: none; }
+.db-console-directory-empty { padding: 12px 16px; color: var(--directory-muted); margin: 0; }
+.db-console-directory :is(button, a, summary):focus-visible { outline: 2px solid #3267dc; outline-offset: -2px; }
+@media (max-width: 900px) {
+    .db-console-workspace { grid-template-columns: minmax(0, 1fr); }
+    .db-console-catalog-groups { max-height: 36vh; }
+}
